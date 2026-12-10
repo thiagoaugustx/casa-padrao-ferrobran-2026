@@ -1,252 +1,49 @@
+/* FERROBRAN — expansão vertical V4 */
 function initializeConstructionInteraction() {
-  const stage = document.querySelector("#constructionStage");
-
-  const interactiveArea =
-    document.querySelector("#interactiveArea") ||
-    document.querySelector(".interactive-area");
-
-  const layers = [...document.querySelectorAll(".construction-layer")];
-  const cards = [...document.querySelectorAll(".component-card")];
-
-  if (!stage || !interactiveArea || layers.length === 0) {
-    console.error(
-      "Não foi possível encontrar a estrutura da construção no HTML."
-    );
-
-    return;
+  const root = document.querySelector('#sistema-construtivo.fbx-section');
+  if (!root || root.dataset.ready === 'true') return;
+  root.dataset.ready = 'true';
+  const area = root.querySelector('.fbx-interactive');
+  const stage = root.querySelector('.fbx-stage');
+  const visual = root.querySelector('.fbx-visual');
+  const toggle = root.querySelector('.fbx-toggle');
+  const layers = [...root.querySelectorAll('.fbx-layer, .fb4-highlight')];
+  const cards = [...root.querySelectorAll('.fbx-card')];
+  let expanded = false, pinned = false, active = null, timer;
+  function select(key) {
+    active = key;
+    stage.classList.toggle('has-active', Boolean(key));
+    layers.forEach(el => el.classList.toggle('is-active', el.dataset.part === key));
+    cards.forEach(el => { const selected = el.dataset.part === key; el.classList.toggle('is-active',selected); el.setAttribute('aria-pressed', String(selected)); });
   }
-
-  const componentOrder = [
-    "architecture",
-    "deck",
-    "beams",
-    "columns",
-    "foundation",
-  ];
-
-  const CLOSE_DELAY = 450;
-
-  let closeTimer = null;
-  let animationFrame = null;
-  let lastPointerY = 0;
-  let lastPointerType = "mouse";
-
-  function clearActive() {
-    stage.classList.remove("has-active");
-
-    layers.forEach((layer) => {
-      layer.classList.remove("is-active");
-    });
-
-    cards.forEach((card) => {
-      card.classList.remove("is-active");
-      card.setAttribute("aria-pressed", "false");
-    });
+  function open(value) {
+    expanded = value;
+    stage.classList.toggle('is-expanded', value);
+    toggle.setAttribute('aria-expanded', String(value));
+    toggle.innerHTML = value ? 'Fechar estrutura <span aria-hidden="true">−</span>' : 'Explorar estrutura <span aria-hidden="true">+</span>';
+    if (!value) { pinned = false; select(null); }
   }
-
-  function setExpanded(expanded) {
-    stage.classList.toggle("is-expanded", expanded);
-    stage.setAttribute("aria-expanded", String(expanded));
-
-    if (!expanded) {
-      clearActive();
-    }
-  }
-
-  function setActive(component) {
-    if (!componentOrder.includes(component)) return;
-
-    stage.classList.add("has-active");
-
-    layers.forEach((layer) => {
-      const isActive = layer.dataset.component === component;
-
-      layer.classList.toggle("is-active", isActive);
-    });
-
-    cards.forEach((card) => {
-      const isActive = card.dataset.component === component;
-
-      card.classList.toggle("is-active", isActive);
-      card.setAttribute("aria-pressed", String(isActive));
-    });
-  }
-
-  function getComponentByPointer(clientY) {
-    const rect = stage.getBoundingClientRect();
-    const pointerPosition = (clientY - rect.top) / rect.height;
-
-    if (pointerPosition < 0.36) {
-      return "architecture";
-    }
-
-    if (pointerPosition < 0.53) {
-      return "deck";
-    }
-
-    if (pointerPosition < 0.68) {
-      return "beams";
-    }
-
-    if (pointerPosition < 0.84) {
-      return "columns";
-    }
-
-    return "foundation";
-  }
-
-  function cancelClose() {
-    if (closeTimer === null) return;
-
-    clearTimeout(closeTimer);
-    closeTimer = null;
-  }
-
-  function scheduleClose() {
-    cancelClose();
-
-    closeTimer = setTimeout(() => {
-      setExpanded(false);
-      closeTimer = null;
-    }, CLOSE_DELAY);
-  }
-
-  interactiveArea.addEventListener("pointerdown", (event) => {
-    lastPointerType = event.pointerType;
+  function cancelClose() { clearTimeout(timer); }
+  function closeLater() { cancelClose(); timer = setTimeout(() => { if (!pinned && !area.querySelector(":focus-visible")) open(false); }, 300); }
+  area.addEventListener('pointerenter', cancelClose);
+  area.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') closeLater(); });
+  visual.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { cancelClose(); open(true); } });
+  visual.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !expanded) return; const layer = e.target.closest('.fbx-layer'); const key = layer?.dataset.part || null; if (key !== active) select(key); });
+  visual.addEventListener('click', e => { cancelClose(); if (!expanded) { pinned = true; open(true); return; } const layer = e.target.closest('.fbx-layer'); if (layer) select(layer.dataset.part); });
+  toggle.addEventListener('click', () => { cancelClose(); const next = !expanded; pinned = next; open(next); });
+  cards.forEach(card => {
+    const activate = () => { cancelClose(); open(true); select(card.dataset.part); };
+    card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') activate(); });
+    card.addEventListener('focus', () => { if (card.matches(':focus-visible')) activate(); });
+    card.addEventListener('click', e => { pinned = e.detail === 0 || !matchMedia('(hover:hover)').matches; activate(); });
   });
-
-  stage.addEventListener("pointerenter", (event) => {
-    lastPointerType = event.pointerType;
-
-    if (event.pointerType !== "mouse") return;
-
-    cancelClose();
-    setExpanded(true);
-  });
-
-  stage.addEventListener("pointermove", (event) => {
-    if (
-      event.pointerType !== "mouse" ||
-      !stage.classList.contains("is-expanded")
-    ) {
-      return;
-    }
-
-    lastPointerY = event.clientY;
-
-    if (animationFrame !== null) return;
-
-    animationFrame = requestAnimationFrame(() => {
-      const component = getComponentByPointer(lastPointerY);
-
-      setActive(component);
-      animationFrame = null;
-    });
-  });
-
-  interactiveArea.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse") {
-      cancelClose();
-    }
-  });
-
-  interactiveArea.addEventListener("pointerleave", (event) => {
-    if (event.pointerType !== "mouse") return;
-
-    if (animationFrame !== null) {
-      cancelAnimationFrame(animationFrame);
-      animationFrame = null;
-    }
-
-    scheduleClose();
-  });
-
-  stage.addEventListener("click", () => {
-    if (lastPointerType === "mouse") return;
-
-    cancelClose();
-
-    const isExpanded =
-      stage.classList.contains("is-expanded");
-
-    setExpanded(!isExpanded);
-  });
-
-  stage.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      cancelClose();
-      setExpanded(false);
-      return;
-    }
-
-    if (event.key !== "Enter" && event.key !== " ") {
-      return;
-    }
-
-    event.preventDefault();
-    cancelClose();
-
-    const isExpanded =
-      stage.classList.contains("is-expanded");
-
-    setExpanded(!isExpanded);
-  });
-
-  cards.forEach((card) => {
-    card.setAttribute("aria-pressed", "false");
-
-    card.addEventListener("pointerenter", (event) => {
-      lastPointerType = event.pointerType;
-
-      if (event.pointerType !== "mouse") return;
-
-      cancelClose();
-      setExpanded(true);
-      setActive(card.dataset.component);
-    });
-
-    card.addEventListener("pointerdown", (event) => {
-      lastPointerType = event.pointerType;
-    });
-
-    card.addEventListener("focus", () => {
-      cancelClose();
-      setExpanded(true);
-      setActive(card.dataset.component);
-    });
-
-    card.addEventListener("click", () => {
-      const component = card.dataset.component;
-      const alreadyActive =
-        card.classList.contains("is-active");
-
-      cancelClose();
-      setExpanded(true);
-
-      if (
-        lastPointerType !== "mouse" &&
-        alreadyActive
-      ) {
-        clearActive();
-        return;
-      }
-
-      setActive(component);
-    });
-  });
-
-  stage.setAttribute("aria-expanded", "false");
+  area.addEventListener('focusout', e => { if (!area.contains(e.relatedTarget)) closeLater(); });
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') { cancelClose(); open(false); toggle.focus({preventScroll:true}); } });
+  document.addEventListener('pointerdown', e => { if (!area.contains(e.target) && expanded) { cancelClose(); open(false); } });
+  open(false);
 }
-
-if (document.readyState === "loading") {
-  document.addEventListener(
-    "DOMContentLoaded",
-    initializeConstructionInteraction,
-    { once: true }
-  );
-} else {
-  initializeConstructionInteraction();
-}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeConstructionInteraction, {once:true});
+else initializeConstructionInteraction();
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -542,94 +339,6 @@ if (footerYear) {
 }
 
 /* ========================================
-   A CASA — VISUALIZADOR DE PLANTAS
-======================================== */
-
-(() => {
-
-    const section = document.querySelector("#a-casa");
-
-    if (!section) return;
-
-    const abas = section.querySelectorAll(".acasa__aba");
-    const plantas = section.querySelectorAll(".planta");
-
-    // Alternar entre pavimentos
-
-    abas.forEach(aba => {
-
-        aba.addEventListener("click", () => {
-
-            abas.forEach(item => {
-                item.classList.remove("ativa");
-                item.setAttribute("aria-pressed", "false");
-            });
-
-            plantas.forEach(planta => {
-                planta.hidden = true;
-            });
-
-            aba.classList.add("ativa");
-            aba.setAttribute("aria-pressed", "true");
-
-            const plantaAtiva = section.querySelector(
-                `#${aba.dataset.planta}`
-            );
-
-            if (plantaAtiva) {
-                plantaAtiva.hidden = false;
-            }
-
-        });
-
-    });
-
-
-    // Visualização ampliada
-
-    const modal = section.querySelector("#acasa-modal");
-    const modalImagem = modal.querySelector("img");
-
-    const botoesAmpliar = section.querySelectorAll(
-        ".planta__ampliar"
-    );
-
-    const fechar = modal.querySelector(
-        ".acasa__modal-fechar"
-    );
-
-    botoesAmpliar.forEach(botao => {
-
-        botao.addEventListener("click", () => {
-
-            const imagem = botao
-                .closest(".planta__imagem")
-                .querySelector("img");
-
-            modalImagem.src = imagem.currentSrc || imagem.src;
-            modalImagem.alt = imagem.alt;
-
-            modal.showModal();
-
-        });
-
-    });
-
-    fechar.addEventListener("click", () => {
-        modal.close();
-    });
-
-    modal.addEventListener("click", event => {
-
-        if (event.target === modal) {
-            modal.close();
-        }
-
-    });
-
-})();
-
-/* ========================================
    NAVBAR ADAPTATIVA
 ======================================== */
 
@@ -721,79 +430,93 @@ if (document.readyState === "loading") {
 ======================================== */
 
 function initPlantasModal() {
+    const section = document.querySelector("#a-casa");
+    if (!section || section.dataset.plantasModalReady === "true") return;
+    if (!section.querySelector(".acasa-card__expandir")) return;
 
-    const modal = document.querySelector("#acasaModal");
-    const modalImg = document.querySelector("#acasaModalImg");
-    const modalTitle = document.querySelector("#acasaModalTitle");
-    const modalClose = document.querySelector("#acasaModalClose");
+    // Reutiliza o modal atual ou cria o HTML necessário automaticamente.
+    let modal = document.getElementById("acasaModal");
 
-    if (!modal || !modalImg || !modalTitle || !modalClose) {
-        console.error("Modal das plantas não encontrado.");
+    if (!modal || modal.tagName !== "DIALOG") {
+        const novoModal = document.createElement("dialog");
+        novoModal.id = "acasaModal";
+        if (modal) modal.replaceWith(novoModal);
+        else document.body.appendChild(novoModal);
+        modal = novoModal;
+    }
+
+    modal.classList.add("acasa-modal");
+    modal.setAttribute("aria-labelledby", "acasaModalTitle");
+
+    if (!modal.querySelector("#acasaModalImg") ||
+        !modal.querySelector("#acasaModalTitle") ||
+        !modal.querySelector("#acasaModalClose")) {
+        modal.innerHTML = `
+            <div class="acasa-modal__topo">
+                <strong id="acasaModalTitle">Planta ampliada</strong>
+                <button type="button" class="acasa-modal__fechar"
+                    id="acasaModalClose" aria-label="Fechar visualização">&times;</button>
+            </div>
+            <div class="acasa-modal__conteudo">
+                <img id="acasaModalImg" alt="">
+            </div>
+        `;
+    }
+
+    const modalImg = modal.querySelector("#acasaModalImg");
+    const modalTitle = modal.querySelector("#acasaModalTitle");
+    const modalClose = modal.querySelector("#acasaModalClose");
+    let ultimoBotao = null;
+
+    if (typeof modal.showModal !== "function") {
+        console.error("O navegador não suporta o elemento dialog.");
         return;
     }
 
-    document.addEventListener("click", (event) => {
+    section.dataset.plantasModalReady = "true";
 
-        const botao = event.target.closest(
-            ".acasa-card__expandir"
-        );
-
+    section.addEventListener("click", (event) => {
+        const botao = event.target.closest(".acasa-card__expandir");
         if (!botao) return;
+        event.preventDefault();
 
         const card = botao.closest(".acasa-card");
+        const imagem = card?.querySelector(".acasa-card__figure img");
+        const titulo = card?.querySelector(".acasa-card__header h3");
+        const src = imagem?.currentSrc || imagem?.getAttribute("src");
+        if (!imagem || !src) return;
 
-        if (!card) return;
+        ultimoBotao = botao;
+        modalImg.src = src;
+        modalImg.alt = imagem.alt || "Planta ampliada";
+        modalTitle.textContent = titulo?.textContent.trim() || "Planta ampliada";
 
-        const imagem = card.querySelector(
-            ".acasa-card__figure img"
-        );
-
-        const titulo = card.querySelector(
-            ".acasa-card__header h3"
-        );
-
-        if (!imagem) return;
-
-        modalImg.src = imagem.currentSrc || imagem.src;
-        modalImg.alt = imagem.alt;
-
-        modalTitle.textContent = titulo
-            ? titulo.textContent.trim()
-            : "Planta ampliada";
-
-        if (!modal.open) {
-            modal.showModal();
-        }
-
+        if (!modal.open) modal.showModal();
+        modal.scrollTop = 0;
+        const conteudo = modal.querySelector(".acasa-modal__conteudo");
+        if (conteudo) conteudo.scrollLeft = 0;
+        modalClose.focus({ preventScroll: true });
     });
 
-    modalClose.addEventListener("click", () => {
-        modal.close();
-    });
+    modalClose.addEventListener("click", () => modal.close());
 
     modal.addEventListener("click", (event) => {
-
-        if (event.target === modal) {
+        if (event.target !== modal) return;
+        const rect = modal.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) {
             modal.close();
         }
-
     });
 
     modal.addEventListener("close", () => {
         modalImg.removeAttribute("src");
+        ultimoBotao?.focus({ preventScroll: true });
     });
-
 }
 
 if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        initPlantasModal
-    );
-
+    document.addEventListener("DOMContentLoaded", initPlantasModal, { once: true });
 } else {
-
     initPlantasModal();
-
 }

@@ -145,124 +145,81 @@
 
 </section>
 
-<section class="system-section" id="sistema-construtivo" aria-labelledby="system-title">
-      <div class="system-layout">
-        <div class="system-copy">
-          <p class="eyebrow">A casa em camadas.</p>
-
-          <h1 id="system-title">
-            Que parte da casa a Ferrobran entrega?
-          </h1>
-
-          <p class="intro">
-            A Ferrobran projeta, fabrica e monta a estrutura de aço que sustenta os dois pavimentos. Explore a casa em camadas para ver onde essa estrutura entra no projeto.
-          </p>
-
-          <p class="interaction-hint">
-            <span class="hint-desktop">Passe o mouse sobre a casa para ver as camadas.</span>
-            <span class="hint-mobile">Toque na casa para ver as camadas.</span>
-          </p>
-        </div>
-
-        <div class="interactive-area" id="interactiveArea">
-          <div
-            class="construction-stage"
-            id="constructionStage"
-            role="button"
-            tabindex="0"
-            aria-expanded="false"
-            aria-label="Abrir ou fechar as camadas do sistema construtivo"
-          >
-            <div class="stage-glow" aria-hidden="true"></div>
-
-            <img
-              class="construction-layer layer-foundation"
-              data-component="foundation"
-              src="img/fundacoes (1).png"
-              alt="Fundações de concreto"
-              draggable="false"
-            >
-
-            <img
-              class="construction-layer layer-columns"
-              data-component="columns"
-              src="img/pilares-metalicos (1).png"
-              alt="Pilares metálicos"
-              draggable="false"
-            >
-
-            <img
-              class="construction-layer layer-beams"
-              data-component="beams"
-              src="img/vigas-metalicas (2).png"
-              alt="Vigas metálicas dos dois pavimentos"
-              draggable="false"
-            >
-            <img
-              class="construction-layer layer-deck"
-              data-component="deck"
-              src="img/steel-deck (1).png"
-              alt="Laje em steel deck"
-              draggable="false"
-            >
-
-            <img
-              class="construction-layer layer-architecture"
-              data-component="architecture"
-              src="img/arquitetura (1).png"
-              alt="Arquitetura finalizada da residência"
-              draggable="false"
-            >
-
-            <span class="touch-action" aria-hidden="true">
-              <span class="touch-open">Abrir estrutura</span>
-              <span class="touch-close">Fechar estrutura</span>
-            </span>
-          </div>
-
-          <div class="component-list" aria-label="Componentes da construção">
-            <button class="component-card" type="button" data-component="architecture" aria-pressed="false">
-              <span class="component-dot" aria-hidden="true"></span>
-              <span>
-                <strong>Arquitetura</strong>
-                <small>Liberdade para personalizar</small>
-              </span>
-            </button>
-
-            <button class="component-card" type="button" data-component="deck" aria-pressed="false">
-              <span class="component-dot" aria-hidden="true"></span>
-              <span>
-                <strong>Steel deck</strong>
-                <small>Laje rápida, limpa e eficiente</small>
-              </span>
-            </button>
-
-            <button class="component-card" type="button" data-component="beams" aria-pressed="false">
-              <span class="component-dot" aria-hidden="true"></span>
-              <span>
-                <strong>Vigas metálicas</strong>
-                <small>Grandes vãos e liberdade</small>
-              </span>
-            </button>
-
-            <button class="component-card" type="button" data-component="columns" aria-pressed="false">
-              <span class="component-dot" aria-hidden="true"></span>
-              <span>
-                <strong>Pilares metálicos</strong>
-                <small>Resistência e precisão</small>
-              </span>
-            </button>
-
-            <button class="component-card" type="button" data-component="foundation" aria-pressed="false">
-              <span class="component-dot" aria-hidden="true"></span>
-              <span>
-                <strong>Fundações</strong>
-                <small>Segurança para toda a estrutura</small>
-              </span>
-            </button>
-          </div>
-        </div>
+<section class="fbx-section" id="sistema-construtivo" aria-labelledby="system-title">
+  <div class="fbx-layout">
+    <header class="fbx-copy">
+      <span class="fbx-eyebrow">A casa em camadas.</span>
+      <h2 id="system-title">Que parte da casa a Ferrobran entrega?</h2>
+      <p>A Ferrobran projeta, fabrica e monta a estrutura de aço que sustenta os dois pavimentos. Explore os componentes e entenda onde cada um entra no projeto.</p>
+      <span class="fbx-hint"><span class="fbx-desktop">Passe o mouse sobre a casa para ver as camadas.</span><span class="fbx-mobile">Toque na casa para ver as camadas.</span></span>
+    </header>
+    <div class="fbx-interactive">
+      <div class="fbx-stage">
+        <svg id="fbx-visual" class="fbx-visual" viewBox="-25 -90 1074 1870" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <clipPath id="fb4-upper"><rect width="1024" height="788"/></clipPath>
+            <clipPath id="fb4-lower"><rect y="788" width="1024" height="748"/></clipPath>
+            <clipPath id="fb4-slab"><rect x="114" y="788" width="776" height="32"/></clipPath>
+            <mask id="fb4-lower-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1536" style="mask-type:luminance">
+              <rect width="1024" height="1536" fill="white"/>
+              <rect x="114" y="788" width="776" height="32" fill="black"/>
+              <path d="M117 879H888L651 1090H348Z" fill="black"/>
+            </mask>
+          </defs>
+          <!-- Estado fechado: a imagem original permanece intacta. -->
+          <image class="fb4-complete" href="img/estrutura-residencia.webp" width="1024" height="1536"/>
+          <!-- Abertura no plano da laje intermediária, sem deslocamentos laterais. -->
+          <g class="fb4-open fb4-upper">
+            <g clip-path="url(#fb4-upper)">
+              <image class="fb4-context" href="img/estrutura-residencia.webp" width="1024" height="1536"/>
+              <image class="fb4-highlight" data-part="architecture" href="img/arquitetura.webp" width="1024" height="1536"/>
+              <image class="fb4-highlight" data-part="beams" href="img/vigas.webp" width="1024" height="1536"/>
+              <image class="fb4-highlight" data-part="columns" href="img/pilares.webp" width="1024" height="1536"/>
+              <g class="fbx-layer" data-part="architecture"><rect class="fb4-hit" x="78" y="85" width="850" height="164"/></g>
+              <g class="fbx-layer" data-part="beams"><path class="fb4-hit" d="M115 274H889V340H115Z M200 465H810V510H200Z M255 590H752V624H255Z M295 675H717V708H295Z M320 740H687V765H320Z"/></g>
+              <g class="fbx-layer" data-part="columns"><path class="fb4-hit" d="M70 258H117V788H70Z M889 258H939V788H889Z M230 620H266V788H230Z M750 620H787V788H750Z"/></g>
+            </g>
+          </g>
+          <g class="fb4-open fb4-lower">
+            <g clip-path="url(#fb4-lower)">
+              <g class="fb4-context">
+                <image href="img/estrutura-residencia.webp" width="1024" height="1536" mask="url(#fb4-lower-mask)"/>
+                <image href="img/vigas.webp" width="1024" height="1536"/>
+                <image href="img/pilares.webp" width="1024" height="1536"/>
+              </g>
+              <image class="fb4-highlight" data-part="architecture" href="img/arquitetura.webp" width="1024" height="1536"/>
+              <image class="fb4-highlight" data-part="beams" href="img/vigas.webp" width="1024" height="1536"/>
+              <image class="fb4-highlight" data-part="columns" href="img/pilares.webp" width="1024" height="1536"/>
+              <g class="fbx-layer" data-part="architecture"><path class="fb4-hit" d="M116 1399L302 1276H720L888 1399Z"/></g>
+              <g class="fbx-layer" data-part="beams"><path class="fb4-hit" d="M116 820H888V880H116Z M201 916H803V949H201Z M262 974H745V1001H262Z M307 1026H696V1047H307Z M350 1060H655V1080H350Z M117 1400H885V1453H117Z"/></g>
+              <g class="fbx-layer" data-part="columns"><path class="fb4-hit" d="M40 788H117V1465H40Z M888 788H973V1465H888Z M222 980H270V1325H222Z M744 980H792V1325H744Z M285 1050H320V1290H285Z M684 1050H720V1290H684Z"/></g>
+            </g>
+          </g>
+          <!-- A chapa intermediária permanece entre os dois pavimentos. -->
+          <g class="fb4-open fb4-deck fbx-layer" data-part="deck">
+            <image href="img/estrutura-residencia.webp" width="1024" height="1536" clip-path="url(#fb4-slab)"/>
+            <image href="img/steeldeck-intermediario.webp" width="1024" height="1536" transform="translate(0 -61)"/>
+            <path class="fb4-hit" d="M114 788H890V831L650 1018H350L114 831Z"/>
+          </g>
+          <g class="fb4-open fb4-foundation fbx-layer" data-part="foundation">
+            <g transform="translate(0 1405) scale(1 .35) translate(0 -1273)">
+              <image href="img/fundacoes.webp" width="1024" height="1536"/>
+              <path class="fb4-hit" d="M32 1273H997V1517H32Z"/>
+            </g>
+          </g>
+        </svg>
+        <button type="button" class="fbx-toggle" aria-expanded="false" aria-controls="fbx-visual">Explorar estrutura <span aria-hidden="true">+</span></button>
       </div>
+      <div class="fbx-list" aria-label="Componentes da construção">
+        <button type="button" class="fbx-card" data-part="architecture" aria-pressed="false"><span class="fbx-number">01</span><span><strong>Arquitetura</strong><small>Definição e uso dos espaços</small></span></button>
+        <button type="button" class="fbx-card" data-part="deck" aria-pressed="false"><span class="fbx-number">02</span><span><strong>Steel deck</strong><small>Laje rápida, limpa e eficiente</small></span></button>
+        <button type="button" class="fbx-card" data-part="beams" aria-pressed="false"><span class="fbx-number">03</span><span><strong>Vigas metálicas</strong><small>Grandes vãos e liberdade</small></span></button>
+        <button type="button" class="fbx-card" data-part="columns" aria-pressed="false"><span class="fbx-number">04</span><span><strong>Pilares metálicos</strong><small>Resistência e precisão</small></span></button>
+        <button type="button" class="fbx-card" data-part="foundation" aria-pressed="false"><span class="fbx-number">05</span><span><strong>Fundações</strong><small>Transmissão dos esforços para o terreno</small></span></button>
+        <p class="fbx-note">Representação ilustrativa. As fundações dependem do projeto e das condições do solo.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="acasa" id="a-casa">
@@ -297,7 +254,7 @@
 
           <figure class="acasa-card__figure">
             <img
-              src="img/"
+              src="img/planta-terreo.png"
               alt="Planta humanizada do pavimento térreo"
             >
 

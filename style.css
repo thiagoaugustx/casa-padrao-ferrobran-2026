@@ -1,22 +1,63 @@
+/* =========================================================
+   FERROBRAN | PALETA GLOBAL
+   Edite os valores abaixo para atualizar todas as secoes.
+   Cores por funcao: marca, fundos, textos, bordas e estados.
+========================================================= */
+:root {
+    /* Marca */
+    --fb-color-green: #128032;
+    --fb-color-green-dark: #11752f;
+    --fb-color-green-light: #49bd69;
+    --fb-color-green-soft: #e8f2e8;
+
+    /* Fundos e superficies */
+    --fb-color-bg-light: #f5f3ee;
+    --fb-color-surface-light: #ffffff;
+    --fb-color-surface-soft: #f7f8f5;
+    --fb-color-surface-muted: #eef1eb;
+    --fb-color-bg-dark: #212121;
+    --fb-color-surface-dark: #191919;
+
+    /* Tipografia */
+    --fb-color-ink: #202329;
+    --fb-color-muted: #686c6f;
+    --fb-color-on-dark: var(--fb-color-surface-light);
+    --fb-color-muted-dark: #c5c9c5;
+
+    /* Divisorias, bordas e numeracao decorativa */
+    --fb-color-line-light: #dce1d9;
+    --fb-color-line-strong: #c5cec0;
+    --fb-color-line-dark: color-mix(in srgb, var(--fb-color-on-dark) 10%, transparent);
+    --fb-color-number-soft: #dce3d6;
+    --fb-color-shadow: #000000;
+
+    /* Estados de formulario */
+    --fb-color-error: #9b2b2b;
+    --fb-color-error-bg: #fbeaea;
+    --fb-color-error-border: #f0cccc;
+    --fb-color-success-border: #c9e9d0;
+}
+
 *{
 
 }
 
 :root {
   --site-container: 1280px;
+  --site-dark-bg: var(--fb-color-bg-dark);
   --site-gutter: 24px;
-  --background: #f5f3ee;
-  --text: #202329;
-  --muted: #686c6f;
-  --accent: #6d8949;
-  --accent-dark: #4f6c32;
-  --line: rgba(32, 35, 41, 0.13);
-  --card: rgba(255, 255, 255, 0.68);
+  --background: var(--fb-color-bg-light);
+  --text: var(--fb-color-ink);
+  --muted: var(--fb-color-muted);
+  --accent: var(--fb-color-green);
+  --accent-dark: var(--fb-color-green-dark);
+  --line: var(--fb-color-line-light);
+  --card: color-mix(in srgb, var(--fb-color-surface-light) 68%, transparent);
   --explode-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --cor-principal: #f5f3ee;
-  --cor-secundaria:#148b36;
+  --cor-principal: var(--fb-color-bg-light);
+  --cor-secundaria:var(--fb-color-green);
 }
 
 /* =========================
@@ -43,13 +84,13 @@
   width: 100%;
   max-width: var(--site-container);
   min-height: 80px;
-  box-shadow: rgba(37, 37, 37, 0.149) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+  box-shadow: color-mix(in srgb, var(--fb-color-shadow) 14.9%, transparent) 0px 14px 28px, color-mix(in srgb, var(--fb-color-shadow) 22%, transparent) 0px 10px 10px;
   
   margin: 0 auto;
   padding: 0;
 
-  background: rgba(0, 0, 0, 0.136);
-  border: 1px solid rgba(36, 36, 36, 0.14);
+  background: color-mix(in srgb, var(--fb-color-shadow) 13.6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fb-color-ink) 14%, transparent);
   border-radius: 14px;
 
   backdrop-filter: blur(6px);
@@ -109,7 +150,7 @@
 
   padding: 14px 18px !important;
 
-  color: #f6f8fb !important;
+  color: var(--fb-color-on-dark) !important;
 
   font-family:
     system-ui,
@@ -136,7 +177,7 @@
 
   height: 1px;
 
-  background-color: #075e30;
+  background-color: var(--fb-color-green-dark);
 
   transform: scaleX(0);
   transform-origin: center;
@@ -146,7 +187,7 @@
 
 #header .nav-link:hover,
 #header .nav-link:focus {
-  color: #38b96f !important;
+  color: var(--fb-color-green-light) !important;
 }
 
 #header .nav-link:hover::after,
@@ -168,13 +209,13 @@
 
   padding: 13px 24px;
 
-  color: #fff !important;
-  background: #0ca754;;
+  color: var(--fb-color-on-dark) !important;
+  background: var(--fb-color-green);;
 
-  border: 1px solid #18a058;
+  border: 1px solid var(--fb-color-green);
   border-radius: 7px;
 
-  box-shadow: rgba(0, 0, 0, 0.092) 0px 8px 24px;
+  box-shadow: color-mix(in srgb, var(--fb-color-shadow) 9.2%, transparent) 0px 8px 24px;
 
   font-size: 13px;
   font-weight: 700;
@@ -190,10 +231,10 @@
 }
 
 #header #btn-navbar:hover {
-  color: #ffffff !important;
-  background-color: #18a058;
+  color: var(--fb-color-on-dark) !important;
+  background-color: var(--fb-color-green-dark);
   transition: 0.3s !important;
-  box-shadow: 0 10px 25px rgba(24, 160, 88, 0.28);
+  box-shadow: 0 10px 25px color-mix(in srgb, var(--fb-color-green) 28%, transparent);
   transform: translateY(-2px);
   -webkit-transition: 0.3s !important;
   -moz-transition: 0.3s !important;
@@ -279,7 +320,7 @@
     margin-top: 14px;
     padding: 15px 0 5px;
 
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid color-mix(in srgb, var(--fb-color-surface-light) 12%, transparent);
   }
 
   #header .navbar-nav {
@@ -316,9 +357,9 @@
   background-image:
     linear-gradient(
       90deg,
-      rgba(8, 25, 6, 0.98) 0%,
-      rgba(6, 25, 8, 0.85) 35%,
-      rgba(6, 25, 8, 0.15) 80%
+      color-mix(in srgb, var(--fb-color-surface-dark) 98%, transparent) 0%,
+      color-mix(in srgb, var(--fb-color-surface-dark) 85%, transparent) 35%,
+      color-mix(in srgb, var(--fb-color-surface-dark) 15%, transparent) 80%
     ), url("img/Architectural_film_creation_guide_5df0a2e0_1080p.mp4");
 
 
@@ -340,7 +381,7 @@
 
 .txt-hero h1 {
   margin: 0 0 -10px;
-  color: #ffffff;
+  color: var(--fb-color-on-dark);
   font-size: 58px;
   line-height: 1;
   font-weight: 700;
@@ -348,13 +389,13 @@
 
 .txt-hero h1 span {
   display: block;
-  color: #19a842;
+  color: var(--fb-color-green-light);
 
 }
 
 .txt-hero h4 {
   margin: 28px 0 16px;
-  color: #19a842;
+  color: var(--fb-color-green-light);
   font-size: clamp(24px, 2.5vw, 32px);
   line-height: 1.15;
   font-weight: 500;
@@ -366,7 +407,7 @@
   max-width: 680px;
   margin: 30px 0px;
 
-  color: #ffffff;
+  color: var(--fb-color-on-dark);
   font-size: 16px;
   font-weight: 400;
 }
@@ -378,7 +419,7 @@
   width: fit-content;
   max-width: 100%;
   margin-bottom: 35px;
-  color: #ffffff;
+  color: var(--fb-color-on-dark);
 }
 
 #infos-hero > div:not(.divider) {
@@ -410,7 +451,7 @@
   width: 1px;
   height: 55px;
   flex-shrink: 0;
-  background-color: rgba(255, 255, 255, 0.45);
+  background-color: color-mix(in srgb, var(--fb-color-surface-light) 45%, transparent);
 }
 
 /* BOTÕES */
@@ -435,9 +476,9 @@
   font-size: 13px;
   font-weight: 700;
 
-  color: #ffffff;
-  background-color: #19a842;
-  border: 2px solid #19a842;
+  color: var(--fb-color-on-dark);
+  background-color: var(--fb-color-green);
+  border: 2px solid var(--fb-color-green);
   border-radius: 9px;
 
   text-decoration: none;
@@ -446,21 +487,21 @@
 }
 
 #hero-buttons .btn:hover {
-  color: #ffffff;
-  background-color: #148b36;
-  border-color: #148b36;
+  color: var(--fb-color-on-dark);
+  background-color: var(--fb-color-green-dark);
+  border-color: var(--fb-color-green-dark);
   transform: translateY(-2px);
 }
 
 #hero-buttons #btn-projeto {
   background-color: transparent;
-  border-color: #bebebe;
+  border-color: var(--fb-color-muted-dark);
 }
 
 #hero-buttons #btn-projeto:hover {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: #060e19;
+  background-color: var(--fb-color-surface-light);
+  border-color: var(--fb-color-surface-light);
+  color: var(--fb-color-ink);
 }
 
 /* TABLETS */
@@ -473,9 +514,9 @@
     background-image:
       linear-gradient(
         90deg,
-        rgba(6, 14, 25, 0.98) 0%,
-        rgba(6, 14, 25, 0.86) 60%,
-        rgba(6, 14, 25, 0.35) 100%
+        color-mix(in srgb, var(--fb-color-surface-dark) 98%, transparent) 0%,
+        color-mix(in srgb, var(--fb-color-surface-dark) 86%, transparent) 60%,
+        color-mix(in srgb, var(--fb-color-surface-dark) 35%, transparent) 100%
       ),
       url("img/casa-finalizada.jpg");
 
@@ -497,9 +538,9 @@
     background-image:
       linear-gradient(
         180deg,
-        rgba(6, 14, 25, 0.25) 0%,
-        rgba(6, 14, 25, 0.75) 35%,
-        rgba(6, 14, 25, 0.98) 75%
+        color-mix(in srgb, var(--fb-color-surface-dark) 25%, transparent) 0%,
+        color-mix(in srgb, var(--fb-color-surface-dark) 75%, transparent) 35%,
+        color-mix(in srgb, var(--fb-color-surface-dark) 98%, transparent) 75%
       ),
       url("img/casa-finalizada.jpg");
 
@@ -592,13 +633,13 @@
 }
 
 :root {
-  --background: #f5f3ee;
-  --text: #202329;
-  --muted: #686c6f;
-  --accent: #6d8949;
-  --accent-dark: #4f6c32;
-  --line: rgba(32, 35, 41, 0.13);
-  --card: rgba(255, 255, 255, 0.68);
+  --background: var(--fb-color-bg-light);
+  --text: var(--fb-color-ink);
+  --muted: var(--fb-color-muted);
+  --accent: var(--fb-color-green);
+  --accent-dark: var(--fb-color-green-dark);
+  --line: var(--fb-color-line-light);
+  --card: color-mix(in srgb, var(--fb-color-surface-light) 68%, transparent);
   --explode-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -632,7 +673,7 @@ button {
   padding: clamp(48px, 6vw, 96px) clamp(20px, 5vw, 82px);
   overflow: hidden;
   background:
-    radial-gradient(circle at 67% 48%, rgba(109, 137, 73, 0.08), transparent 30%),
+    radial-gradient(circle at 67% 48%, color-mix(in srgb, var(--fb-color-green) 8%, transparent), transparent 30%),
     var(--background);
 }
 
@@ -731,7 +772,7 @@ button {
   z-index: -1;
   inset: 23% 3% 14%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.9), transparent 70%);
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--fb-color-surface-light) 90%, transparent), transparent 70%);
   filter: blur(16px);
   transition: transform 900ms var(--explode-ease), opacity 500ms ease;
 }
@@ -749,7 +790,7 @@ button {
   opacity: 0;
   transform: translate3d(0, 0, 0) scale(0.96);
   transform-origin: center;
-  filter: drop-shadow(0 12px 10px rgba(24, 27, 24, 0.08));
+  filter: drop-shadow(0 12px 10px color-mix(in srgb, var(--fb-color-shadow) 8%, transparent));
   transition:
     transform 950ms var(--explode-ease),
     opacity 420ms ease,
@@ -802,8 +843,8 @@ button {
 .construction-stage.has-active .construction-layer.is-active {
   opacity: 1;
   filter:
-    drop-shadow(0 17px 16px rgba(26, 29, 25, 0.2))
-    drop-shadow(0 0 14px rgba(109, 137, 73, 0.25))
+    drop-shadow(0 17px 16px color-mix(in srgb, var(--fb-color-shadow) 20%, transparent))
+    drop-shadow(0 0 14px color-mix(in srgb, var(--fb-color-green) 25%, transparent))
     brightness(1.04);
 }
 
@@ -817,11 +858,11 @@ button {
   align-items: center;
   justify-content: center;
   padding: 0 18px;
-  border: 1px solid rgba(109, 137, 73, 0.25);
+  border: 1px solid color-mix(in srgb, var(--fb-color-green) 25%, transparent);
   border-radius: 999px;
   color: var(--accent-dark);
-  background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 10px 30px rgba(38, 43, 34, 0.08);
+  background: color-mix(in srgb, var(--fb-color-surface-light) 86%, transparent);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--fb-color-shadow) 8%, transparent);
   font-size: 0.78rem;
   font-weight: 750;
   transform: translateX(-50%);
@@ -859,7 +900,7 @@ button {
   color: var(--text);
   background: transparent;
   text-align: left;
-  cursor: pointer;
+  cursor: crosshair !important;
   transition: color 220ms ease, transform 220ms ease, border-color 220ms ease;
 }
 
@@ -908,7 +949,7 @@ button {
 .component-card:focus-visible,
 .component-card.is-active {
   color: var(--accent-dark);
-  border-color: rgba(109, 137, 73, 0.48);
+  border-color: color-mix(in srgb, var(--fb-color-green) 48%, transparent);
   outline: none;
   transform: translateX(5px);
 }
@@ -923,16 +964,16 @@ button {
 .component-card:hover .component-dot,
 .component-card:focus-visible .component-dot,
 .component-card.is-active .component-dot {
-  box-shadow: 0 0 0 7px rgba(109, 137, 73, 0.13);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--fb-color-green) 13%, transparent);
   transform: scale(1.1);
 }
 
 @keyframes hint-pulse {
   0%, 45% {
-    box-shadow: 0 0 0 0 rgba(109, 137, 73, 0.25);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--fb-color-green) 25%, transparent);
   }
   85%, 100% {
-    box-shadow: 0 0 0 9px rgba(109, 137, 73, 0);
+    box-shadow: 0 0 0 9px transparent;
   }
 }
 
@@ -1081,12 +1122,12 @@ button {
 }
 
 .acasa {
-  --acasa-verde: #148b36;
-  --acasa-verde-escuro: #11752f;
-  --acasa-texto: #262a28;
-  --acasa-secundario: #646b65;
-  --acasa-borda: #dce1d9;
-  --acasa-fundo: var(--background, #f5f3ee);
+  --acasa-verde: var(--fb-color-green);
+  --acasa-verde-escuro: var(--fb-color-green-dark);
+  --acasa-texto: var(--fb-color-ink);
+  --acasa-secundario: var(--fb-color-muted);
+  --acasa-borda: var(--fb-color-line-light);
+  --acasa-fundo: var(--background, var(--fb-color-bg-light));
   --acasa-altura-planta: clamp(170px, calc(100vh - 410px), 350px);
   --acasa-altura-planta: clamp(170px, calc(100svh - 410px), 350px);
 
@@ -1163,7 +1204,7 @@ button {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto;
   min-width: 0;
-  background: #fff;
+  background: var(--fb-color-surface-light);
   border: 1px solid var(--acasa-borda);
   border-radius: 10px;
   overflow: hidden;
@@ -1183,7 +1224,7 @@ button {
   display: flex;
   gap: 4px;
   padding: 3px;
-  background: #f1f3ef;
+  background: var(--fb-color-surface-muted);
   border-radius: 6px;
 }
 
@@ -1212,12 +1253,12 @@ button {
 }
 
 .acasa__aba:hover {
-  background: #e4e9e1;
+  background: var(--fb-color-surface-muted);
 }
 
 .acasa__aba.ativa {
   background: var(--acasa-verde-escuro);
-  color: #fff;
+  color: var(--fb-color-on-dark);
 }
 
 .acasa__tipo {
@@ -1266,8 +1307,8 @@ button {
   min-height: 0;
   margin: 0;
   padding: 10px 12px 12px;
-  background: #f8f8f5;
-  border: 1px solid #ebede7;
+  background: var(--fb-color-surface-soft);
+  border: 1px solid var(--fb-color-line-light);
   border-radius: 5px;
 }
 
@@ -1301,7 +1342,7 @@ button {
   gap: 7px;
   min-height: 34px;
   padding: 6px 10px;
-  background: #fff;
+  background: var(--fb-color-surface-light);
   color: var(--acasa-texto);
   border: 1px solid var(--acasa-borda);
   border-radius: 4px;
@@ -1385,7 +1426,7 @@ button {
   width: 23px;
   height: 23px;
   flex-shrink: 0;
-  background: #e9f3eb;
+  background: var(--fb-color-green-soft);
   color: var(--acasa-verde-escuro);
   border-radius: 50%;
   font-size: 11px;
@@ -1426,14 +1467,14 @@ button {
   margin: auto;
   padding: 0;
   color: var(--acasa-texto);
-  background: #fff;
+  background: var(--fb-color-surface-light);
   border: 0;
   border-radius: 8px;
   overflow: auto;
 }
 
 .acasa__modal::backdrop {
-  background: rgba(15, 20, 17, 0.88);
+  background: color-mix(in srgb, var(--fb-color-surface-dark) 88%, transparent);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
@@ -1447,7 +1488,7 @@ button {
   justify-content: space-between;
   gap: 16px;
   padding: 16px 24px;
-  background: #fff;
+  background: var(--fb-color-surface-light);
   border-bottom: 1px solid var(--acasa-borda);
 }
 
@@ -1467,7 +1508,7 @@ button {
   border: 0;
   border-radius: 50%;
   color: var(--acasa-texto);
-  background: #eff1ed;
+  background: var(--fb-color-surface-muted);
   font: inherit;
   font-size: 26px;
   line-height: 1;
@@ -1541,11 +1582,11 @@ button {
 ======================================== */
 
 .compra {
-  --compra-verde: #8cac52;
-  --compra-fundo: #212121;
-  --compra-card: #191919;
-  --compra-branco: #f5f5f5;
-  --compra-cinza: #b8b8b8;
+  --compra-verde: var(--fb-color-green-light);
+  --compra-fundo: var(--site-dark-bg, var(--fb-color-bg-dark));
+  --compra-card: var(--fb-color-surface-dark);
+  --compra-branco: var(--fb-color-on-dark);
+  --compra-cinza: var(--fb-color-muted-dark);
 
   width: 100%;
   padding: 90px 32px;
@@ -1639,7 +1680,7 @@ button {
   overflow: hidden;
 
   background-color: var(--compra-card);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--fb-color-line-dark);
   border-radius: 4px;
 
   transition:
@@ -1744,8 +1785,8 @@ button {
 
   .compra .boxs-etapas:hover {
     transform: translateY(-5px);
-    border-color: rgba(140, 172, 82, 0.5);
-    background-color: #1d201a;
+    border-color: color-mix(in srgb, var(--fb-color-green) 50%, transparent);
+    background-color: var(--fb-color-surface-dark);
   }
 
   .boxs-etapas:hover .compra-imagem img {
@@ -1880,13 +1921,13 @@ button {
 .pqconstruir {
   /* Design tokens */
 
-  --process-bg: #f8f9f6;
-  --process-text: #202420;
-  --process-muted: #626960;
-  --process-accent: #527532;
-  --process-number: #dce3d6;
-  --process-line: #c5cec0;
-  --process-border: #dfe4dc;
+  --process-bg: var(--fb-color-bg-light);
+  --process-text: var(--fb-color-ink);
+  --process-muted: var(--fb-color-muted);
+  --process-accent: var(--fb-color-green-dark);
+  --process-number: var(--fb-color-number-soft);
+  --process-line: var(--fb-color-line-strong);
+  --process-border: var(--fb-color-line-light);
   --process-transition: 240ms ease;
 
   position: relative;
@@ -2012,7 +2053,7 @@ button {
 ============================================= */
 
 .pqconstruir .boxs-construir {
-  --step-line: #c5cec0;
+  --step-line: var(--fb-color-line-strong);
 
   position: relative;
 
@@ -2210,7 +2251,7 @@ button {
 @media (hover: hover) and (pointer: fine) {
 
   .pqconstruir .boxs-construir:hover::before {
-    color: #a8ba99;
+    color: var(--fb-color-green-dark);
   }
 
   .pqconstruir .boxs-construir:hover {
@@ -2563,15 +2604,15 @@ button {
    POR DENTRO DA CASA — COMPARADOR
 ======================================== */
 .transformacao-casa {
-  --reveal-bg: #171a19;
-  --reveal-accent: #a5c77b;
-  --reveal-muted: #c5cbc3;
+  --reveal-bg: var(--fb-color-bg-dark);
+  --reveal-accent: var(--fb-color-green-light);
+  --reveal-muted: var(--fb-color-muted-dark);
   --reveal-height: 460px;
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
   background: var(--reveal-bg);
-  color: #fff;
+  color: var(--fb-color-on-dark);
 }
 .transformacao-casa *, .transformacao-casa *::before,
 .transformacao-casa *::after { box-sizing: border-box; }
@@ -2597,7 +2638,7 @@ button {
 }
 .transformacao-texto h2 {
   margin: 0 0 24px;
-  color: #fff;
+  color: var(--fb-color-on-dark);
   font-size: clamp(30px, 2.5vw, 38px);
   font-weight: 600;
   line-height: 1.12;
@@ -2611,8 +2652,8 @@ button {
 .transformacao-instrucao {
   display: flex; align-items: center; gap: 12px;
   margin: 32px 0 0; padding-top: 24px;
-  border-top: 1px solid #ffffff29;
-  color: #fff; font-size: 14px; font-weight: 600; line-height: 1.5;
+  border-top: 1px solid var(--fb-color-line-dark);
+  color: var(--fb-color-on-dark); font-size: 14px; font-weight: 600; line-height: 1.5;
 }
 .transformacao-instrucao i { color: var(--reveal-accent); font-size: 23px; flex-shrink: 0; }
 .comparador-casa {
@@ -2620,7 +2661,7 @@ button {
   --handle-size: 60px;
   position: relative; isolation: isolate;
   min-width: 0; min-height: var(--reveal-height);
-  overflow: hidden; background: #262b27;
+  overflow: hidden; background: var(--fb-color-bg-dark);
   cursor: ew-resize; -webkit-user-select: none; user-select: none; touch-action: pan-y;
 }
 .comparador-imagem {
@@ -2636,7 +2677,7 @@ button {
 }
 .comparador-linha {
   position: absolute; top: 0; bottom: 0; left: var(--posicao);
-  z-index: 3; width: 2px; background: #fff;
+  z-index: 3; width: 2px; background: var(--fb-color-surface-light);
   transform: translateX(-50%); pointer-events: none;
 }
 .comparador-controle {
@@ -2644,17 +2685,17 @@ button {
   left: clamp(calc(var(--handle-size) / 2), var(--posicao), calc(100% - var(--handle-size) / 2));
   width: var(--handle-size); height: var(--handle-size);
   display: grid; place-items: center;
-  color: #fff; background: #171a19;
-  border: 2px solid #fff; border-radius: 50%;
+  color: var(--fb-color-on-dark); background: var(--fb-color-bg-dark);
+  border: 2px solid var(--fb-color-surface-light); border-radius: 50%;
   transform: translate(-50%, -50%);
-  box-shadow: 0 4px 18px #0003;
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--fb-color-shadow) 20%, transparent);
   pointer-events: none;
 }
 .comparador-controle svg { width: 32px; height: 24px; }
 .comparador-legenda {
   position: absolute; top: 24px; z-index: 4;
-  padding: 10px 14px; background: #171a19e8;
-  color: #fff; font-size: 11px; font-weight: 700;
+  padding: 10px 14px; background: color-mix(in srgb, var(--fb-color-bg-dark) 90.98%, transparent);
+  color: var(--fb-color-on-dark); font-size: 11px; font-weight: 700;
   letter-spacing: .08em; text-transform: uppercase;
   pointer-events: none;
 }
@@ -2692,19 +2733,19 @@ button {
 
 
 /* EXPLORADOR ESTRUTURAL — FERROBRAN */
-.estrutura { --explorer-green:#4f702f; --explorer-line:#d4dacf; width:100%; padding:64px var(--site-gutter,24px); background:#f5f4f0; color:#252925; scroll-margin-top:100px; }
+.estrutura { --explorer-green:var(--fb-color-green-dark); --explorer-line:var(--fb-color-line-light); width:100%; padding:64px var(--site-gutter,24px); background:var(--fb-color-bg-light); color:var(--fb-color-ink); scroll-margin-top:100px; }
 .estrutura__container {width:100%; max-width:var(--site-container,1280px); margin-inline:auto; min-width:0; display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); grid-template-areas:"intro diagram" "intro detail"; column-gap:32px; row-gap:16px; align-items:center;}
 .estrutura__introducao {grid-area:intro; display:flex; flex-direction:column; gap:20px; align-items:flex-start; margin:0; min-width:0;}
 .estrutura__introducao span,.estrutura__detalhe-label {display:block; color:var(--explorer-green); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:12px;}
 .estrutura__introducao h2 {font-size:clamp(30px,2.7vw,40px); line-height:1.13; letter-spacing:-.035em; margin:0; max-width:760px;}
-.estrutura__introducao p,.estrutura__detalhe p {color:#555e53; font-size:15px; line-height:1.65; margin:0;}
+.estrutura__introducao p,.estrutura__detalhe p {color:var(--fb-color-muted); font-size:15px; line-height:1.65; margin:0;}
 .estrutura__diagrama {grid-area:diagram; display:grid; grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(0,150px); gap:12px; align-items:center; padding:0;}
 .estrutura__lista {display:grid; gap:18px; min-width:0;}
-.estrutura__item {display:grid; grid-template-columns:20px minmax(0,1fr); gap:7px; text-align:left; width:100%; border:0; border-bottom:1px solid var(--explorer-line); padding:14px 0; background:none; color:#252925; font:inherit; cursor:pointer; min-height:78px;}
+.estrutura__item {display:grid; grid-template-columns:20px minmax(0,1fr); gap:7px; text-align:left; width:100%; border:0; border-bottom:1px solid var(--explorer-line); padding:14px 0; background:none; color:var(--fb-color-ink); font:inherit; cursor:pointer; min-height:78px;}
 .estrutura__numero {font-size:12px; font-weight:700; color:var(--explorer-green); padding-top:2px;}
 .estrutura__item strong {display:block; font-size:13px; line-height:1.35; color:var(--explorer-green); text-transform:uppercase;}
-.estrutura__item small {display:block; margin-top:6px; color:#555e53; font-size:13px; line-height:1.5;}
-.estrutura__item.is-active {border-color:var(--explorer-green); background:#e8ede1;}
+.estrutura__item small {display:block; margin-top:6px; color:var(--fb-color-muted); font-size:13px; line-height:1.5;}
+.estrutura__item.is-active {border-color:var(--explorer-green); background:var(--fb-color-green-soft);}
 .estrutura__imagem {min-width:0; margin:0;}
 .estrutura__modelo {position:relative; width:100%; aspect-ratio:3/2; isolation:isolate;}
 .estrutura__modelo img,.estrutura__overlay {position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:contain; pointer-events:none;}
@@ -2713,10 +2754,10 @@ button {
 .estrutura__overlay g {opacity:0; transition:opacity .2s ease;}
 .estrutura__overlay g.is-active {opacity:1;}
 .estrutura__hotspot {position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); width:44px; height:44px; display:grid; place-items:center; border:0; padding:0; background:none; cursor:pointer; z-index:2;}
-.estrutura__hotspot span {display:grid; place-items:center; width:28px; height:28px; border:1.5px solid var(--explorer-green); border-radius:50%; background:#f5f4f0; color:#35501e; font-size:11px; font-weight:700; box-shadow:0 0 0 2px #ffffffb0;}
-.estrutura__hotspot.is-active span {background:var(--explorer-green); color:white;}
+.estrutura__hotspot span {display:grid; place-items:center; width:28px; height:28px; border:1.5px solid var(--explorer-green); border-radius:50%; background:var(--fb-color-surface-light); color:var(--fb-color-green-dark); font-size:11px; font-weight:700; box-shadow:0 0 0 2px color-mix(in srgb, var(--fb-color-surface-light) 69.02%, transparent);}
+.estrutura__hotspot.is-active span {background:var(--explorer-green); color:var(--fb-color-on-dark);}
 .estrutura__hotspot.is-active {z-index:3;}
-.estrutura__imagem figcaption {font-size:11px; color:#646b62; text-align:center; margin-top:8px;}
+.estrutura__imagem figcaption {font-size:11px; color:var(--fb-color-muted); text-align:center; margin-top:8px;}
 .estrutura__detalhe {grid-area:detail; display:flex; justify-content:space-between; align-items:center; gap:16px; padding-top:16px; min-height:116px; border-top:1px solid var(--explorer-line);}
 .estrutura__detalhe h3 {font-size:20px; margin:0 0 6px; letter-spacing:-.02em;}
 .estrutura__detalhe-label {margin-bottom:6px;}
@@ -2731,461 +2772,527 @@ button {
    SECTION
 ========================================================== */
 
+/* =====================================================
+   FERROBRAN — FABRICAÇÃO E CAPACIDADE INDUSTRIAL
+===================================================== */
+
 .fb-fabricacao-2026 {
-  width: 100%;
+    --fb-bg: var(--site-dark-bg, var(--fb-color-bg-dark));
+    --fb-surface: var(--fb-color-surface-dark);
+    --fb-accent: var(--fb-color-green-light);
+    --fb-white: var(--fb-color-on-dark);
+    --fb-muted: var(--fb-color-muted-dark);
+    --fb-border: var(--fb-color-line-dark);
+    --fb-height: clamp(410px, 50vh, 480px);
+    --fb-radius: 8px;
 
-  padding: 60px 40px;
+    width: 100%;
+    padding: clamp(48px, 6vh, 80px) var(--site-gutter);
 
-   background:
-        linear-gradient(
-            90deg,
-            rgba(7, 12, 15, 0.99) 0%,
-            rgba(8, 14, 18, 0.98) 48%,
-            rgba(10, 16, 20, 0.98) 100%
-        );
+    background: var(--fb-bg);
+    color: var(--fb-white);
 
-  border-bottom:
-    1px solid rgba(255, 255, 255, 0.18);
-
-  overflow: hidden;
+    overflow: hidden;
+    scroll-margin-top: 100px;
 }
 
-.fb-fabricacao-2026 img{
-  border-radius: 15px 15px 0 0 ;
-  -webkit-border-radius: 15px 15px 0 0 ;
-  -moz-border-radius: 15px 15px 0 0 ;
-  -ms-border-radius: 15px 15px 0 0 ;
-  -o-border-radius: 15px 15px 0 0 ;
-}
-
-/* ==========================================================
+/* =====================================================
    CONTAINER
-========================================================== */
+===================================================== */
 
 .fb-fabricacao-2026__container {
-  width: 100%;
-  max-width: var(--site-container);
-
-  margin: 0 auto;
+    width: 100%;
+    max-width: var(--site-container);
+    margin-inline: auto;
 }
 
-
-/* ==========================================================
+/* =====================================================
    GRID PRINCIPAL
-========================================================== */
+===================================================== */
 
 .fb-fabricacao-2026__layout {
-  width: 100%;
+    display: grid;
 
-  display: grid;
+    grid-template-columns:
+        minmax(225px, 0.86fr)
+        minmax(0, 2fr)
+        minmax(0, 1fr);
 
-  grid-template-columns:
-  minmax(220px, 270px)
-    minmax(0, 2fr)
-    minmax(0, 1fr);
+    align-items: stretch;
+    gap: 24px;
 
-  align-items: stretch;
-
-  gap: 0;
+    width: 100%;
 }
 
+.fb-fabricacao-2026__layout > * {
+    min-width: 0;
+}
 
-/* ==========================================================
-   TEXTO
-========================================================== */
+/* =====================================================
+   TEXTO INSTITUCIONAL
+===================================================== */
 
 .fb-fabricacao-2026__texto {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 
-  }
+    padding-right: 10px;
+}
 
+/* SOBRETÍTULO */
 
 .fb-fabricacao-2026__subtitulo {
-  margin-bottom: 18px;
-  text-transform: uppercase;
-  color: #588728;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
+    display: block;
 
+    margin-bottom: 20px;
+
+    color: var(--fb-accent);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
 }
 
+/* HEADLINE */
 
 .fb-fabricacao-2026__texto h2 {
-  margin:
-    0
-    0
-    22px;
+    max-width: 100%;
+    margin: 0 0 24px;
 
-  max-width: 260px;
+    color: var(--fb-white);
 
-  color: #ffffff;
-
-  font-size: 34px;
-
-  line-height: 1.04;
-
-  letter-spacing: -1.2px;
-
-  font-weight: 400;
+    font-size: clamp(30px, 2.5vw, 38px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.04em;
 }
-
 
 .fb-fabricacao-2026__texto h2 strong {
-  display: block;
+    display: block;
 
-  color: #ffffff;
+    color: var(--fb-color-on-dark);
 
-  font-weight: 700;
+    font-weight: 700;
 }
 
+/* DESCRIÇÃO */
 
 .fb-fabricacao-2026__texto p {
-  margin: 0;
+    max-width: 320px;
+    margin: 0;
 
-  max-width: 270px;
+    color: var(--fb-muted);
 
-  color:
-    rgba(255, 255, 255, 0.66);
-
-  font-size: 14px;
-
-  line-height: 1.55;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
 }
-
 
 .fb-fabricacao-2026__texto p strong {
-  color: #ffffff;
-
-  font-weight: 600;
+    color: var(--fb-white);
+    font-weight: 600;
 }
 
-
-/* ==========================================================
-   CENTRO
-========================================================== */
+/* =====================================================
+   CONJUNTO CENTRAL
+===================================================== */
 
 .fb-fabricacao-2026__centro {
-  height: 390px;
-  width: 95%;
-  display: grid;
+    display: grid;
 
-  grid-template-rows:
-    minmax(0, 1fr)
-    90px;
+    grid-template-rows:
+        minmax(0, 1fr)
+        auto;
 
-  overflow: hidden;
+    width: 100%;
+    height: var(--fb-height);
+
+    background: var(--fb-surface);
+
+    border: 1px solid var(--fb-border);
+    border-radius: var(--fb-radius);
+
+    overflow: hidden;
 }
 
+/* =====================================================
+   FOTOGRAFIAS
+===================================================== */
 
-/* ==========================================================
-   IMAGEM CENTRAL
-========================================================== */
+.fb-fabricacao-2026__imagem-principal,
+.fb-fabricacao-2026__imagem-lateral {
+    position: relative;
 
-.fb-fabricacao-2026__imagem-principal {
-  width: 100%;
-  height: 100%;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
 
-  margin: 0;
+    margin: 0;
+    padding: 0;
 
-  overflow: hidden;
-
-  background: #09100d;
+    overflow: hidden;
+    background: var(--fb-color-surface-dark);
 }
 
+.fb-fabricacao-2026__imagem-principal img,
+.fb-fabricacao-2026__imagem-lateral img {
+    display: block;
 
-.fb-fabricacao-2026__imagem-principal img {
-  width: 100%;
-  height: 100%;
+    width: 100%;
+    height: 100%;
 
-  display: block;
+    object-fit: cover;
+    object-position: center;
 
-  object-fit: cover;
+    border-radius: 0;
 
-  object-position: center;
+    filter: saturate(0.92) contrast(1.03);
 
-  transition:
-    transform 0.45s ease;
+    transition:
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.4s ease;
 }
 
-
-.fb-fabricacao-2026__imagem-principal:hover img {
-  transform: scale(1.025);
-}
-
-
-/* ==========================================================
-   INDICADORES
-========================================================== */
+/* =====================================================
+   INDICADORES INSTITUCIONAIS
+===================================================== */
 
 .fb-fabricacao-2026__indicadores {
-  width: 100%;
-  height: 90px;
-  display: grid;
-  grid-template-columns:    repeat(6, minmax(0, 1fr));
-  border-radius: 0 0  15px 15px  ;
-  background: #0e0e0e60;
-  -webkit-border-radius: 0 0  15px 15px  ;
-  -moz-border-radius: 0 0  15px 15px  ;
-  -ms-border-radius: 0 0  15px 15px  ;
-  -o-border-radius: 0 0  15px 15px  ;
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    width: 100%;
+
+    background: var(--fb-surface);
+
+    border-top: 1px solid var(--fb-border);
 }
 
-
-/* indicador */
+/* INDICADOR INDIVIDUAL */
 
 .fb-fabricacao-2026__indicador {
-  min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-  display: flex;
+    min-width: 0;
+    min-height: 116px;
 
-  flex-direction: column;
+    padding: 14px 5px;
+    gap: 8px;
 
-  align-items: center;
-  justify-content: center;
+    text-align: center;
 
-  gap: 4px;
-
-  text-align: center;
-
-  padding: 8px 5px;
-
-  border-right:
-    1px solid rgba(255, 255, 255, 0.15);
+    border-right: 1px solid var(--fb-border);
 }
-
 
 .fb-fabricacao-2026__indicador:last-child {
-  border-right: none;
+    border-right: none;
 }
 
-
-/* ícone */
+/* ÍCONES */
 
 .fb-fabricacao-2026__indicador > i {
-  margin-bottom: 2px;
+    display: block;
 
-  color: #8fd126;
+    margin: 0;
 
-  font-size: 20px;
+    color: var(--fb-accent);
 
-  line-height: 1;
+    font-size: 26px;
+    line-height: 1;
 }
 
-
-/* textos */
+/* TEXTOS DOS INDICADORES */
 
 .fb-fabricacao-2026__indicador div {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
-  align-items: center;
-
-  gap: 2px;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
 }
-
 
 .fb-fabricacao-2026__indicador strong {
-  display: block;
+    display: block;
 
-  color: #ffffff;
+    color: var(--fb-white);
 
-  font-size: 11px;
+    font-size: clamp(14px, 1.1vw, 16px);
+    font-weight: 700;
+    line-height: 1.25;
 
-  font-weight: 600;
-
-  line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word;
 }
-
 
 .fb-fabricacao-2026__indicador span {
-  display: block;
+    display: block;
 
-  color:
-    rgba(255, 255, 255, 0.55);
+    color: var(--fb-color-muted-dark);
 
-  font-size: 8px;
-
-  line-height: 1.2;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
 }
 
-
-/* ==========================================================
-   COLUNA DIREITA
-========================================================== */
+/* =====================================================
+   IMAGEM LATERAL
+===================================================== */
 
 .fb-fabricacao-2026__galeria {
-  height: 390px;
+    width: 100%;
+    height: var(--fb-height);
 
-  overflow: hidden;
+    border: 1px solid var(--fb-border);
+    border-radius: var(--fb-radius);
+
+    overflow: hidden;
 }
 
-
-/* ==========================================================
-   IMAGEM DIREITA
-========================================================== */
-
-.fb-fabricacao-2026__imagem-lateral {
-  width: 100%;
-  height: 100%;
-
-  margin: 0;
-
-  overflow: hidden;
-
-  background: #09100d;
-}
-
+/* ENQUADRAMENTO DO SOLDADOR */
 
 .fb-fabricacao-2026__imagem-lateral img {
-  width: 100%;
-  height: 100%;
-
-  display: block;
-
-  object-fit: cover;
-
-  object-position: center;
-
-  transition:
-    transform 0.45s ease;
+    object-position: 55% center;
 }
 
+/* =====================================================
+   MICROINTERAÇÕES
+===================================================== */
 
-.fb-fabricacao-2026__imagem-lateral:hover img {
-  transform: scale(1.025);
+@media (hover: hover) and (pointer: fine) {
+
+    .fb-fabricacao-2026__imagem-principal:hover img,
+    .fb-fabricacao-2026__imagem-lateral:hover img {
+        transform: scale(1.035);
+
+        filter: saturate(1) contrast(1.03);
+    }
+
 }
 
+/* =====================================================
+   NOTEBOOKS
+===================================================== */
 
-/* ==========================================================
-   TABLET
-========================================================== */
+@media (min-width: 1151px) and (max-height: 900px) {
+
+    .fb-fabricacao-2026 {
+        --fb-height: clamp(340px, 55svh, 410px);
+
+        padding-block: 40px;
+    }
+
+    .fb-fabricacao-2026 .fb-fabricacao-2026__layout {
+        gap: 20px;
+    }
+
+    .fb-fabricacao-2026__texto h2 {
+        font-size: clamp(27px, 2.3vw, 32px);
+        margin-bottom: 18px;
+    }
+
+    .fb-fabricacao-2026__subtitulo {
+        margin-bottom: 14px;
+        font-size: 12px;
+    }
+
+    .fb-fabricacao-2026__texto p {
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    .fb-fabricacao-2026__indicador {
+        min-height: 108px;
+        padding: 10px 4px;
+        gap: 7px;
+    }
+
+    .fb-fabricacao-2026__indicador > i {
+        font-size: 24px;
+    }
+
+    .fb-fabricacao-2026__indicador strong {
+        font-size: 14px;
+    }
+
+    .fb-fabricacao-2026__indicador span {
+        font-size: 12px;
+    }
+
+}
+
+/* =====================================================
+   TABLETS E NOTEBOOKS ESTREITOS
+===================================================== */
 
 @media (max-width: 1150px) {
 
-  .fb-fabricacao-2026__layout {
-    grid-template-columns:
-      260px
-      1fr;
-  }
+    .fb-fabricacao-2026 {
+        --fb-height: 420px;
 
+        padding-block: 48px;
+    }
 
-  .fb-fabricacao-2026__galeria {
-    grid-column:
-      1 / -1;
+    .fb-fabricacao-2026 .fb-fabricacao-2026__layout {
+        grid-template-columns:
+            minmax(0, 1.8fr)
+            minmax(0, 1fr);
 
-    height: 380px;
-  }
+        gap: 24px;
+    }
 
+    .fb-fabricacao-2026__texto {
+        grid-column: 1 / -1;
+        padding: 0;
+    }
 
-  .fb-fabricacao-2026__centro {
-    height: auto;
+    .fb-fabricacao-2026__texto h2 {
+        max-width: 620px;
+        font-size: 34px;
+    }
 
-    grid-template-rows:
-      300px
-      auto;
-  }
+    .fb-fabricacao-2026__texto p {
+        max-width: 580px;
+    }
 
+    .fb-fabricacao-2026__indicadores {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
 
-  .fb-fabricacao-2026__indicadores {
-    height: auto;
+    .fb-fabricacao-2026__indicador {
+        min-height: 100px;
+    }
 
-    grid-template-columns:
-      repeat(3, 1fr);
-  }
+    .fb-fabricacao-2026__indicador:nth-child(3n) {
+        border-right: none;
+    }
 
-
-  .fb-fabricacao-2026__indicador {
-    min-height: 80px;
-  }
+    .fb-fabricacao-2026__indicador:nth-child(-n + 3) {
+        border-bottom: 1px solid var(--fb-border);
+    }
 
 }
 
-
-/* ==========================================================
+/* =====================================================
    MOBILE
-========================================================== */
+===================================================== */
 
 @media (max-width: 700px) {
 
-  .fb-fabricacao-2026 {
-    padding:
-      55px
-      20px;
-  }
+    .fb-fabricacao-2026 {
+        padding-block: 40px;
+    }
 
+    .fb-fabricacao-2026 .fb-fabricacao-2026__layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
 
-  .fb-fabricacao-2026__layout {
-    display: flex;
+        gap: 20px;
+    }
 
-    flex-direction: column;
-  }
+    .fb-fabricacao-2026 .fb-fabricacao-2026__texto {
+        padding: 0 0 4px;
+    }
 
+    .fb-fabricacao-2026__subtitulo {
+        margin-bottom: 14px;
+        font-size: 12px;
+    }
 
-  /* texto */
+    .fb-fabricacao-2026__texto h2 {
+        font-size: clamp(30px, 8vw, 36px);
+        margin-bottom: 16px;
+    }
 
-  .fb-fabricacao-2026__texto {
-    padding:
-      0
-      0
-      30px;
-  }
+    .fb-fabricacao-2026__texto p {
+        font-size: 15px;
+    }
 
+    .fb-fabricacao-2026__centro {
+        height: auto;
+        grid-template-rows: auto auto;
+    }
 
-  .fb-fabricacao-2026__texto h2 {
-    max-width: 100%;
+    .fb-fabricacao-2026__imagem-principal {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
 
-    font-size: 38px;
-  }
+    .fb-fabricacao-2026__indicador {
+        min-height: 104px;
+        padding: 12px 5px;
+    }
 
+    .fb-fabricacao-2026__indicador > i {
+        font-size: 24px;
+    }
 
-  .fb-fabricacao-2026__texto p {
-    max-width: 100%;
+    .fb-fabricacao-2026__indicador strong {
+        font-size: 14px;
+    }
 
-    font-size: 13px;
-  }
+    .fb-fabricacao-2026__indicador span {
+        font-size: 13px;
+    }
 
-
-  /* centro */
-
-  .fb-fabricacao-2026__centro {
-    display: flex;
-
-    flex-direction: column;
-
-    height: auto;
-  }
-
-
-  .fb-fabricacao-2026__imagem-principal {
-    height: 260px;
-  }
-
-
-  /* indicadores */
-
-  .fb-fabricacao-2026__indicadores {
-    grid-template-columns:
-      repeat(2, 1fr);
-  }
-
-
-  .fb-fabricacao-2026__indicador {
-    min-height: 82px;
-  }
-
-
-  /* direita */
-
-  .fb-fabricacao-2026__galeria {
-    height: 320px;
-
-    margin-top: 14px;
-  }
+    .fb-fabricacao-2026__galeria {
+        height: 280px;
+        margin: 0;
+    }
 
 }
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 380px) {
+
+    .fb-fabricacao-2026__indicadores {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .fb-fabricacao-2026__indicador:nth-child(n) {
+        border-right: 1px solid var(--fb-border);
+        border-bottom: 1px solid var(--fb-border);
+    }
+
+    .fb-fabricacao-2026__indicador:nth-child(2n) {
+        border-right: none;
+    }
+
+    .fb-fabricacao-2026__indicador:nth-last-child(-n + 2) {
+        border-bottom: none;
+    }
+
+}
+
+/* =====================================================
+   ACESSIBILIDADE
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fb-fabricacao-2026 img {
+        transition: none;
+    }
+
+    .fb-fabricacao-2026__imagem-principal:hover img,
+    .fb-fabricacao-2026__imagem-lateral:hover img {
+        transform: none;
+    }
+
+}
+
 /* =====================================================
    SECTION - PROPOSTA / CONTATO
 ===================================================== */
@@ -3203,12 +3310,7 @@ button {
     padding: 60px 40px;
 
     background:
-        linear-gradient(
-            90deg,
-            rgba(7, 12, 15, 0.99) 0%,
-            rgba(8, 14, 18, 0.98) 48%,
-            rgba(10, 16, 20, 0.98) 100%
-        );
+        var(--site-dark-bg, var(--fb-color-bg-dark));
 
     overflow: hidden;
 }
@@ -3300,7 +3402,7 @@ button {
 
     margin-bottom: 15px;
 
-    color: #1ca943;
+    color: var(--fb-color-green-light);
 
     font-size: 11px;
 
@@ -3317,7 +3419,7 @@ button {
 .proposal-title {
     margin: 0;
 
-    color: #ffffff;
+    color: var(--fb-color-on-dark);
 
     font-size: clamp(42px, 4vw, 58px);
 
@@ -3334,7 +3436,7 @@ button {
 
     margin-top: 7px;
 
-    color: #159f3c;
+    color: var(--fb-color-green-light);
 }
 
 
@@ -3346,7 +3448,7 @@ button {
     margin-top: 22px;
     margin-bottom: 0;
 
-    color: rgba(255, 255, 255, 0.68);
+    color: var(--fb-color-muted-dark);
 
     font-size: 15px;
 
@@ -3363,7 +3465,7 @@ button {
     margin-top: 22px;
     margin-bottom: 18px;
 
-    background: #159f3c;
+    background: var(--fb-color-green);
 }
 
 
@@ -3391,7 +3493,7 @@ button {
     padding: 14px 0;
 
     border-bottom:
-        1px solid rgba(255, 255, 255, 0.06);
+        1px solid var(--fb-color-line-dark);
 }
 
 
@@ -3413,15 +3515,15 @@ button {
 
     flex-shrink: 0;
 
-    color: #18a641;
+    color: var(--fb-color-green-light);
 
     border:
-        1px solid rgba(255, 255, 255, 0.14);
+        1px solid var(--fb-color-line-dark);
 
     border-radius: 12px;
 
     background:
-        rgba(255, 255, 255, 0.02);
+        color-mix(in srgb, var(--fb-color-surface-light) 2%, transparent);
 
     transition:
         border-color 0.25s ease,
@@ -3434,10 +3536,10 @@ button {
     transform: translateY(-2px);
 
     border-color:
-        rgba(24, 166, 65, 0.45);
+        color-mix(in srgb, var(--fb-color-green) 45%, transparent);
 
     background:
-        rgba(24, 166, 65, 0.05);
+        color-mix(in srgb, var(--fb-color-green) 5%, transparent);
 }
 
 
@@ -3452,7 +3554,7 @@ button {
 .proposal-benefit h3 {
     margin: 0 0 4px;
 
-    color: #ffffff;
+    color: var(--fb-color-on-dark);
 
     font-size: 15px;
 
@@ -3467,7 +3569,7 @@ button {
 
     margin: 0;
 
-    color: rgba(255, 255, 255, 0.57);
+    color: var(--fb-color-muted-dark);
 
     font-size: 12px;
 
@@ -3493,15 +3595,15 @@ button {
 
     padding: 30px 32px;
 
-    background: #f8f7f2;
+    background: var(--fb-color-surface-light);
 
     border:
-        1px solid rgba(255, 255, 255, 0.08);
+        1px solid var(--fb-color-line-dark);
 
     border-radius: 14px;
 
     box-shadow:
-        0 25px 60px rgba(0, 0, 0, 0.28);
+        0 25px 60px color-mix(in srgb, var(--fb-color-shadow) 28%, transparent);
 }
 
 
@@ -3515,7 +3617,7 @@ button {
 .proposal-form-header h3 {
     margin: 0 0 4px;
 
-    color: #191c20;
+    color: var(--fb-color-ink);
 
     font-size: 23px;
 
@@ -3530,7 +3632,7 @@ button {
 .proposal-form-header p {
     margin: 0;
 
-    color: #777777;
+    color: var(--fb-color-muted);
 
     font-size: 12px;
 
@@ -3568,7 +3670,7 @@ button {
 
 
 .proposal-field label {
-    color: #25282b;
+    color: var(--fb-color-ink);
 
     font-size: 12px;
 
@@ -3581,7 +3683,7 @@ button {
 .proposal-field label span {
     margin-left: 3px;
 
-    color: #179a3b;
+    color: var(--fb-color-green-dark);
 }
 
 
@@ -3595,15 +3697,15 @@ button {
     padding: 11px 13px;
 
     border:
-        1px solid #d9d9d5;
+        1px solid var(--fb-color-line-light);
 
     border-radius: 7px;
 
     outline: none;
 
-    background: #ffffff;
+    background: var(--fb-color-surface-light);
 
-    color: #222222;
+    color: var(--fb-color-ink);
 
     font-family: inherit;
 
@@ -3630,7 +3732,7 @@ button {
 
 .proposal-field input::placeholder,
 .proposal-field textarea::placeholder {
-    color: #aaaaaa;
+    color: var(--fb-color-muted);
 }
 
 
@@ -3646,12 +3748,12 @@ button {
 .proposal-field input:focus,
 .proposal-field select:focus,
 .proposal-field textarea:focus {
-    border-color: #169d3d;
+    border-color: var(--fb-color-green);
 
     box-shadow:
-        0 0 0 3px rgba(22, 157, 61, 0.08);
+        0 0 0 3px color-mix(in srgb, var(--fb-color-green) 8%, transparent);
 
-    background: #ffffff;
+    background: var(--fb-color-surface-light);
 }
 
 
@@ -3699,12 +3801,12 @@ button {
 
     flex-shrink: 0;
 
-    accent-color: #169d3d;
+    accent-color: var(--fb-color-green);
 }
 
 
 .proposal-consent > span {
-    color: #5c5c5c;
+    color: var(--fb-color-muted);
 
     font-size: 10px;
 
@@ -3717,7 +3819,7 @@ button {
 
     margin-top: 2px;
 
-    color: #929292;
+    color: var(--fb-color-muted);
 
     font-size: 9px;
 
@@ -3749,11 +3851,11 @@ button {
     background:
         linear-gradient(
             90deg,
-            #14973a,
-            #1bad48
+            var(--fb-color-green),
+            var(--fb-color-green)
         );
 
-    color: #ffffff;
+    color: var(--fb-color-on-dark);
 
     font-family: inherit;
 
@@ -3776,7 +3878,7 @@ button {
     transform: translateY(-2px);
 
     box-shadow:
-        0 10px 22px rgba(22, 157, 61, 0.22);
+        0 10px 22px color-mix(in srgb, var(--fb-color-green) 22%, transparent);
 
     filter: brightness(1.03);
 }
@@ -3805,9 +3907,9 @@ button {
     height: 18px;
 
     border:
-        2px solid rgba(255, 255, 255, 0.38);
+        2px solid color-mix(in srgb, var(--fb-color-surface-light) 38%, transparent);
 
-    border-top-color: #ffffff;
+    border-top-color: var(--fb-color-surface-light);
 
     border-radius: 50%;
 
@@ -3855,22 +3957,22 @@ button {
 .proposal-message.success {
     display: block;
 
-    color: #0b7630;
+    color: var(--fb-color-green-dark);
 
-    background: #e7f6eb;
+    background: var(--fb-color-green-soft);
 
-    border: 1px solid #c9e9d0;
+    border: 1px solid var(--fb-color-success-border);
 }
 
 
 .proposal-message.error {
     display: block;
 
-    color: #9b2b2b;
+    color: var(--fb-color-error);
 
-    background: #fbeaea;
+    background: var(--fb-color-error-bg);
 
-    border: 1px solid #f0cccc;
+    border: 1px solid var(--fb-color-error-border);
 }
 
 
@@ -3900,15 +4002,15 @@ button {
     align-items: center;
     justify-content: center;
 
-    color: #19a641;
+    color: var(--fb-color-green-light);
 
     border:
-        1px solid rgba(255, 255, 255, 0.11);
+        1px solid var(--fb-color-line-dark);
 
     border-radius: 10px;
 
     background:
-        rgba(255, 255, 255, 0.025);
+        color-mix(in srgb, var(--fb-color-surface-light) 2.5%, transparent);
 }
 
 
@@ -3923,7 +4025,7 @@ button {
 
     margin-bottom: 3px;
 
-    color: #ffffff;
+    color: var(--fb-color-on-dark);
 
     font-size: 12px;
 
@@ -3936,7 +4038,7 @@ button {
 .proposal-trust p {
     margin: 0;
 
-    color: rgba(255, 255, 255, 0.48);
+    color: var(--fb-color-muted-dark);
 
     font-size: 10px;
 
@@ -4199,22 +4301,17 @@ button {
 ========================================================= */
 
 .fb-footer {
-  --footer-bg: #061524;
-  --footer-green: #20b548;
-  --footer-white: #f5f7f8;
-  --footer-text: #d3d8dc;
-  --footer-muted: #b3bbc2;
-  --footer-line: rgba(255, 255, 255, 0.11);
+  --footer-bg: var(--site-dark-bg, var(--fb-color-bg-dark));
+  --footer-green: var(--fb-color-green-light);
+  --footer-white: var(--fb-color-on-dark);
+  --footer-text: var(--fb-color-muted-dark);
+  --footer-muted: var(--fb-color-muted-dark);
+  --footer-line: var(--fb-color-line-dark);
 
   width: 100%;
 
       background:
-        linear-gradient(
-            90deg,
-            rgba(7, 12, 15, 0.99) 0%,
-            rgba(8, 14, 18, 0.98) 48%,
-            rgba(10, 16, 20, 0.98) 100%
-        );
+        var(--footer-bg);
 
 
   color: var(--footer-white);
@@ -4374,10 +4471,10 @@ button {
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid color-mix(in srgb, var(--fb-color-surface-light) 55%, transparent);
   border-radius: 5px;
 
-  color: #ffffff;
+  color: var(--fb-color-on-dark);
 
   text-decoration: none;
 
@@ -4429,8 +4526,8 @@ button {
 
 
 .fb-footer__social-link:hover {
-  background: var(--footer-green);
-  border-color: var(--footer-green);
+  background: var(--fb-color-green);
+  border-color: var(--fb-color-green);
 
   transform: translateY(-2px);
 }
@@ -4512,7 +4609,7 @@ button {
   padding-bottom: 17px;
   margin-bottom: 17px;
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--fb-color-line-dark);
 }
 
 
@@ -4562,7 +4659,7 @@ button {
 
   margin-bottom: 5px;
 
-  color: #d4d9dd;
+  color: var(--fb-color-muted-dark);
 
   font-size: 11px;
   font-weight: 400;
@@ -5249,7 +5346,7 @@ button {
 
     padding: 120px var(--site-gutter) 60px;
 
-    background: #081509 url("img/casa-finalizada.jpg")
+    background: #0d160e url("img/casa-finalizada.jpg")
                 center / cover no-repeat;
 }
 
@@ -5303,6 +5400,40 @@ button {
     margin-inline: auto;
 }
 
+/* TIPOGRAFIA — HIERARQUIA DA HERO */
+.hero-banner .txt-hero h1 {
+    width: 100%;
+    max-width: 860px;
+    margin: 0;
+    color: var(--fb-color-on-dark);
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -2.6px;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.20);
+}
+
+.hero-banner .txt-hero h1 span {
+    display: block;
+    margin-top: 10px;
+    color: #22a443;
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -2.2px;
+    text-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+}
+
+.hero-banner .txt-hero > p {
+    width: 100%;
+    max-width: 760px;
+    margin: 28px 0 26px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
 /* ========================================
    TABLETS
 ======================================== */
@@ -5327,6 +5458,17 @@ button {
             rgba(8, 25, 6, 0.20) 100%
         );
     }
+
+    .hero-banner .txt-hero h1 {
+        font-size: clamp(42px, 5.6vw, 58px);
+        max-width: 760px;
+    }
+
+    .hero-banner .txt-hero > p {
+        max-width: 640px;
+        font-size: 15px;
+    }
+
 }
 
 /* ========================================
@@ -5425,22 +5567,25 @@ button {
         margin: 0;
         padding: 0;
 
-        color: #ffffff;
+        color: var(--fb-color-on-dark);
 
         font-size: clamp(25px, 7.5vw, 36px);
         font-weight: 700;
-        line-height: 1.07;
-        letter-spacing: -0.9px;
+        line-height: 1.05;
+        letter-spacing: -1px;
 
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+        text-shadow: 0 2px 12px color-mix(in srgb, var(--fb-color-surface-dark) 15%, transparent);
     }
 
     .hero-banner .txt-hero h1 span {
         display: block;
 
-        margin-top: 3px;
+        margin-top: 4px;
 
-        color: #80d29a;
+        color: #22a443;
+        line-height: 1.02;
+        letter-spacing: -0.9px;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
     }
 
     /* DESCRIÇÃO */
@@ -5451,7 +5596,7 @@ button {
 
         margin: 16px 0 22px;
 
-        color: rgba(255, 255, 255, 0.88);
+        color: rgba(255, 255, 255, 0.86);
 
         font-size: 14px;
         font-weight: 400;
@@ -5491,9 +5636,9 @@ button {
     /* BOTÃO PRINCIPAL */
 
     .hero-banner #hero-buttons #btn-proposta {
-        color: #ffffff;
-        background-color: #148b36;
-        border: 1px solid #148b36;
+        color: var(--fb-color-on-dark);
+        background-color: var(--fb-color-green);
+        border: 1px solid var(--fb-color-green);
     }
 
     /* BOTÃO SECUNDÁRIO */
@@ -5504,7 +5649,7 @@ button {
         background: transparent;
         border: none;
 
-        color: #ffffff;
+        color: var(--fb-color-on-dark);
 
         font-size: 12px;
         font-weight: 500;
@@ -5583,12 +5728,12 @@ button {
     #header .navbar {
         min-height: 60px;
 
-        background: rgba(15, 22, 17, 0.30);
+        background: color-mix(in srgb, var(--fb-color-shadow) 30%, transparent);
 
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
 
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        border: 1px solid color-mix(in srgb, var(--fb-color-surface-light) 12%, transparent);
         border-radius: 8px;
 
         box-shadow: none;
@@ -5611,14 +5756,14 @@ button {
 #header .navbar {
     min-height: 76px;
 
-    background: rgba(15, 22, 17, 0.35);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: color-mix(in srgb, var(--fb-color-shadow) 35%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fb-color-surface-light) 15%, transparent);
     border-radius: 12px;
 
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
 
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--fb-color-shadow) 8%, transparent);
 
     transition:
         background-color 0.35s ease,
@@ -5627,7 +5772,7 @@ button {
 }
 
 #header .nav-link {
-    color: #ffffff !important;
+    color: var(--fb-color-on-dark) !important;
     transition: color 0.3s ease;
 }
 
@@ -5636,22 +5781,22 @@ button {
 ======================================== */
 
 #header.is-scrolled .navbar {
-    background: rgba(255, 255, 255, 0.96);
+    background: color-mix(in srgb, var(--fb-color-surface-light) 96%, transparent);
 
-    border-color: rgba(32, 35, 41, 0.08);
+    border-color: color-mix(in srgb, var(--fb-color-ink) 8%, transparent);
 
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 24px color-mix(in srgb, var(--fb-color-shadow) 6%, transparent);
 }
 
 /* LINKS ESCUROS */
 
 #header.is-scrolled .nav-link {
-    color: #262a28 !important;
+    color: var(--fb-color-ink) !important;
 }
 
 #header.is-scrolled .nav-link:hover,
 #header.is-scrolled .nav-link:focus {
-    color: #148b36 !important;
+    color: var(--fb-color-green-dark) !important;
 }
 
 /* LOGOTIPO ESCURO */
@@ -5663,16 +5808,16 @@ button {
 /* BOTÃO PRINCIPAL */
 
 #header #btn-navbar {
-    background: #148b36;
-    border-color: #148b36;
-    color: #ffffff !important;
+    background: var(--fb-color-green);
+    border-color: var(--fb-color-green);
+    color: var(--fb-color-on-dark) !important;
 
     box-shadow: none;
 }
 
 #header #btn-navbar:hover {
-    background: #11752f;
-    border-color: #11752f;
+    background: var(--fb-color-green-dark);
+    border-color: var(--fb-color-green-dark);
     box-shadow: none;
 }
 
@@ -5706,7 +5851,7 @@ button {
     }
 
     #header.is-scrolled .navbar-collapse {
-        border-top-color: rgba(0, 0, 0, 0.08);
+        border-top-color: color-mix(in srgb, var(--fb-color-shadow) 8%, transparent);
     }
 
 }
@@ -5728,10 +5873,10 @@ button {
 ======================================== */
 
 .system-section {
-    --accent: #148b36;
-    --accent-dark: #11752f;
-    --system-text: #202329;
-    --system-muted: #686c6f;
+    --accent: var(--fb-color-green);
+    --accent-dark: var(--fb-color-green-dark);
+    --system-text: var(--fb-color-ink);
+    --system-muted: var(--fb-color-muted);
 
     position: relative;
 
@@ -5743,7 +5888,7 @@ button {
     display: grid;
     align-items: center;
 
-    background: #f5f3ee;
+    background: var(--fb-color-bg-light);
 
     scroll-margin-top: 100px;
 }
@@ -5851,7 +5996,7 @@ button {
     margin: 24px 0 0;
     padding: 12px 15px;
 
-    border: 1px solid rgba(20, 139, 54, 0.14);
+    border: 1px solid color-mix(in srgb, var(--fb-color-green) 14%, transparent);
     border-radius: 5px;
 
     color: var(--accent-dark);
@@ -5913,7 +6058,7 @@ button {
 
     background: radial-gradient(
         ellipse,
-        rgba(20, 139, 54, 0.065),
+        color-mix(in srgb, var(--fb-color-green) 6.5%, transparent),
         transparent 72%
     );
 
@@ -5950,7 +6095,7 @@ button {
     padding: 16px 8px 16px 0;
 
     border: 0;
-    border-bottom: 1px solid rgba(32, 35, 41, 0.12);
+    border-bottom: 1px solid var(--fb-color-line-light);
 
     background: transparent;
 
@@ -6029,7 +6174,7 @@ button {
 .component-card:hover,
 .component-card:focus-visible,
 .component-card.is-active {
-    background: rgba(20, 139, 54, 0.045);
+    background: color-mix(in srgb, var(--fb-color-green) 4.5%, transparent);
 
     border-bottom-color: var(--accent);
 
@@ -6154,7 +6299,7 @@ button {
 
         gap: 8px;
 
-        border: 1px solid rgba(32, 35, 41, 0.10);
+        border: 1px solid var(--fb-color-line-light);
         border-radius: 5px;
 
         background: transparent;
@@ -6434,13 +6579,13 @@ button {
 ======================================== */
 
 .acasa {
-  --acasa-bg: #f5f3ee;
-  --acasa-text: #202329;
-  --acasa-muted: #686c6f;
-  --acasa-line: #dbe1d8;
-  --acasa-green: #148b36;
-  --acasa-green-dark: #11752f;
-  --acasa-card: #f7f8f4;
+  --acasa-bg: var(--fb-color-bg-light);
+  --acasa-text: var(--fb-color-ink);
+  --acasa-muted: var(--fb-color-muted);
+  --acasa-line: var(--fb-color-line-light);
+  --acasa-green: var(--fb-color-green);
+  --acasa-green-dark: var(--fb-color-green-dark);
+  --acasa-card: var(--fb-color-surface-soft);
 
   padding: 56px 24px;
   background: var(--acasa-bg);
@@ -6515,7 +6660,7 @@ button {
 .acasa-card {
     position: relative;
   padding: 24px 24px 26px;
-  background: rgba(255, 255, 255, 0.34);
+  background: color-mix(in srgb, var(--fb-color-surface-light) 34%, transparent);
   border: 1px solid var(--acasa-line);
   border-radius: 16px;
 }
@@ -6599,7 +6744,7 @@ button {
 
   border-radius: 50%;
   background: var(--acasa-green);
-  color: #fff;
+  color: var(--fb-color-on-dark);
 
   font-size: 14px;
   font-weight: 700;
@@ -6781,7 +6926,7 @@ button {
     padding: 20px;
 
     background: transparent;
-    border: 1px solid #d8dfd4;
+    border: 1px solid var(--fb-color-line-light);
     border-radius: 8px;
 
     box-shadow: none;
@@ -6852,7 +6997,7 @@ button {
     width: 22px;
     height: 22px;
 
-    background: #148b36;
+    background: var(--fb-color-green);
 
     font-size: 10px;
 }
@@ -6978,9 +7123,9 @@ button {
     min-height: 34px;
     margin: 0;
     padding: 0;
-    background: rgba(255, 255, 255, 0.65);
-    color: #545b54;
-    border: 1px solid #d8dfd4;
+    background: color-mix(in srgb, var(--fb-color-surface-light) 65%, transparent);
+    color: var(--fb-color-muted);
+    border: 1px solid var(--fb-color-line-light);
     border-radius: 5px;
     cursor: pointer;
     font-size: 0;
@@ -7005,13 +7150,13 @@ button {
 }
 
 .acasa-card__expandir:hover {
-    background: #148b36;
-    color: #fff;
-    border-color: #148b36;
+    background: var(--fb-color-green);
+    color: var(--fb-color-on-dark);
+    border-color: var(--fb-color-green);
 }
 
 .acasa-card__expandir:focus-visible {
-    outline: 2px solid #148b36;
+    outline: 2px solid var(--fb-color-green);
     outline-offset: 3px;
 }
 
@@ -7024,15 +7169,15 @@ button {
     max-height: 92dvh;
     margin: auto;
     padding: 0;
-    color: #202329;
-    background: #fff;
+    color: var(--fb-color-ink);
+    background: var(--fb-color-surface-light);
     border: none;
     border-radius: 10px;
     overflow: auto;
 }
 
 #acasaModal::backdrop {
-    background: rgba(10, 18, 12, 0.88);
+    background: color-mix(in srgb, var(--fb-color-surface-dark) 88%, transparent);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
 }
@@ -7046,8 +7191,8 @@ button {
     justify-content: space-between;
     gap: 16px;
     padding: 14px 22px;
-    background: #fff;
-    border-bottom: 1px solid #e2e2e2;
+    background: var(--fb-color-surface-light);
+    border-bottom: 1px solid var(--fb-color-line-light);
 }
 
 .acasa-modal__topo strong {
@@ -7063,8 +7208,8 @@ button {
     min-height: 40px;
     flex-shrink: 0;
     padding: 0;
-    background: #f1f2ef;
-    color: #202329;
+    background: var(--fb-color-surface-muted);
+    color: var(--fb-color-ink);
     border: none;
     border-radius: 50%;
     font-size: 28px;
@@ -7073,7 +7218,7 @@ button {
 }
 
 .acasa-modal__fechar:focus-visible {
-    outline: 2px solid #148b36;
+    outline: 2px solid var(--fb-color-green);
     outline-offset: 3px;
 }
 
@@ -7116,3 +7261,854 @@ button {
         min-height: 44px;
     }
 }
+
+/* ========================================
+   FERROBRAN — VISUALIZADOR EM TELA CHEIA
+======================================== */
+
+#acasaModal {
+    box-sizing: border-box;
+
+    width: calc(100vw - 48px);
+    height: calc(100vh - 48px);
+    height: calc(100dvh - 48px);
+
+    max-width: none;
+    max-height: none;
+
+    margin: auto;
+    padding: 0;
+
+    background: var(--fb-color-surface-soft);
+    border: none;
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+#acasaModal[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+/* FUNDO DO MODAL */
+
+#acasaModal::backdrop {
+    background: color-mix(in srgb, var(--fb-color-surface-dark) 85%, transparent);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+#acasaModal .acasa-modal__topo {
+    position: relative;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    padding: 14px 24px;
+
+    background: var(--fb-color-surface-light);
+    border-bottom: 1px solid var(--fb-color-line-light);
+}
+
+#acasaModalTitle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    margin: 0;
+
+    color: var(--fb-color-ink);
+
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* IDENTIFICAÇÃO SUPERIOR */
+
+#acasaModalTitle::before {
+    content: "PLANTA HUMANIZADA";
+
+    color: var(--fb-color-green-dark);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* ========================================
+   BOTÃO FECHAR
+======================================== */
+
+#acasaModalClose {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 40px;
+
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+
+    margin: 0;
+    padding: 0;
+
+    background: var(--fb-color-surface-muted);
+    color: var(--fb-color-ink);
+
+    border: 1px solid var(--fb-color-line-light);
+    border-radius: 6px;
+
+    font-size: 0;
+    line-height: 1;
+
+    overflow: hidden;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* SUBSTITUI O TEXTO PELO ÍCONE X */
+
+#acasaModalClose::before {
+    content: "×";
+
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+#acasaModalClose:hover {
+    background: var(--fb-color-green);
+    color: var(--fb-color-on-dark);
+    border-color: var(--fb-color-green);
+}
+
+#acasaModalClose:focus-visible {
+    outline: 2px solid var(--fb-color-green);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   ÁREA DA PLANTA
+======================================== */
+
+#acasaModal .acasa-modal__conteudo {
+    display: grid;
+    place-items: center;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 24px;
+
+    overflow: auto;
+}
+
+#acasaModalImg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    margin: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    mix-blend-mode: normal;
+}
+
+/* IMPEDE A ROLAGEM DA PÁGINA AO FUNDO */
+
+body:has(#acasaModal[open]) {
+    overflow: hidden;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    #acasaModal {
+        width: calc(100vw - 16px);
+
+        height: calc(100vh - 16px);
+        height: calc(100dvh - 16px);
+
+        border-radius: 8px;
+    }
+
+    #acasaModal .acasa-modal__topo {
+        padding: 12px 16px;
+    }
+
+    #acasaModalTitle {
+        font-size: 16px;
+    }
+
+    #acasaModalClose {
+        flex-basis: 44px;
+
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+    }
+
+    #acasaModal .acasa-modal__conteudo {
+        display: block;
+        padding: 12px;
+
+        overflow: auto;
+    }
+
+    #acasaModalImg {
+        width: 100%;
+        min-width: 1000px;
+
+        height: auto;
+        max-height: none;
+        max-width: none;
+
+        margin: 0;
+    }
+
+}
+
+/* ========================================
+   FERROBRAN — REFINAMENTO DO MODAL
+======================================== */
+
+#acasaModal {
+    width: 86vw;
+    max-width: 1200px;
+
+    height: 76vh;
+    height: 76dvh;
+    max-height: 620px;
+
+    margin: auto;
+    padding: 0;
+
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+
+    background: var(--fb-color-surface-soft);
+}
+
+/* CABEÇALHO */
+
+#acasaModal .acasa-modal__topo {
+    padding: 12px 20px;
+    min-height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#acasaModalTitle {
+    font-size: 16px;
+    gap: 4px;
+}
+
+#acasaModalTitle::before {
+    font-size: 9px;
+}
+
+/* ÁREA DA PLANTA */
+
+#acasaModal .acasa-modal__conteudo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    min-height: 0;
+    padding: 20px;
+
+    overflow: auto;
+}
+
+#acasaModalImg {
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+/* ========================================
+   BOTÃO FECHAR — CENTRALIZAÇÃO DO X
+======================================== */
+
+#acasaModalClose {
+    position: relative;
+
+    width: 36px;
+    height: 36px;
+
+    min-width: 36px;
+    min-height: 36px;
+
+    flex: 0 0 36px;
+
+    padding: 0;
+    margin: 0;
+
+    font-size: 0;
+    line-height: 0;
+
+    background: var(--fb-color-surface-muted);
+    border: 1px solid var(--fb-color-line-light);
+    border-radius: 5px;
+
+    color: var(--fb-color-ink);
+    cursor: pointer;
+}
+
+/* DESENHO DO X */
+
+#acasaModalClose::before,
+#acasaModalClose::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 15px;
+    height: 2px;
+
+    background: currentColor;
+    border-radius: 2px;
+}
+
+#acasaModalClose::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+#acasaModalClose::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+#acasaModalClose:hover {
+    background: var(--fb-color-green);
+    border-color: var(--fb-color-green);
+    color: var(--fb-color-on-dark);
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    #acasaModal {
+        width: calc(100vw - 24px);
+        height: 75dvh;
+        max-height: none;
+    }
+
+    #acasaModal .acasa-modal__topo {
+        padding: 12px 16px;
+    }
+
+    #acasaModal .acasa-modal__conteudo {
+        display: block;
+        padding: 12px;
+    }
+
+    #acasaModalImg {
+        width: 100%;
+        min-width: 1000px;
+        max-width: none;
+
+        height: auto;
+        max-height: none;
+    }
+
+    #acasaModalClose {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        flex-basis: 44px;
+    }
+}
+
+/* ========================================
+   O QUE VOCÊ ESTÁ COMPRANDO
+   OTIMIZAÇÃO PARA NOTEBOOKS
+======================================== */
+
+@media (min-width: 1001px) and (max-height: 900px) {
+
+    .compra {
+        padding-block: 48px;
+    }
+
+    .compra .container {
+        gap: 26px;
+    }
+
+    /* CABEÇALHO */
+
+    .compra-txt span {
+        font-size: 11px;
+        margin-bottom: 12px;
+        letter-spacing: 1.6px;
+    }
+
+    .compra-txt h2 {
+        max-width: 720px;
+        font-size: clamp(28px, 2.5vw, 36px);
+        line-height: 1.15;
+        letter-spacing: -0.8px;
+    }
+
+    /* GRID */
+
+    .compra-boxs {
+        gap: 18px;
+    }
+
+    /* IMAGENS */
+
+    .compra-imagem {
+        aspect-ratio: 16 / 9;
+        max-height: 190px;
+    }
+
+    .compra-imagem img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* CONTEÚDO DOS CARDS */
+
+    .compra-conteudo {
+        padding: 20px;
+    }
+
+    .compra-numero {
+        font-size: 27px;
+        margin-bottom: 12px;
+    }
+
+    .compra-conteudo h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+        line-height: 1.3;
+    }
+
+    .compra-conteudo p {
+        font-size: 13px;
+        line-height: 1.55;
+        margin-bottom: 18px;
+    }
+
+    .compra-conteudo::after {
+        width: 24px;
+    }
+
+}
+
+/* =============================================
+   POR QUE CONSTRUIR COM AÇO?
+   OTIMIZAÇÃO PARA NOTEBOOKS
+============================================= */
+
+@media (min-width: 1025px) and (max-height: 900px) {
+
+    .pqconstruir {
+        padding-block: 48px;
+        min-height: auto;
+    }
+
+    .pqconstruir .container {
+        gap: 28px;
+    }
+
+    /* CABEÇALHO */
+
+    .pqconstruir .const-txt-aco {
+        padding-bottom: 24px;
+    }
+
+    .pqconstruir .const-txt-aco h5 {
+        margin-bottom: 14px;
+
+        font-size: 11px;
+        letter-spacing: 1.6px;
+    }
+
+    .pqconstruir .const-txt-aco p,
+    .pqconstruir .const-txt-aco .process-title {
+        font-size: clamp(30px, 2.8vw, 40px);
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+    }
+
+    /* GRID DAS ETAPAS */
+
+    .pqconstruir .boxs-pqconstruir {
+        --process-gap: 24px;
+
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--process-gap);
+    }
+
+    /* ETAPAS */
+
+    .pqconstruir .boxs-construir {
+        padding: 82px 0 8px;
+    }
+
+    /* NUMERAÇÃO */
+
+    .pqconstruir .boxs-construir::before {
+        font-size: 52px;
+    }
+
+    /* LINHA HORIZONTAL */
+
+    .pqconstruir .boxs-construir::after {
+        top: 64px;
+        right: calc(-1 * var(--process-gap));
+    }
+
+    .pqconstruir .boxs-construir:nth-last-child(
+        1 of .boxs-construir
+    )::after {
+        right: 0;
+    }
+
+    /* ÍCONES */
+
+    .pqconstruir .boxs-construir > i,
+    .pqconstruir .boxs-construir > svg {
+        top: 6px;
+
+        width: 32px;
+        height: 32px;
+
+        font-size: 30px;
+    }
+
+    /* TÍTULOS DAS ETAPAS */
+
+    .pqconstruir .boxs-construir h6,
+    .pqconstruir .boxs-construir .step-title {
+        margin-bottom: 8px;
+
+        font-size: 18px;
+        line-height: 1.3;
+    }
+
+    /* MARCADORES DA TIMELINE */
+
+    .pqconstruir .boxs-construir h6::before,
+    .pqconstruir .boxs-construir .step-title::before {
+        top: -21px;
+
+        width: 7px;
+        height: 7px;
+    }
+
+    /* DESCRIÇÕES */
+
+    .pqconstruir .boxs-construir p {
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+}
+
+
+/* =============================================
+   NOTEBOOKS COM ALTURA REDUZIDA
+============================================= */
+
+@media (min-width: 1025px) and (max-height: 768px) {
+
+    .pqconstruir {
+        padding-block: 32px;
+    }
+
+    .pqconstruir .container {
+        gap: 22px;
+    }
+
+    .pqconstruir .const-txt-aco {
+        padding-bottom: 20px;
+    }
+
+    .pqconstruir .const-txt-aco h5 {
+        margin-bottom: 10px;
+    }
+
+    .pqconstruir .const-txt-aco p,
+    .pqconstruir .const-txt-aco .process-title {
+        font-size: clamp(28px, 2.5vw, 34px);
+    }
+
+    .pqconstruir .boxs-pqconstruir {
+        --process-gap: 18px;
+    }
+
+    .pqconstruir .boxs-construir {
+        padding-top: 72px;
+    }
+
+    .pqconstruir .boxs-construir::before {
+        font-size: 44px;
+    }
+
+    .pqconstruir .boxs-construir::after {
+        top: 54px;
+    }
+
+    .pqconstruir .boxs-construir > i,
+    .pqconstruir .boxs-construir > svg {
+        width: 28px;
+        height: 28px;
+        font-size: 26px;
+    }
+
+    .pqconstruir .boxs-construir h6,
+    .pqconstruir .boxs-construir .step-title {
+        font-size: 16px;
+    }
+
+    .pqconstruir .boxs-construir p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+}
+
+/* =====================================================
+   FERROBRAN — PROPOSTA | GRAFITE FULL WIDTH
+===================================================== */
+.proposal-section {
+    --proposal-bg: var(--site-dark-bg, var(--fb-color-bg-dark));
+    --proposal-text: var(--fb-color-ink);
+    --proposal-muted: var(--fb-color-muted);
+    --proposal-green: var(--fb-color-green-dark);
+    --proposal-border: var(--fb-color-line-light);
+    --proposal-highlight: var(--fb-color-green-light);
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: calc(100svh - 100px);
+    padding: clamp(56px, 8svh, 100px) var(--site-gutter);
+    background-color: var(--proposal-bg);
+    background-image:
+        radial-gradient(ellipse at 12% 15%, color-mix(in srgb, var(--fb-color-surface-light) 3.53%, transparent), transparent 56%),
+        linear-gradient(color-mix(in srgb, var(--fb-color-surface-light) 2.35%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--fb-color-surface-light) 2.35%, transparent) 1px, transparent 1px);
+    background-size: 100% 100%, 44px 44px, 44px 44px;
+    color: var(--fb-color-on-dark);
+    scroll-margin-top: 104px;
+    border: 0;
+}
+.proposal-section::before,
+.proposal-section::after { content: none; }
+.proposal-container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    align-items: center;
+    gap: clamp(36px, 4.5vw, 72px);
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+}
+.proposal-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    background: transparent;
+    color: var(--fb-color-on-dark);
+}
+.proposal-content::before { content: none; }
+.proposal-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--proposal-highlight);
+    margin: 0 0 20px;
+    font-size: 12px;
+    letter-spacing: .14em;
+}
+.proposal-eyebrow::before { content: ""; width: 28px; height: 1px; flex-shrink: 0; background: currentColor; }
+.proposal-title {
+    color: var(--fb-color-on-dark);
+    font-size: clamp(38px, 4vw, 58px);
+    line-height: 1.06;
+    font-weight: 650;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+.proposal-title span { color: var(--proposal-highlight); margin-top: 4px; }
+.proposal-description { color: var(--fb-color-muted-dark); font-size: 16px; line-height: 1.65; margin: 20px 0 0; max-width: 510px; }
+.proposal-line { width: 42px; height: 2px; background: var(--proposal-highlight); margin: 24px 0 8px; }
+.proposal-benefit { grid-template-columns: 46px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--fb-color-line-dark); }
+.proposal-benefit:last-child { border-bottom: 0; }
+.proposal-benefit-icon { width: 46px; height: 46px; border: 1px solid var(--fb-color-line-dark); border-radius: 7px; color: var(--proposal-highlight); background: color-mix(in srgb, var(--fb-color-surface-light) 1.96%, transparent); }
+.proposal-benefit-icon svg { width: 23px; height: 23px; }
+.proposal-benefit h3 { color: var(--fb-color-on-dark); font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+.proposal-benefit p { color: var(--fb-color-muted-dark); font-size: 13px; line-height: 1.55; max-width: 480px; }
+/* Formulário independente, sobre o fundo técnico da seção. */
+.proposal-form-wrapper { width: 100%; max-width: none; min-width: 0; align-self: center; padding: 0; }
+.proposal-form { width: 100%; padding: clamp(26px, 3vw, 40px); border: 1px solid var(--fb-color-line-light); border-radius: 12px; box-shadow: 0 16px 44px color-mix(in srgb, var(--fb-color-shadow) 14.9%, transparent); background: var(--fb-color-surface-light); }
+.proposal-form-header { margin-bottom: 22px; padding-bottom: 15px; border-bottom: 1px solid var(--fb-color-line-light); }
+.proposal-form-header h3 { color: var(--fb-color-ink); font-size: clamp(24px, 2.3vw, 30px); font-weight: 650; line-height: 1.15; letter-spacing: -.035em; margin: 0 0 6px; }
+.proposal-form-header p { color: var(--fb-color-muted); font-size: 14px; line-height: 1.45; }
+.proposal-form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px 14px; }
+.proposal-field { min-width: 0; gap: 5px; }
+.proposal-field label { font-size: 13px; color: var(--fb-color-ink); }
+.proposal-field input, .proposal-field select, .proposal-field textarea { background: var(--fb-color-surface-soft); border-color: var(--fb-color-line-light); border-radius: 6px; color: var(--fb-color-ink); font-size: 14px; padding: 9px 12px; }
+.proposal-field input, .proposal-field select { height: 44px; }
+.proposal-field input::placeholder, .proposal-field textarea::placeholder { color: var(--fb-color-muted); }
+.proposal-field input:focus, .proposal-field select:focus, .proposal-field textarea:focus { border-color: var(--fb-color-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fb-color-green) 7.06%, transparent); background: var(--fb-color-surface-light); }
+.proposal-field-full { margin-top: 14px; }
+.proposal-field textarea { height: 92px; min-height: 76px; max-height: 180px; }
+.proposal-consent { margin-top: 14px; }
+.proposal-consent input { width: 16px; height: 16px; }
+.proposal-consent > span { color: var(--fb-color-muted); font-size: 12px; }
+.proposal-consent small { color: var(--fb-color-muted); font-size: 11px; }
+.proposal-submit { min-height: 48px; margin-top: 16px; background: var(--fb-color-green); border-radius: 6px; font-size: 12px; letter-spacing: .025em; }
+.proposal-submit:hover { background: var(--fb-color-green-dark); box-shadow: 0 6px 15px color-mix(in srgb, var(--fb-color-green) 12.55%, transparent); }
+.proposal-submit:focus-visible { outline: 2px solid var(--fb-color-green-dark); outline-offset: 3px; }
+.proposal-trust { margin: 16px 0 0; }
+.proposal-trust strong { color: var(--fb-color-on-dark); }
+.proposal-trust p { color: var(--fb-color-muted-dark); }
+.proposal-trust-icon { color: var(--fb-color-green-light); background: color-mix(in srgb, var(--fb-color-surface-light) 3.14%, transparent); border-color: var(--fb-color-line-dark); }
+/* Notebooks: mantém legibilidade e reduz espaços verticais. */
+@media (min-width: 1001px) and (max-height: 900px) {
+    .proposal-section { padding-block: 44px; }
+    .proposal-container { gap: clamp(32px, 4vw, 56px); }
+    .proposal-title { font-size: clamp(36px, 3.7vw, 50px); }
+    .proposal-eyebrow { margin-bottom: 14px; }
+    .proposal-description { margin-top: 14px; font-size: 15px; }
+    .proposal-line { margin: 18px 0 4px; }
+    .proposal-benefit { padding-block: 10px; }
+    .proposal-form { padding: 24px 28px; }
+    .proposal-form-header { margin-bottom: 15px; padding-bottom: 12px; }
+    .proposal-form-grid { gap: 10px 12px; }
+    .proposal-field input, .proposal-field select { height: 40px; }
+    .proposal-field-full { margin-top: 10px; }
+    .proposal-field textarea { height: 72px; min-height: 72px; }
+    .proposal-consent { margin-top: 10px; }
+    .proposal-submit { min-height: 44px; margin-top: 12px; }
+}
+@media (min-width: 1001px) and (max-height: 720px) {
+    .proposal-section { padding-block: 28px; }
+    .proposal-title { font-size: clamp(34px, 3.3vw, 44px); }
+    .proposal-form { padding: 20px 24px; }
+    .proposal-form-header { margin-bottom: 12px; padding-bottom: 9px; }
+    .proposal-form-header h3 { font-size: 24px; }
+    .proposal-form-grid { row-gap: 8px; }
+    .proposal-field { gap: 4px; }
+    .proposal-field input, .proposal-field select { height: 38px; }
+    .proposal-field textarea { height: 64px; min-height: 64px; }
+    .proposal-benefit { padding-block: 8px; }
+}
+@media (max-width: 1000px) {
+    .proposal-section { min-height: auto; padding-block: 56px; }
+    .proposal-container { grid-template-columns: minmax(0,1fr); max-width: min(var(--site-container), 760px); gap: 32px; }
+    .proposal-title { font-size: clamp(36px, 6vw, 48px); }
+}
+@media (max-width: 600px) {
+    .proposal-section { padding-block: 40px; }
+    .proposal-container { gap: 28px; }
+    .proposal-form { padding: 22px 18px; border-radius: 9px; }
+    .proposal-title { font-size: clamp(32px, 8.5vw, 42px); }
+    .proposal-description { font-size: 15px; }
+    .proposal-benefit h3 { font-size: 15px; }
+    .proposal-form-grid { grid-template-columns: minmax(0,1fr); gap: 13px; }
+    .proposal-field input, .proposal-field select, .proposal-field textarea { font-size: 16px; }
+    .proposal-field input, .proposal-field select { height: 46px; }
+    .proposal-submit { min-height: 48px; }
+}
+
+
+/* FERROBRAN — expansão vertical V4 */
+.fbx-section { --fbx-green:var(--fb-color-green); --fbx-ink:var(--fb-color-ink); --fbx-muted:var(--fb-color-muted); background:var(--fb-color-bg-light); padding:clamp(32px,5vw,70px) 24px; overflow:hidden; scroll-margin-top:100px; }
+.fbx-section * { box-sizing:border-box; }
+.fbx-layout { max-width:1280px; margin:auto; display:grid; grid-template-columns:minmax(245px,.85fr) minmax(0,2fr); gap:clamp(20px,3vw,48px); align-items:center; }
+.fbx-eyebrow { display:block; margin-bottom:16px; color:var(--fbx-green); font-size:12px; font-weight:750; text-transform:uppercase; letter-spacing:.08em; }
+.fbx-copy h2 { font-size:clamp(29px,3.2vw,45px); line-height:1.1; letter-spacing:-.035em; margin:0; font-weight:700; color:var(--fbx-ink); }
+.fbx-copy p { margin:24px 0; color:var(--fbx-muted); font-size:16px; line-height:1.65; }
+.fbx-hint { color:var(--fb-color-green-dark); font-size:13px; font-weight:650; }
+.fbx-mobile { display:none; }
+.fbx-interactive { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(200px,1fr); gap:clamp(10px,2vw,30px); align-items:center; }
+.fbx-stage { height:clamp(490px,83vh,750px); display:grid; grid-template-rows:minmax(0,1fr) auto; justify-items:center; min-width:0; }
+.fbx-visual { display:block; width:100%; height:100%; cursor:pointer; overflow:visible; }
+/* A abertura ocorre entre os pavimentos, na cota da laje. */
+.fbx-section { min-height: min(100svh, 820px); display:grid; align-items:center; padding-block:clamp(24px,3vh,42px); }
+.fbx-visual { overflow:hidden; }
+.fb4-complete { transform:translateY(120px); transition:opacity .38s ease,transform .85s cubic-bezier(.22,1,.36,1); }
+.fb4-open { opacity:0; pointer-events:none; transform:translateY(120px); transition:transform .85s cubic-bezier(.22,1,.36,1), opacity .38s ease,filter .22s ease; }
+.fb4-upper { --fb4-y:-120px; }
+.fb4-lower { --fb4-y:165px; }
+.fb4-deck { --fb4-y:-80px; }
+.fb4-foundation { --fb4-y:235px; }
+.fbx-stage.is-expanded .fb4-complete { opacity:0; pointer-events:none; }
+.fbx-stage.is-expanded .fb4-open { opacity:1; transform:translateY(var(--fb4-y)); }
+.fb4-context { transition:opacity .22s ease; }
+.fb4-highlight { opacity:0; pointer-events:none; transition:opacity .22s ease; }
+.fb4-hit { fill:transparent; pointer-events:none; }
+.fbx-stage.is-expanded .fb4-hit { pointer-events:all; }
+.fbx-stage.is-expanded.has-active .fb4-context { opacity:.24; }
+.fbx-stage.is-expanded.has-active .fb4-highlight.is-active { opacity:1; }
+.fbx-stage.is-expanded.has-active :is(.fb4-deck,.fb4-foundation):not(.is-active) { opacity:.24; }
+.fbx-stage.is-expanded.has-active :is(.fb4-deck,.fb4-foundation).is-active { filter:drop-shadow(0 0 9px color-mix(in srgb, var(--fb-color-green) 25.1%, transparent)); }
+@media(prefers-reduced-motion:reduce) { .fb4-complete,.fb4-open,.fb4-context,.fb4-highlight { transition:none!important; } }
+.fbx-toggle { padding:8px 14px; min-height:38px; border:1px solid color-mix(in srgb, var(--fb-color-green) 31.37%, transparent); background:transparent; border-radius:4px; color:var(--fb-color-green-dark); font-size:12px; font-weight:650; cursor:pointer; }
+.fbx-list { display:grid; }
+.fbx-card { display:grid; grid-template-columns:30px minmax(0,1fr); align-items:start; gap:10px; text-align:left; background:transparent; border:0; border-bottom:1px solid var(--fb-color-line-light); padding:15px 8px 15px 0; width:100%; cursor:pointer; }
+.fbx-number { color:var(--fb-color-green-dark); font-size:12px; font-weight:700; }
+.fbx-card strong { display:block; text-transform:uppercase; font-size:13px; letter-spacing:.035em; color:var(--fbx-ink); }
+.fbx-card small { display:block; margin-top:5px; font-size:13px; line-height:1.4; color:var(--fbx-muted); }
+.fbx-card:is(:hover,.is-active) { border-bottom-color:var(--fbx-green); background:color-mix(in srgb, var(--fb-color-green) 3.92%, transparent); }
+.fbx-card.is-active strong { color:var(--fb-color-green-dark); }
+.fbx-note { margin:14px 0 0; color:var(--fbx-muted); font-size:11px; line-height:1.5; }
+.fbx-toggle:focus-visible,.fbx-card:focus-visible { outline:2px solid var(--fbx-green); outline-offset:3px; }
+@media(max-width:1050px) { .fbx-layout { grid-template-columns:1fr; gap:16px; } .fbx-copy p { max-width:700px; } }
+@media(max-width:700px) { .fbx-section { padding:42px 20px; } .fbx-interactive { grid-template-columns:1fr; gap:20px; } .fbx-stage { height:clamp(440px,140vw,630px); } .fbx-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .fbx-card { padding:10px 6px; grid-template-columns:22px 1fr; gap:6px; } .fbx-card:nth-child(5),.fbx-note { grid-column:1/-1; } .fbx-card strong,.fbx-card small { font-size:12px; } }
+@media(hover:none) { .fbx-desktop { display:none; } .fbx-mobile { display:inline; } }
+@media(prefers-reduced-motion:reduce) { .fbx-layer { transition:none !important; } }
