@@ -540,3 +540,260 @@ if (footerYear) {
     footerYear.textContent =
         new Date().getFullYear();
 }
+
+/* ========================================
+   A CASA — VISUALIZADOR DE PLANTAS
+======================================== */
+
+(() => {
+
+    const section = document.querySelector("#a-casa");
+
+    if (!section) return;
+
+    const abas = section.querySelectorAll(".acasa__aba");
+    const plantas = section.querySelectorAll(".planta");
+
+    // Alternar entre pavimentos
+
+    abas.forEach(aba => {
+
+        aba.addEventListener("click", () => {
+
+            abas.forEach(item => {
+                item.classList.remove("ativa");
+                item.setAttribute("aria-pressed", "false");
+            });
+
+            plantas.forEach(planta => {
+                planta.hidden = true;
+            });
+
+            aba.classList.add("ativa");
+            aba.setAttribute("aria-pressed", "true");
+
+            const plantaAtiva = section.querySelector(
+                `#${aba.dataset.planta}`
+            );
+
+            if (plantaAtiva) {
+                plantaAtiva.hidden = false;
+            }
+
+        });
+
+    });
+
+
+    // Visualização ampliada
+
+    const modal = section.querySelector("#acasa-modal");
+    const modalImagem = modal.querySelector("img");
+
+    const botoesAmpliar = section.querySelectorAll(
+        ".planta__ampliar"
+    );
+
+    const fechar = modal.querySelector(
+        ".acasa__modal-fechar"
+    );
+
+    botoesAmpliar.forEach(botao => {
+
+        botao.addEventListener("click", () => {
+
+            const imagem = botao
+                .closest(".planta__imagem")
+                .querySelector("img");
+
+            modalImagem.src = imagem.currentSrc || imagem.src;
+            modalImagem.alt = imagem.alt;
+
+            modal.showModal();
+
+        });
+
+    });
+
+    fechar.addEventListener("click", () => {
+        modal.close();
+    });
+
+    modal.addEventListener("click", event => {
+
+        if (event.target === modal) {
+            modal.close();
+        }
+
+    });
+
+})();
+
+/* ========================================
+   NAVBAR ADAPTATIVA
+======================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const header = document.querySelector("#header");
+    const hero = document.querySelector(".hero-banner");
+
+    if (!header || !hero) return;
+
+    function updateNavbar() {
+
+        const heroBottom = hero.getBoundingClientRect().bottom;
+        const headerBottom = header.getBoundingClientRect().bottom;
+
+        header.classList.toggle(
+            "is-scrolled",
+            heroBottom <= headerBottom
+        );
+
+    }
+
+    window.addEventListener("scroll", updateNavbar, {
+        passive: true
+    });
+
+    window.addEventListener("resize", updateNavbar);
+
+    updateNavbar();
+
+});
+
+/* ========================================
+   SCROLL REVEAL — SISTEMA CONSTRUTIVO
+======================================== */
+
+function initSystemReveal() {
+
+    const section = document.querySelector(".system-section");
+    const content = document.querySelector(".system-copy");
+
+    if (!section || !content) return;
+
+    if (!("IntersectionObserver" in window)) return;
+
+    if (window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches) return;
+
+    section.classList.add("reveal-pending");
+
+    const observer = new IntersectionObserver(
+        ([entry]) => {
+
+            if (entry.isIntersecting) {
+
+                section.classList.remove("reveal-pending");
+                section.classList.add("is-visible");
+
+                observer.disconnect();
+
+            }
+
+        },
+        {
+            threshold: 0.15,
+            rootMargin: "0px 0px -40px 0px"
+        }
+    );
+
+    observer.observe(content);
+}
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initSystemReveal
+    );
+
+} else {
+
+    initSystemReveal();
+
+}
+
+/* ========================================
+   AMPLIAÇÃO DAS PLANTAS — FERROBRAN
+======================================== */
+
+function initPlantasModal() {
+
+    const modal = document.querySelector("#acasaModal");
+    const modalImg = document.querySelector("#acasaModalImg");
+    const modalTitle = document.querySelector("#acasaModalTitle");
+    const modalClose = document.querySelector("#acasaModalClose");
+
+    if (!modal || !modalImg || !modalTitle || !modalClose) {
+        console.error("Modal das plantas não encontrado.");
+        return;
+    }
+
+    document.addEventListener("click", (event) => {
+
+        const botao = event.target.closest(
+            ".acasa-card__expandir"
+        );
+
+        if (!botao) return;
+
+        const card = botao.closest(".acasa-card");
+
+        if (!card) return;
+
+        const imagem = card.querySelector(
+            ".acasa-card__figure img"
+        );
+
+        const titulo = card.querySelector(
+            ".acasa-card__header h3"
+        );
+
+        if (!imagem) return;
+
+        modalImg.src = imagem.currentSrc || imagem.src;
+        modalImg.alt = imagem.alt;
+
+        modalTitle.textContent = titulo
+            ? titulo.textContent.trim()
+            : "Planta ampliada";
+
+        if (!modal.open) {
+            modal.showModal();
+        }
+
+    });
+
+    modalClose.addEventListener("click", () => {
+        modal.close();
+    });
+
+    modal.addEventListener("click", (event) => {
+
+        if (event.target === modal) {
+            modal.close();
+        }
+
+    });
+
+    modal.addEventListener("close", () => {
+        modalImg.removeAttribute("src");
+    });
+
+}
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initPlantasModal
+    );
+
+} else {
+
+    initPlantasModal();
+
+}

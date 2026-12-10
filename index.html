@@ -24,6 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 
+  <script src="./explorador-estrutura.js" defer></script>
 </head>
 <body>
   <header id="header">
@@ -83,68 +84,83 @@
   </header>
 
 <section class="hero-banner">
-      <div class="txtbanner">
+
+    <!-- VÍDEO DE FUNDO -->
+    <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="img/casa-finalizada.jpg"
+        aria-hidden="true"
+    >
+        <source
+            src="img/Architectural_film_creation_guide_5df0a2e0_1080p.mp4"
+            type="video/mp4"
+        >
+    </video>
+
+    <!-- CONTEÚDO -->
+    <div class="txtbanner">
+
         <div class="txt-hero">
 
-            <h1>Mais liberdade para morar.</h1>
-            <h1 style="color: #148b36">Mais precisão para construir.</h1>
+            <h1>
+                Uma estrutura<br>
+                pré-fabricada em aço
+                <span>pode ser sua próxima casa.</span>
+            </h1>
 
-            <p>Uma residência contemporânea de 144m², projetada com estrutura metálica para criar grandes vãos, acelerar a obra e reduzir improvisos.</p>
+      <p class="hero-description-desktop">
+          A Ferrobran apresenta a estrutura metálica para uma
+          casa de dois pavimentos. Uma solução industrializada,
+          desenvolvida para você ter mais controle sobre o orçamento,
+          reduzir o tempo de obra e ter liberdade na escolha dos
+          acabamentos.
+      </p>
+
+      <p class="hero-description-mobile">
+          Uma solução industrializada para construir com mais
+          controle sobre o orçamento, menos tempo de obra e
+          liberdade nos acabamentos.
+      </p>
 
         </div>
 
-            <div id="infos-hero">
-                <div id="infos-m2">
-                    <p id="title-info">144m²</p>
-                    <p id="subtitle-info">Área estrutural</p>
-                </div>
+        <div id="hero-buttons">
 
-                <div class="divider"></div>
+            <a class="btn" id="btn-proposta">
+                Quero receber a proposta
+            </a>
 
-                <div id="infos-pavimentos">
-                    <p id="title-info">2</p>
-                    <p id="subtitle-info">Pavimentos</p>
-                </div>
+            <a class="btn" id="btn-projeto">
+                Conhecer o Projeto
+            </a>
 
-                <div class="divider"></div>
+        </div>
 
-                <div id="infos-ferrobran">
-                    <p id="title-info">Ferrobran</p>
-                    <p id="subtitle-info">Projeto + fabricação + montagem</p>
-                </div>
-            </div>
+    </div>
 
-            <div id="hero-buttons">
-                
-                <a class="btn" id="btn-proposta">
-                    Quero receber a proposta
-                </a>
-
-                <a class="btn" id="btn-projeto">
-                    Conhecer o Projeto 
-                </a>
-            </div>
-       </div>
 </section>
 
 <section class="system-section" id="sistema-construtivo" aria-labelledby="system-title">
       <div class="system-layout">
         <div class="system-copy">
-          <p class="eyebrow">Uma casa. Um sistema construtivo.</p>
+          <p class="eyebrow">A casa em camadas.</p>
 
           <h1 id="system-title">
-            Não vendemos aço.<br>
-            Entregamos uma estrutura para construir.
+            Que parte da casa a Ferrobran entrega?
           </h1>
 
           <p class="intro">
-            Um sistema industrializado, preciso e compatível com diferentes
-            soluções de arquitetura, fechamento e acabamento.
+            A Ferrobran projeta, fabrica e monta a estrutura de aço que sustenta os dois pavimentos. Explore a casa em camadas para ver onde essa estrutura entra no projeto.
           </p>
 
           <p class="interaction-hint">
-            <span class="hint-desktop">Passe o mouse sobre a casa para explorar.</span>
-            <span class="hint-mobile">Toque na casa para abrir as camadas.</span>
+            <span class="hint-desktop">Passe o mouse sobre a casa para ver as camadas.</span>
+            <span class="hint-mobile">Toque na casa para ver as camadas.</span>
           </p>
         </div>
 
@@ -252,106 +268,229 @@
 <section class="acasa" id="a-casa">
   <div class="acasa__container">
 
-    <header class="acasa__introducao">
-      <span>A casa</span>
+    <div class="acasa__layout">
+      
+      <!-- COLUNA ESQUERDA -->
+      <header class="acasa__copy">
+        <span class="acasa__eyebrow">A CASA</span>
+
+        <h2>
+          Espaços generosos para viver,
+          receber e construir melhor.
+        </h2>
+
+        <p>
+          Conheça uma sugestão de distribuição dos ambientes e veja como
+          aproveitar as dimensões da estrutura metálica Ferrobran.
+        </p>
+      </header>
+
+      <!-- COLUNA DIREITA -->
+      <div class="acasa__cards">
+
+        <!-- CARD TÉRREO -->
+        <article class="acasa-card">
+          <div class="acasa-card__header">
+            <h3>TÉRREO</h3>
+            <span></span>
+          </div>
+
+          <figure class="acasa-card__figure">
+            <img
+              src="img/"
+              alt="Planta humanizada do pavimento térreo"
+            >
+
+            <button
+              type="button"
+              class="acasa-card__expandir"
+              data-img="img/planta-terreo.png"
+              data-title="Pavimento térreo"
+            >
+              Ampliar planta
+            </button>
+          </figure>
+
+          <ul class="acasa-card__lista">
+            <li>Estar</li>
+            <li>Jantar</li>
+            <li>Cozinha</li>
+            <li>Lavabo</li>
+            <li>Área externa</li>
+            <li>Varanda</li>
+            <li>Escada</li>
+          </ul>
+        </article>
+
+        <!-- CARD SUPERIOR -->
+        <article class="acasa-card">
+          <div class="acasa-card__header">
+            <h3>SUPERIOR</h3>
+            <span></span>
+          </div>
+
+          <figure class="acasa-card__figure">
+            <img
+              src="img/planta-superior.png"
+              alt="Planta humanizada do pavimento superior"
+            >
+
+            <button
+              type="button"
+              class="acasa-card__expandir"
+              data-img="img/planta-superior.png"
+              data-title="Pavimento superior"
+            >
+              Ampliar planta
+            </button>
+          </figure>
+
+          <ul class="acasa-card__lista">
+            <li>Suíte</li>
+            <li>Quarto 1</li>
+            <li>Quarto 2</li>
+            <li>Escritório</li>
+            <li>Banheiro</li>
+            <li>Circulação</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL -->
+  <dialog class="acasa-modal" id="acasaModal">
+    <div class="acasa-modal__topo">
+      <strong id="acasaModalTitle">Planta ampliada</strong>
+      <button type="button" class="acasa-modal__fechar" id="acasaModalClose">
+        Fechar
+      </button>
+    </div>
+
+    <div class="acasa-modal__conteudo">
+      <img id="acasaModalImg" src="" alt="">
+    </div>
+  </dialog>
+</section>
+
+<section class="compra" id="compra">
+  <div class="container">
+
+    <header class="compra-txt">
+      <span>O que você está comprando</span>
 
       <h2>
-        Espaços generosos para viver, receber e construir melhor.
+        Engenharia, fabricação e montagem
+        em um único sistema.
       </h2>
     </header>
 
-    <div class="acasa__plantas">
+    <div class="compra-boxs">
 
-      <!-- Térreo -->
-      <article class="planta">
-        <h3>Térreo</h3>
+      <!-- 01 - PROJETO ESTRUTURAL -->
 
-        <figure class="planta__imagem">
+      <article class="boxs-etapas">
+
+        <div class="compra-imagem">
           <img
-            src="img/planta-inferior.svg"
-            alt="Planta do pavimento térreo"
+            src="img/projeto.png"
+            alt="Projeto estrutural em aço"
             loading="lazy"
           >
-        </figure>
+        </div>
 
-        <ol class="planta__lista">
-          <li>Estar</li>
-          <li>Jantar</li>
-          <li>Cozinha</li>
-          <li>Lavabo</li>
-          <li>Área externa</li>
-          <li>Varanda</li>
-          <li>Escada</li>
-        </ol>
+        <div class="compra-conteudo">
+          <span class="compra-numero">01</span>
+
+          <h3>Projeto Estrutural</h3>
+
+          <p>
+            Dimensionamento da estrutura e detalhamento
+            necessário para fabricação.
+          </p>
+        </div>
+
       </article>
 
-      <!-- Superior -->
-      <article class="planta">
-        <h3>Superior</h3>
+      <!-- 02 - ESTRUTURA METÁLICA -->
 
-        <figure class="planta__imagem">
+      <article class="boxs-etapas">
+
+        <div class="compra-imagem">
           <img
-            src="img/planta-superior.svg"
-            alt="Planta do pavimento superior"
+            src="img/estrutura-metalica.png"
+            alt="Estrutura metálica residencial"
             loading="lazy"
           >
-        </figure>
+        </div>
 
-        <ol class="planta__lista">
-          <li>Suíte</li>
-          <li>Quarto 1</li>
-          <li>Quarto 2</li>
-          <li>Escritório</li>
-          <li>Banheiro</li>
-          <li>Circulação</li>
-        </ol>
+        <div class="compra-conteudo">
+          <span class="compra-numero">02</span>
+
+          <h3>Estrutura Metálica</h3>
+
+          <p>
+            Perfis e chapas estruturais preparados
+            industrialmente para residência.
+          </p>
+        </div>
+
+      </article>
+
+      <!-- 03 - STEEL DECK -->
+
+      <article class="boxs-etapas">
+
+        <div class="compra-imagem">
+          <img
+            src="img/steeldeck.png"
+            alt="Telha-fôrma Steel Deck"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="compra-conteudo">
+          <span class="compra-numero">03</span>
+
+          <h3>Telha-fôrma Steel Deck</h3>
+
+          <p>
+            A compra do concreto e a contratação da
+            concretagem ficam por conta do cliente.
+          </p>
+        </div>
+
+      </article>
+
+      <!-- 04 - FABRICAÇÃO E MONTAGEM -->
+
+      <article class="boxs-etapas">
+
+        <div class="compra-imagem">
+          <img
+            src="img/fabricacao-montagem.png"
+            alt="Fabricação e montagem de estruturas metálicas"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="compra-conteudo">
+          <span class="compra-numero">04</span>
+
+          <h3>Fabricação + Montagem</h3>
+
+          <p>
+            Fabricação em nossa planta e montagem
+            realizada por equipe especializada.
+          </p>
+        </div>
+
       </article>
 
     </div>
   </div>
-</section>
-
-
-<section class="compra" id="compra">
-  <div class="container">
-    <div class="compra-txt">
-        <h5>O QUE VOCÊ ESTÁ COMPRANDO</h5>
-        <p>Engenharia, fabricação e montagem em um único sistema.</p>
-    </div>
-    <div class="compra-boxs">
-
-          <div class="boxs-etapas">
-            <h6>01</h6>
-            <h5>Projeto Estrutural</h5>
-            <p>Dimensionamento da estrutura e detalhamento necessário para fabricação.</p>
-            <img src="img/ferrobran-background.png" alt="">
-          </div>
-
-          <div class="boxs-etapas">
-            <h6>02</h6>
-            <h5>Estrutura Metálica</h5>
-            <p>Perfis e chapas estruturais preparados industrialmente para residência.</p>
-            <img src="img/ferrobran-background.png" alt="">
-          </div>
-
-          <div class="boxs-etapas">
-            <h6>03</h6>
-            <h5>Steel Deck</h5>
-            <p>Sistema de laje colaborante que garante rapidez, segurança e eficiência.</p>
-            <img src="img/ferrobran-background.png" alt="">
-          </div>
-
-          <div class="boxs-etapas">
-            <h6>04</h6>
-            <h5>Fabricação + Montagem</h5>
-            <p>Fabricação em nossa planta e montagem realizada por equipe especializada.</p>
-            <img src="img/ferrobran-background.png" alt="">
-          </div>
-    </div>
-
-
-   
-  </div>  
 </section>
 
 <section class="pqconstruir">
@@ -397,126 +536,57 @@
   </div>
 </section>
 
-<section class="transformacao-casa">
-
+<section class="transformacao-casa" aria-labelledby="transformacao-titulo">
   <div class="transformacao-texto">
-    <span>POR DENTRO DA CASA</span>
-
-    <h2>
-      Primeiro você vê a estrutura.<br>
-      Depois, apenas arquitetura.
-    </h2>
+    <span class="transformacao-eyebrow">Por dentro da casa</span>
+    <h2 id="transformacao-titulo">A força do aço.<br>A liberdade da <strong>arquitetura.</strong></h2>
+    <p class="transformacao-descricao">Conheça a estrutura metálica que sustenta a residência e descubra como ela se integra às possibilidades de acabamento.</p>
+    <p class="transformacao-instrucao" id="comparador-instrucao">
+      <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+      Arraste para comparar as duas etapas.
+    </p>
   </div>
-
   <div class="comparador-casa" style="--posicao: 50%;">
-
-    <!-- Casa finalizada -->
-    <img
-      class="comparador-imagem imagem-final"
-      src="img/casa-finalizada.jpg"
-      alt="Casa finalizada"
-    >
-
-    <!-- Estrutura -->
+    <img class="comparador-imagem imagem-final" src="img/casa-finalizada.jpg"
+      alt="Casa finalizada" loading="lazy" decoding="async" draggable="false">
     <div class="comparador-estrutura">
-      <img
-        class="comparador-imagem"
-        src="img/casa-estrutura.jpg"
-        alt="Estrutura metálica da casa"
-      >
+      <img class="comparador-imagem" src="img/casa-estrutura.jpg"
+        alt="Estrutura metálica da casa" loading="lazy" decoding="async" draggable="false">
     </div>
-
-    <!-- Linha divisória -->
-    <div class="comparador-linha"></div>
-
-    <!-- Botão -->
-    <button
-      class="comparador-controle"
-      type="button"
-      role="slider"
-      aria-label="Comparar estrutura com casa finalizada"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-valuenow="50"
-    >
-      <span>‹</span>
-      <span>›</span>
-    </button>
-
+    <div class="comparador-linha" aria-hidden="true"></div>
+    <span class="comparador-legenda legenda-estrutura" aria-hidden="true">Estrutura metálica</span>
+    <span class="comparador-legenda legenda-final" aria-hidden="true">Casa finalizada</span>
+    <div class="comparador-controle" aria-hidden="true">
+      <svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m10 6-6 6 6 6m12-12 6 6-6 6"/>
+      </svg>
+    </div>
+    <input class="comparador-range" type="range" min="0" max="100" step="1" value="50"
+      aria-label="Percentual de estrutura metálica revelada" aria-describedby="comparador-instrucao"
+      aria-valuetext="50% estrutura metálica, 50% casa finalizada">
   </div>
-
 </section>
 
-<section class="estrutura" id="estrutura">
+<section class="estrutura" id="estrutura" aria-labelledby="estrutura-titulo">
   <div class="estrutura__container">
-
-    <!-- Texto principal -->
-    <div class="estrutura__introducao">
-      <span>Projetada antes de ser fabricada</span>
-
-      <h2>
-        Cada peça precisa saber exatamente onde irá chegar.
-      </h2>
-    </div>
-
-    <!-- Diagrama -->
+    <div class="estrutura__introducao"><div><span>Projetada antes de ser fabricada</span><h2 id="estrutura-titulo">Cada peça precisa saber exatamente onde irá chegar.</h2></div><p>Explore os componentes da estrutura metálica e entenda a função de cada elemento. Selecione um número ou uma descrição.</p></div>
     <div class="estrutura__diagrama">
 
-      <!-- Informações da esquerda -->
-      <div class="estrutura__lista estrutura__lista--esquerda">
-
-        <article class="estrutura__item">
-          <h3>Pilares</h3>
-          <p>Perfis estruturais verticais.</p>
-          <span class="estrutura__linha"></span>
-        </article>
-
-        <article class="estrutura__item">
-          <h3>Ligações</h3>
-          <p>Soldadas e parafusadas conforme cálculo.</p>
-          <span class="estrutura__linha"></span>
-        </article>
-
-        <article class="estrutura__item">
-          <h3>Chapas de base</h3>
-          <p>Fixação precisa na fundação.</p>
-          <span class="estrutura__linha"></span>
-        </article>
-
-      </div>
-
-      <!-- Imagem -->
-      <figure class="estrutura__imagem">
-        <img
-          src="img/estrutura-metalica-fundo-transparente.png"
-          alt="Estrutura metálica de uma residência"
-        >
-      </figure>
-
-      <!-- Informações da direita -->
-      <div class="estrutura__lista estrutura__lista--direita">
-
-        <article class="estrutura__item">
-          <h3>Vigas principais</h3>
-          <p>Responsáveis pelos grandes vãos.</p>
-          <span class="estrutura__linha"></span>
-        </article>
-
-        <article class="estrutura__item">
-          <h3>Vigas secundárias</h3>
-          <p>Distribuem cargas e apoiam o Steel Deck.</p>
-          <span class="estrutura__linha"></span>
-        </article>
-
-        <article class="estrutura__item">
-          <h3>Steel Deck</h3>
-          <p>Laje colaborante que dá rigidez à estrutura.</p>
-          <span class="estrutura__linha"></span>
-        </article>
-
-      </div>
-
+      <div class="estrutura__lista estrutura__lista--esquerda"><button type="button" class="estrutura__item" data-parte="pilares" aria-pressed="false"><span class="estrutura__numero">01</span><span><strong>Pilares</strong><small>Recebem as cargas das vigas e as transmitem às fundações.</small></span></button>
+<button type="button" class="estrutura__item" data-parte="ligacoes" aria-pressed="false"><span class="estrutura__numero">02</span><span><strong>Ligações</strong><small>Unem as peças por meio de soldas ou parafusos, conforme o projeto.</small></span></button>
+<button type="button" class="estrutura__item" data-parte="bases" aria-pressed="false"><span class="estrutura__numero">03</span><span><strong>Chapas de base</strong><small>Distribuem as cargas dos pilares sobre o concreto da fundação.</small></span></button>
+</div>
+      <figure class="estrutura__imagem"><div class="estrutura__modelo">
+        <img src="img/estrutura-metalica-fundo-transparente.webp" width="1536" height="1024" alt="Modelo de estrutura metálica de dois níveis, com pilares, vigas e apoios na fundação." loading="lazy" decoding="async">
+        <svg class="estrutura__overlay" viewBox="0 0 1536 1024" aria-hidden="true" fill="none" stroke="#78a345" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><g data-geometria="pilares"><path d="M193 289V515 M195 550V731 M399 382V630 M399 670V875 M708 344V580 M708 615V810 M1001 300V530 M1001 568V746 M1275 265V478 M1268 515V683 M476 255V465 M748 230V425 M1012 192V262"/></g><g data-geometria="ligacoes"><path d="M398 365h0 M708 325h0 M1004 280h0 M1278 243h0 M398 650h0 M708 599h0 M1000 548h0 M1270 495h0" stroke-width="34"/></g><g data-geometria="bases"><path d="M179 749l37 0 M383 891l34 0 M689 826l39 0 M978 761l39 0 M1248 701l40 0 M460 694l32 0 M732 642l34 0" stroke-width="15"/></g><g data-geometria="principais"><path d="M186 270L397 363 1277 242 1013 174 186 270 M197 531L399 650 1272 495 1007 405 197 531"/></g><g data-geometria="secundarias"><path d="M260 516L465 632 M337 501L545 619 M412 487L620 605 M490 473L695 587 M570 458L775 577 M647 443L850 560 M725 430L930 547 M805 416L1008 532 M883 405L1084 520 M960 396L1160 504"/></g><g data-geometria="deck"><polygon points="206,520 1007,400 1260,484 399,636" fill="#8bad57" fill-opacity=".36" stroke-dasharray="12 9" stroke-width="5"/></g></svg>
+        <button type="button" class="estrutura__hotspot" data-parte="pilares" aria-label="Pilares" aria-pressed="false" style="--x:26.0417%;--y:75.1953%"><span>01</span></button><button type="button" class="estrutura__hotspot" data-parte="ligacoes" aria-label="Ligações" aria-pressed="false" style="--x:46.0938%;--y:31.7383%"><span>02</span></button><button type="button" class="estrutura__hotspot" data-parte="bases" aria-label="Chapas de base" aria-pressed="false" style="--x:46.0938%;--y:80.4688%"><span>03</span></button><button type="button" class="estrutura__hotspot" data-parte="principais" aria-label="Vigas principais" aria-pressed="false" style="--x:72.9167%;--y:25.3906%"><span>04</span></button><button type="button" class="estrutura__hotspot" data-parte="secundarias" aria-label="Vigas secundárias" aria-pressed="false" style="--x:54.0365%;--y:51.2695%"><span>05</span></button><button type="button" class="estrutura__hotspot" data-parte="deck" aria-label="Steel Deck" aria-pressed="false" style="--x:59.8958%;--y:42.9688%"><span>06</span></button>
+      </div><figcaption>Modelo ilustrativo · destaque indicativo dos componentes</figcaption></figure>
+      <div class="estrutura__lista estrutura__lista--direita"><button type="button" class="estrutura__item" data-parte="principais" aria-pressed="false"><span class="estrutura__numero">04</span><span><strong>Vigas principais</strong><small>Recebem as cargas das vigas secundárias e as transmitem aos pilares.</small></span></button>
+<button type="button" class="estrutura__item" data-parte="secundarias" aria-pressed="false"><span class="estrutura__numero">05</span><span><strong>Vigas secundárias</strong><small>Apoiam a telha-fôrma e levam as cargas do piso às vigas principais.</small></span></button>
+<button type="button" class="estrutura__item" data-parte="deck" aria-pressed="false"><span class="estrutura__numero">06</span><span><strong>Steel Deck</strong><small>Telha-fôrma de aço que recebe o concreto da laje.</small></span></button>
+</div>
     </div>
+
   </div>
 </section>
 
@@ -1652,82 +1722,60 @@
 
 <script>
   document.querySelectorAll(".comparador-casa").forEach((comparador) => {
-    const controle = comparador.querySelector(".comparador-controle");
-
+    const range = comparador.querySelector(".comparador-range");
+    if (!range) return;
+    let pointerId = null;
+    let inicio = null;
     let arrastando = false;
-    let posicaoAtual = 50;
 
-    function atualizarPosicao(clientX) {
-      const limites = comparador.getBoundingClientRect();
-
-      let posicao =
-        ((clientX - limites.left) / limites.width) * 100;
-
-      posicao = Math.max(0, Math.min(100, posicao));
-      posicaoAtual = posicao;
-
-      comparador.style.setProperty(
-        "--posicao",
-        `${posicao}%`
-      );
-
-      controle.setAttribute(
-        "aria-valuenow",
-        Math.round(posicao)
-      );
+    function renderizar(valor) {
+      const pos = Math.max(0, Math.min(100, Math.round(Number(valor))));
+      range.value = String(pos);
+      comparador.style.setProperty("--posicao", `${pos}%`);
+      range.setAttribute("aria-valuetext", `${pos}% estrutura metálica, ${100 - pos}% casa finalizada`);
+      comparador.toggleAttribute("data-sem-estrutura", pos < 18);
+      comparador.toggleAttribute("data-sem-final", pos > 82);
     }
-
+    function atualizar(clientX) {
+      const rect = comparador.getBoundingClientRect();
+      if (rect.width) renderizar((clientX - rect.left) / rect.width * 100);
+    }
+    range.addEventListener("input", () => renderizar(range.value));
     comparador.addEventListener("pointerdown", (event) => {
-      arrastando = true;
-      comparador.setPointerCapture(event.pointerId);
-      atualizarPosicao(event.clientX);
-      controle.focus();
-    });
-
-    comparador.addEventListener("pointermove", (event) => {
-      if (!arrastando) return;
-
-      atualizarPosicao(event.clientX);
-    });
-
-    comparador.addEventListener("pointerup", () => {
-      arrastando = false;
-    });
-
-    comparador.addEventListener("pointercancel", () => {
-      arrastando = false;
-    });
-
-    controle.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft") {
-        posicaoAtual -= 2;
-      } else if (event.key === "ArrowRight") {
-        posicaoAtual += 2;
-      } else if (event.key === "Home") {
-        posicaoAtual = 0;
-      } else if (event.key === "End") {
-        posicaoAtual = 100;
-      } else {
-        return;
+      if (!event.isPrimary || event.button !== 0 || pointerId !== null) return;
+      pointerId = event.pointerId;
+      inicio = { x: event.clientX, y: event.clientY };
+      arrastando = event.pointerType === "mouse";
+      comparador.setPointerCapture(pointerId);
+      if (arrastando) {
+        atualizar(event.clientX);
+        range.focus({ preventScroll: true });
       }
-
-      event.preventDefault();
-
-      posicaoAtual = Math.max(
-        0,
-        Math.min(100, posicaoAtual)
-      );
-
-      comparador.style.setProperty(
-        "--posicao",
-        `${posicaoAtual}%`
-      );
-
-      controle.setAttribute(
-        "aria-valuenow",
-        Math.round(posicaoAtual)
-      );
     });
+    comparador.addEventListener("pointermove", (event) => {
+      if (event.pointerId !== pointerId || !inicio) return;
+      if (!arrastando) {
+        const dx = Math.abs(event.clientX - inicio.x);
+        const dy = Math.abs(event.clientY - inicio.y);
+        if (dx < 8 || dx <= dy) return;
+        arrastando = true;
+      }
+      atualizar(event.clientX);
+    });
+    function finalizar(event) {
+      if (event.pointerId !== pointerId) return;
+      if (event.type === "pointerup" && inicio) {
+        const distancia = Math.hypot(event.clientX - inicio.x, event.clientY - inicio.y);
+        if (arrastando || distancia < 8) atualizar(event.clientX);
+      }
+      pointerId = null;
+      inicio = null;
+      arrastando = false;
+    }
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(tipo => {
+      comparador.addEventListener(tipo, finalizar);
+    });
+    renderizar(range.value);
   });
 </script>
 
