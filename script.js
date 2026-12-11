@@ -1,365 +1,193 @@
-/* FERROBRAN — expansão vertical V4 */
+/* Ferrobran — revisão v2 | escopo isolado */
+(function () {
+    "use strict";
+    if (document.documentElement.dataset.ferrobranBoot === "v2") return;
+    document.documentElement.dataset.ferrobranBoot = "v2";
+/* FERROBRAN | JavaScript revisado por módulos. */
+
 function initializeConstructionInteraction() {
-  const root = document.querySelector('#sistema-construtivo.fbx-section');
-  if (!root || root.dataset.ready === 'true') return;
-  root.dataset.ready = 'true';
-  const area = root.querySelector('.fbx-interactive');
-  const stage = root.querySelector('.fbx-stage');
-  const visual = root.querySelector('.fbx-visual');
-  const toggle = root.querySelector('.fbx-toggle');
-  const layers = [...root.querySelectorAll('.fbx-layer, .fb4-highlight')];
-  const cards = [...root.querySelectorAll('.fbx-card')];
-  let expanded = false, pinned = false, active = null, timer;
-  function select(key) {
-    active = key;
-    stage.classList.toggle('has-active', Boolean(key));
-    layers.forEach(el => el.classList.toggle('is-active', el.dataset.part === key));
-    cards.forEach(el => { const selected = el.dataset.part === key; el.classList.toggle('is-active',selected); el.setAttribute('aria-pressed', String(selected)); });
-  }
-  function open(value) {
-    expanded = value;
-    stage.classList.toggle('is-expanded', value);
-    toggle.setAttribute('aria-expanded', String(value));
-    toggle.innerHTML = value ? 'Fechar estrutura <span aria-hidden="true">−</span>' : 'Explorar estrutura <span aria-hidden="true">+</span>';
-    if (!value) { pinned = false; select(null); }
-  }
-  function cancelClose() { clearTimeout(timer); }
-  function closeLater() { cancelClose(); timer = setTimeout(() => { if (!pinned && !area.querySelector(":focus-visible")) open(false); }, 300); }
-  area.addEventListener('pointerenter', cancelClose);
-  area.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') closeLater(); });
-  visual.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { cancelClose(); open(true); } });
-  visual.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !expanded) return; const layer = e.target.closest('.fbx-layer'); const key = layer?.dataset.part || null; if (key !== active) select(key); });
-  visual.addEventListener('click', e => { cancelClose(); if (!expanded) { pinned = true; open(true); return; } const layer = e.target.closest('.fbx-layer'); if (layer) select(layer.dataset.part); });
-  toggle.addEventListener('click', () => { cancelClose(); const next = !expanded; pinned = next; open(next); });
-  cards.forEach(card => {
-    const activate = () => { cancelClose(); open(true); select(card.dataset.part); };
-    card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') activate(); });
-    card.addEventListener('focus', () => { if (card.matches(':focus-visible')) activate(); });
-    card.addEventListener('click', e => { pinned = e.detail === 0 || !matchMedia('(hover:hover)').matches; activate(); });
-  });
-  area.addEventListener('focusout', e => { if (!area.contains(e.relatedTarget)) closeLater(); });
-  root.addEventListener('keydown', e => { if (e.key === 'Escape') { cancelClose(); open(false); toggle.focus({preventScroll:true}); } });
-  document.addEventListener('pointerdown', e => { if (!area.contains(e.target) && expanded) { cancelClose(); open(false); } });
-  open(false);
-}
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeConstructionInteraction, {once:true});
-else initializeConstructionInteraction();
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    /* =====================================================
-       ELEMENTOS
-    ===================================================== */
-
-    const proposalForm =
-        document.getElementById("proposalForm");
-
-    const proposalSubmit =
-        document.getElementById("proposalSubmit");
-
-    const proposalMessage =
-        document.getElementById("proposalMessage");
-
-    const whatsappInput =
-        document.getElementById("whatsapp");
-
-
-    /* =====================================================
-       VERIFICA SE O FORMULÁRIO EXISTE
-    ===================================================== */
-
-    if (!proposalForm) {
-
-        console.error(
-            "ERRO: formulário #proposalForm não encontrado."
-        );
-
+    const root = document.querySelector('#sistema-construtivo.fbx-section');
+    if (!root || root.dataset.ready === 'true')
         return;
-
+    const area = root.querySelector('.fbx-interactive');
+    const stage = root.querySelector('.fbx-stage');
+    const visual = root.querySelector('.fbx-visual');
+    const toggle = root.querySelector('.fbx-toggle');
+    if (!area || !stage || !visual) return;
+    root.dataset.ready = 'true';
+    const layers = [...root.querySelectorAll('.fbx-layer, .fb4-highlight')];
+    const cards = [
+        ...root.querySelectorAll('.fbx-card[data-part]')
+    ];
+    let expanded = false, pinned = false, active = null, timer;
+    function select(key) {
+        active = key;
+        stage.classList.toggle('has-active', Boolean(key));
+        layers.forEach(el => el.classList.toggle('is-active', el.dataset.part === key));
+        cards.forEach(el => { const selected = el.dataset.part === key; el.classList.toggle('is-active', selected); el.setAttribute('aria-pressed', String(selected)); });
     }
+    function open(value) {
+        expanded = value;
+        stage.classList.toggle('is-expanded', value);
+        if (toggle) {
+            toggle.setAttribute('aria-expanded', String(value));
+            toggle.innerHTML = value ? 'Fechar estrutura <span aria-hidden="true">−</span>' : 'Explorar estrutura <span aria-hidden="true">+</span>';
+        }
+        if (!value) {
+            pinned = false;
+            select(null);
+        }
+    }
+    const staticCard = root.querySelector('.fbx-card--static');
+    if (staticCard) {
+        staticCard.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'mouse')
+                return;
+            cancelClose();
+            if (expanded) {
+                open(false);
+            }
+        });
+    }
+    function cancelClose() { clearTimeout(timer); }
+    function closeLater() { cancelClose(); timer = setTimeout(() => { if (!pinned && !area.querySelector(":focus-visible"))
+        open(false); }, 300); }
+    area.addEventListener('pointerenter', cancelClose);
+    area.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse')
+        closeLater(); });
+    visual.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') {
+        cancelClose();
+        open(true);
+    } });
+    visual.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !expanded)
+        return; const layer = e.target.closest('.fbx-layer'); const key = layer?.dataset.part || null; if (key !== active)
+        select(key); });
+    visual.addEventListener('click', e => { cancelClose(); if (!expanded) {
+        pinned = true;
+        open(true);
+        return;
+    } const layer = e.target.closest('.fbx-layer'); if (layer)
+        select(layer.dataset.part); });
+    toggle?.addEventListener('click', () => { cancelClose(); const next = !expanded; pinned = next; open(next); });
+    cards.forEach(card => {
+        const activate = () => { cancelClose(); open(true); select(card.dataset.part); };
+        card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse')
+            activate(); });
+        card.addEventListener('focus', () => { if (card.matches(':focus-visible'))
+            activate(); });
+        card.addEventListener('click', e => { pinned = e.detail === 0 || !matchMedia('(hover:hover)').matches; activate(); });
+    });
+    area.addEventListener('focusout', e => { if (!area.contains(e.relatedTarget))
+        closeLater(); });
+    root.addEventListener('keydown', e => { if (e.key === 'Escape') {
+        cancelClose();
+        open(false);
+        if (toggle?.getClientRects().length) toggle.focus({ preventScroll: true });
+    } });
+    document.addEventListener('pointerdown', e => { if (!area.contains(e.target) && expanded) {
+        cancelClose();
+        open(false);
+    } });
+    open(false);
+}
 
-
-    console.log(
-        "Formulário Ferrobran carregado com sucesso."
-    );
-
-
-    /* =====================================================
-       URL DO APPS SCRIPT
-    ===================================================== */
-
-  const SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbwik2rsyHaJxP1eONXrDoVZ_VP7ktPUVRxvSc6aUdUrfjk8_iEGJjuiSt71s0bylXGx/exec";
-
-    console.log(
-    "APPS SCRIPT UTILIZADO:",
-    SCRIPT_URL
-    );
-
-    /* =====================================================
-       MÁSCARA WHATSAPP
-    ===================================================== */
-
+function initProposalForm() {
+    const proposalForm = document.getElementById("proposalForm");
+    const proposalSubmit = document.getElementById("proposalSubmit");
+    const proposalMessage = document.getElementById("proposalMessage");
+    const whatsappInput = document.getElementById("whatsapp");
+    if (!proposalForm) {
+        console.error("ERRO: formulário #proposalForm não encontrado.");
+        return;
+    }
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwik2rsyHaJxP1eONXrDoVZ_VP7ktPUVRxvSc6aUdUrfjk8_iEGJjuiSt71s0bylXGx/exec";
     if (whatsappInput) {
-
-        whatsappInput.addEventListener(
-            "input",
-            function (event) {
-
-                let value =
-                    event.target.value
-                        .replace(/\D/g, "")
-                        .substring(0, 11);
-
-
-                if (value.length > 10) {
-
-                    value = value.replace(
-                        /^(\d{2})(\d{5})(\d{4})$/,
-                        "($1) $2-$3"
-                    );
-
-                } else if (value.length > 6) {
-
-                    value = value.replace(
-                        /^(\d{2})(\d{4})(\d+)/,
-                        "($1) $2-$3"
-                    );
-
-                } else if (value.length > 2) {
-
-                    value = value.replace(
-                        /^(\d{2})(\d+)/,
-                        "($1) $2"
-                    );
-
-                } else if (value.length > 0) {
-
-                    value = value.replace(
-                        /^(\d*)/,
-                        "($1"
-                    );
-
-                }
-
-
-                event.target.value = value;
-
+        whatsappInput.addEventListener("input", function (event) {
+            let value = event.target.value
+                .replace(/\D/g, "")
+                .substring(0, 11);
+            if (value.length > 10) {
+                value = value.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
             }
-        );
-
+            else if (value.length > 6) {
+                value = value.replace(/^(\d{2})(\d{4})(\d+)/, "($1) $2-$3");
+            }
+            else if (value.length > 2) {
+                value = value.replace(/^(\d{2})(\d+)/, "($1) $2");
+            }
+            else if (value.length > 0) {
+                value = value.replace(/^(\d*)/, "($1");
+            }
+            event.target.value = value;
+        });
     }
-
-
-    /* =====================================================
-       ENVIO DO FORMULÁRIO
-    ===================================================== */
-
-    proposalForm.addEventListener(
-        "submit",
-        async function (event) {
-
-            /*
-             * Impede a página de atualizar
-             */
-            event.preventDefault();
-
-            event.stopPropagation();
-
-
-            console.log(
-                "Botão enviar acionado."
-            );
-
-
-            /* =================================================
-               LIMPA MENSAGEM ANTERIOR
-            ================================================= */
-
+    proposalForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (proposalMessage) {
+            proposalMessage.className =
+                "proposal-message";
+            proposalMessage.textContent =
+                "";
+        }
+        if (proposalSubmit) {
+            proposalSubmit.classList.add("loading");
+            proposalSubmit.disabled =
+                true;
+        }
+        try {
+            const formData = new FormData(proposalForm);
+            await fetch(SCRIPT_URL, {
+                method: "POST",
+                body: formData,
+                mode: "no-cors"
+            });
             if (proposalMessage) {
-
                 proposalMessage.className =
-                    "proposal-message";
-
-                proposalMessage.textContent =
-                    "";
-
-            }
-
-
-            /* =================================================
-               BOTÃO CARREGANDO
-            ================================================= */
-
-            if (proposalSubmit) {
-
-                proposalSubmit.classList.add(
-                    "loading"
-                );
-
-                proposalSubmit.disabled =
-                    true;
-
-            }
-
-
-            try {
-
-                /* =============================================
-                   CAPTURA OS DADOS
-                ============================================= */
-
-                const formData =
-                    new FormData(proposalForm);
-
-
-                console.log(
-                    "Dados que serão enviados:"
-                );
-
-
-                for (
-                    const [campo, valor]
-                    of formData.entries()
-                ) {
-
-                    console.log(
-                        campo,
-                        ":",
-                        valor
-                    );
-
-                }
-
-
-                /* =============================================
-                   ENVIA PARA O GOOGLE APPS SCRIPT
-                ============================================= */
-
-                console.log(
-                    "Enviando para Apps Script..."
-                );
-
-
-                await fetch(
-                    SCRIPT_URL,
-                    {
-                        method: "POST",
-
-                        body: formData,
-
-                        mode: "no-cors"
-                    }
-                );
-
-
-                console.log(
-                    "Requisição enviada."
-                );
-
-
-                /* =============================================
-                   MENSAGEM DE SUCESSO
-                ============================================= */
-
-                if (proposalMessage) {
-
-                    proposalMessage.className =
-                        "proposal-message success";
-
-
-                    proposalMessage.innerHTML = `
+                    "proposal-message success";
+                proposalMessage.innerHTML = `
                         <strong>Solicitação enviada!</strong><br>
                         Recebemos suas informações.
                         Nossa equipe entrará em contato em breve.
                     `;
-
-                }
-
-
-                /* =============================================
-                   LIMPA FORMULÁRIO
-                ============================================= */
-
-                proposalForm.reset();
-
-
-            } catch (error) {
-
-                console.error(
-                    "Erro ao enviar:",
-                    error
-                );
-
-
-                if (proposalMessage) {
-
-                    proposalMessage.className =
-                        "proposal-message error";
-
-
-                    proposalMessage.innerHTML = `
+            }
+            proposalForm.reset();
+        }
+        catch (error) {
+            console.error("Erro ao enviar:", error);
+            if (proposalMessage) {
+                proposalMessage.className =
+                    "proposal-message error";
+                proposalMessage.innerHTML = `
                         <strong>Não foi possível enviar.</strong><br>
                         Tente novamente em alguns instantes.
                     `;
-
-                }
-
-            } finally {
-
-                /* =============================================
-                   RESTAURA BOTÃO
-                ============================================= */
-
-                if (proposalSubmit) {
-
-                    proposalSubmit.classList.remove(
-                        "loading"
-                    );
-
-
-                    proposalSubmit.disabled =
-                        false;
-
-                }
-
             }
-
         }
-    );
-
-});
-
-const footerYear =
-    document.getElementById("fb-footer-year");
-
-if (footerYear) {
-    footerYear.textContent =
-        new Date().getFullYear();
+        finally {
+            if (proposalSubmit) {
+                proposalSubmit.classList.remove("loading");
+                proposalSubmit.disabled =
+                    false;
+            }
+        }
+    });
 }
-
-
-/* ========================================
-   SCROLL REVEAL — SISTEMA CONSTRUTIVO
-======================================== */
-
-/* =========================================
-   SCROLL REVEAL — A CASA EM CAMADAS
-========================================= */
 
 function initSystemReveal() {
     const section = document.querySelector('#sistema-construtivo.fbx-section');
-    if (!section || section.dataset.systemRevealReady === 'true') return;
-    if (!('IntersectionObserver' in window)) return;
+    if (!section || section.dataset.systemRevealReady === 'true')
+        return;
+    if (!('IntersectionObserver' in window))
+        return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches) return;
+    if (motion.matches)
+        return;
     section.dataset.systemRevealReady = 'true';
-
     const originals = [];
     let index = 0;
     let lastLine = null;
     let timer;
-
     function restoreLines() {
         clearTimeout(timer);
         originals.splice(0).forEach(({ element, original }) => {
@@ -368,20 +196,19 @@ function initSystemReveal() {
         window.removeEventListener('resize', restoreLines);
         document.fonts?.removeEventListener('loadingdone', restoreLines);
     }
-
     function splitLines(element) {
-        if (element.children.length) return;
+        if (element.children.length)
+            return;
         const original = element.textContent;
         const text = original.replace(/\s+/g, ' ').trim();
-        if (!text) return;
+        if (!text)
+            return;
         const node = element.firstChild;
-        // O HTML original da seção contém apenas texto nesses elementos.
-        if (!node || node.nodeType !== Node.TEXT_NODE) return;
+        if (!node || node.nodeType !== Node.TEXT_NODE)
+            return;
         const range = document.createRange();
         const lines = [];
         let previousTop = null;
-
-        // Mede o texto original sem inserir quebras fixas.
         for (const match of original.matchAll(/\S+/g)) {
             range.setStart(node, match.index);
             range.setEnd(node, match.index + match[0].length);
@@ -389,12 +216,13 @@ function initSystemReveal() {
             if (previousTop === null || Math.abs(rect.top - previousTop) > 2) {
                 lines.push(match[0]);
                 previousTop = rect.top;
-            } else {
+            }
+            else {
                 lines[lines.length - 1] += ' ' + match[0];
             }
         }
-        if (!lines.length) return;
-
+        if (!lines.length)
+            return;
         const fragment = document.createDocumentFragment();
         lines.forEach((line, i) => {
             const mask = document.createElement('span');
@@ -411,21 +239,23 @@ function initSystemReveal() {
         element.classList.add('fbx-lines-ready');
         element.replaceChildren(fragment);
     }
-
     function reveal(instant = false) {
-        if (!section.classList.contains('reveal-pending')) return;
+        if (!section.classList.contains('reveal-pending'))
+            return;
         observer.disconnect();
         if (!instant && !motion.matches) {
             try {
                 section.querySelectorAll('.fbx-copy h2, .fbx-copy > p').forEach(splitLines);
-            } catch (error) {
+            }
+            catch (error) {
                 restoreLines();
                 lastLine = null;
                 console.warn('Revelação de linhas indisponível:', error);
             }
         }
         section.classList.remove('reveal-pending');
-        if (!instant && !motion.matches) section.classList.add('is-visible');
+        if (!instant && !motion.matches)
+            section.classList.add('is-visible');
         if (lastLine) {
             lastLine.addEventListener('animationend', restoreLines, { once: true });
             timer = setTimeout(restoreLines, 8000);
@@ -433,47 +263,39 @@ function initSystemReveal() {
             document.fonts?.addEventListener('loadingdone', restoreLines, { once: true });
         }
     }
-
     const observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) reveal();
+        if (entry.isIntersecting)
+            reveal();
     }, { threshold: 0.10, rootMargin: '0px 0px -5% 0px' });
-
     section.classList.add('reveal-pending');
     observer.observe(section);
     section.addEventListener('focusin', () => reveal(true), { once: true });
     motion.addEventListener?.('change', event => {
-        if (event.matches) { restoreLines(); reveal(true); }
+        if (event.matches) {
+            restoreLines();
+            reveal(true);
+        }
     });
 }
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initSystemReveal, { once: true });
-} else {
-    initSystemReveal();
-}
-/* ========================================
-   AMPLIAÇÃO DAS PLANTAS — FERROBRAN
-======================================== */
-
 function initPlantasModal() {
     const section = document.querySelector("#a-casa");
-    if (!section || section.dataset.plantasModalReady === "true") return;
-    if (!section.querySelector(".acasa-card__expandir")) return;
-
-    // Reutiliza o modal atual ou cria o HTML necessário automaticamente.
+    if (!section || section.dataset.plantasModalReady === "true")
+        return;
+    if (!section.querySelector(".acasa-card__expandir"))
+        return;
     let modal = document.getElementById("acasaModal");
-
     if (!modal || modal.tagName !== "DIALOG") {
         const novoModal = document.createElement("dialog");
         novoModal.id = "acasaModal";
-        if (modal) modal.replaceWith(novoModal);
-        else document.body.appendChild(novoModal);
+        if (modal)
+            modal.replaceWith(novoModal);
+        else
+            document.body.appendChild(novoModal);
         modal = novoModal;
     }
-
     modal.classList.add("acasa-modal");
     modal.setAttribute("aria-labelledby", "acasaModalTitle");
-
     if (!modal.querySelector("#acasaModalImg") ||
         !modal.querySelector("#acasaModalTitle") ||
         !modal.querySelector("#acasaModalClose")) {
@@ -481,521 +303,257 @@ function initPlantasModal() {
             <div class="acasa-modal__topo">
                 <strong id="acasaModalTitle">Planta ampliada</strong>
                 <button type="button" class="acasa-modal__fechar"
-                    id="acasaModalClose" aria-label="Fechar visualização">&times;</button>
+                    id="acasaModalClose" aria-label="Fechar visualização"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
             </div>
             <div class="acasa-modal__conteudo">
                 <img id="acasaModalImg" alt="">
             </div>
         `;
     }
-
     const modalImg = modal.querySelector("#acasaModalImg");
     const modalTitle = modal.querySelector("#acasaModalTitle");
     const modalClose = modal.querySelector("#acasaModalClose");
     let ultimoBotao = null;
-
     if (typeof modal.showModal !== "function") {
         console.error("O navegador não suporta o elemento dialog.");
         return;
     }
-
     section.dataset.plantasModalReady = "true";
-
     section.addEventListener("click", (event) => {
         const botao = event.target.closest(".acasa-card__expandir");
-        if (!botao) return;
+        if (!botao)
+            return;
         event.preventDefault();
-
         const card = botao.closest(".acasa-card");
         const imagem = card?.querySelector(".acasa-card__figure img");
         const titulo = card?.querySelector(".acasa-card__header h3");
         const src = imagem?.currentSrc || imagem?.getAttribute("src");
-        if (!imagem || !src) return;
-
+        if (!imagem || !src)
+            return;
         ultimoBotao = botao;
         modalImg.src = src;
         modalImg.alt = imagem.alt || "Planta ampliada";
         modalTitle.textContent = titulo?.textContent.trim() || "Planta ampliada";
-
-        if (!modal.open) modal.showModal();
+        if (!modal.open)
+            modal.showModal();
         modal.scrollTop = 0;
         const conteudo = modal.querySelector(".acasa-modal__conteudo");
-        if (conteudo) conteudo.scrollLeft = 0;
+        if (conteudo)
+            conteudo.scrollLeft = 0;
         modalClose.focus({ preventScroll: true });
     });
-
     modalClose.addEventListener("click", () => modal.close());
-
     modal.addEventListener("click", (event) => {
-        if (event.target !== modal) return;
+        if (event.target !== modal)
+            return;
         const rect = modal.getBoundingClientRect();
         if (event.clientX < rect.left || event.clientX > rect.right ||
             event.clientY < rect.top || event.clientY > rect.bottom) {
             modal.close();
         }
     });
-
     modal.addEventListener("close", () => {
         modalImg.removeAttribute("src");
         ultimoBotao?.focus({ preventScroll: true });
     });
 }
 
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initPlantasModal, { once: true });
-} else {
-    initPlantasModal();
-}
-
-/* ========================================
-   NAVBAR ADAPTATIVA — FERROBRAN
-======================================== */
-
 function initAdaptiveNavbar() {
-
     const header = document.querySelector("#header");
     const hero = document.querySelector(".hero-banner");
-
-    if (!header || !hero) return;
-
+    if (!header || !hero)
+        return;
     const navbar = header.querySelector(".navbar");
-
-    if (!navbar) return;
-
+    if (!navbar)
+        return;
     let ticking = false;
-
     function updateNavbar() {
-
-        const heroBottom =
-            hero.getBoundingClientRect().bottom;
-
-        const navbarTop =
-            navbar.getBoundingClientRect().top;
-
-        const navbarHeight =
-            parseFloat(getComputedStyle(navbar).minHeight)
-            || 76;
-
-        const navbarBottom =
-            navbarTop + navbarHeight;
-
-        const isScrolled =
-            heroBottom <= navbarBottom;
-
-        header.classList.toggle(
-            "is-scrolled",
-            isScrolled
-        );
-
+        const heroBottom = hero.getBoundingClientRect().bottom;
+        const navbarBottom = navbar.getBoundingClientRect().top + (parseFloat(getComputedStyle(navbar).minHeight) || navbar.getBoundingClientRect().height || 76);
+        const isScrolled = heroBottom <= navbarBottom;
+        header.classList.toggle("is-scrolled", isScrolled);
         ticking = false;
-
     }
-
     function requestUpdate() {
-
-        if (ticking) return;
-
+        if (ticking)
+            return;
         ticking = true;
-
         requestAnimationFrame(updateNavbar);
-
     }
-
     window.addEventListener("scroll", requestUpdate, {
         passive: true
     });
-
     window.addEventListener("resize", requestUpdate);
-
     window.addEventListener("pageshow", requestUpdate);
-
     if ("ResizeObserver" in window) {
-
         const observer = new ResizeObserver(requestUpdate);
-
         observer.observe(hero);
-
     }
-
     updateNavbar();
-
 }
-
-if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        initAdaptiveNavbar,
-        { once: true }
-    );
-
-} else {
-
-    initAdaptiveNavbar();
-
-}
-
-/* =========================================
-   POR QUE CONSTRUIR COM AÇO?
-   SCROLL REVEAL + STAGGER
-========================================= */
 
 function initProcessReveal() {
-
     const section = document.querySelector(".pqconstruir");
-
-    if (!section) return;
-
-    if (section.dataset.revealReady === "true") return;
-
-    if (!("IntersectionObserver" in window)) return;
-
-    if (
-        window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches
-    ) return;
-
+    if (!section)
+        return;
+    if (section.dataset.revealReady === "true")
+        return;
+    if (!("IntersectionObserver" in window))
+        return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        return;
     section.dataset.revealReady = "true";
-
-    const steps = section.querySelectorAll(
-        ".boxs-construir"
-    );
-
-    /* DEFINE A ORDEM DAS ETAPAS */
-
+    const steps = section.querySelectorAll(".boxs-construir");
     steps.forEach((step, index) => {
-
-        step.style.setProperty(
-            "--step-index",
-            index
-        );
-
+        step.style.setProperty("--step-index", index);
     });
-
-    /* PREPARA A ANIMAÇÃO */
-
     section.classList.add("process-pending");
-
     function revealSection() {
-
         section.classList.remove("process-pending");
-
         section.classList.add("process-visible");
-
         observer.disconnect();
-
     }
-
-    /* DETECTA A CHEGADA NA SECTION */
-
-    const observer = new IntersectionObserver(
-
-        ([entry]) => {
-
-            if (entry.isIntersecting) {
-
-                revealSection();
-
-            }
-
-        },
-
-        {
-            threshold: 0.10,
-            rootMargin: "0px 0px -10% 0px"
+    const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+            revealSection();
         }
-
-    );
-
+    }, {
+        threshold: 0.10,
+        rootMargin: "0px 0px -10% 0px"
+    });
     observer.observe(section);
-
-    section.addEventListener(
-        "focusin",
-        revealSection,
-        { once: true }
-    );
-
+    section.addEventListener("focusin", revealSection, { once: true });
 }
-
-/* INICIALIZAÇÃO */
-
-if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        initProcessReveal,
-        { once: true }
-    );
-
-} else {
-
-    initProcessReveal();
-
-}
-
-/* =========================================
-   POR DENTRO DA CASA
-   CINEMATIC REVEAL + AUTO COMPARISON
-========================================= */
 
 function initCinematicComparison() {
-
-    const section = document.querySelector(
-        ".transformacao-casa"
-    );
-
-    if (!section) return;
-
-    if (section.dataset.cinematicReady === "true") return;
-
-    if (!("IntersectionObserver" in window)) return;
-
-    if (
-        window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches
-    ) return;
-
-    const text = section.querySelector(
-        ".transformacao-texto"
-    );
-
-    const comparator = section.querySelector(
-        ".comparador-casa"
-    );
-
-    const range = section.querySelector(
-        ".comparador-range"
-    );
-
-    if (!text || !comparator || !range) return;
-
+    const section = document.querySelector(".transformacao-casa");
+    if (!section)
+        return;
+    if (section.dataset.cinematicReady === "true")
+        return;
+    if (!("IntersectionObserver" in window))
+        return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        return;
+    const text = section.querySelector(".transformacao-texto");
+    const comparator = section.querySelector(".comparador-casa");
+    const range = section.querySelector(".comparador-range");
+    if (!text || !comparator || !range)
+        return;
     section.dataset.cinematicReady = "true";
-
     let cancelled = false;
     let animationFrame;
     let startTimer;
-
-    /* POSIÇÃO DO COMPARADOR */
-
     function setPosition(value) {
-
         range.value = Math.round(value);
-
-        range.dispatchEvent(
-            new Event("input", { bubbles: true })
-        );
-
+        range.dispatchEvent(new Event("input", { bubbles: true }));
     }
-
-    /* INTERROMPE A DEMONSTRAÇÃO */
-
     function cancelDemo() {
-
         cancelled = true;
-
         clearTimeout(startTimer);
-
         cancelAnimationFrame(animationFrame);
-
     }
-
-    comparator.addEventListener(
-        "pointerdown", cancelDemo
-    );
-
-    range.addEventListener(
-        "keydown", cancelDemo
-    );
-
-    range.addEventListener(
-        "focus", cancelDemo
-    );
-
-    /* SUAVIZAÇÃO DO MOVIMENTO */
-
+    comparator.addEventListener("pointerdown", cancelDemo);
+    range.addEventListener("keydown", cancelDemo);
+    range.addEventListener("focus", cancelDemo);
     function easeInOut(t) {
-
         return -(Math.cos(Math.PI * t) - 1) / 2;
-
     }
-
-    /* ANIMAÇÃO AUTOMÁTICA */
-
     function animateComparison() {
-
-        if (cancelled) return;
-
+        if (cancelled)
+            return;
         const points = [
-            { time: 0,    value: Number(range.value) },
-            { time: 800,  value: 78 },
+            { time: 0, value: Number(range.value) },
+            { time: 800, value: 78 },
             { time: 2000, value: 22 },
             { time: 2800, value: 50 }
         ];
-
         const start = performance.now();
-
         function frame(now) {
-
-            if (cancelled) return;
-
-            const elapsed = now - start;
-
-            if (elapsed >= 2800) {
-
-                setPosition(50);
-
+            if (cancelled)
                 return;
-
+            const elapsed = now - start;
+            if (elapsed >= 2800) {
+                setPosition(50);
+                return;
             }
-
             for (let i = 0; i < points.length - 1; i++) {
-
                 const a = points[i];
                 const b = points[i + 1];
-
                 if (elapsed <= b.time) {
-
-                    const progress =
-                        (elapsed - a.time) /
+                    const progress = (elapsed - a.time) /
                         (b.time - a.time);
-
-                    const value =
-                        a.value +
+                    const value = a.value +
                         (b.value - a.value) *
-                        easeInOut(progress);
-
+                            easeInOut(progress);
                     setPosition(value);
-
                     break;
-
                 }
-
             }
-
             animationFrame =
                 requestAnimationFrame(frame);
-
         }
-
         animationFrame =
             requestAnimationFrame(frame);
-
     }
-
-    /* PREPARAÇÃO */
-
     text.classList.add("cinematic-pending");
-
     comparator.classList.add("cinematic-pending");
-
-    /* DETECTA A ENTRADA NA TELA */
-
-    const observer = new IntersectionObserver(
-
-        (entries) => {
-
-            entries.forEach(entry => {
-
-                if (!entry.isIntersecting) return;
-
-                entry.target.classList.remove(
-                    "cinematic-pending"
-                );
-
-                entry.target.classList.add(
-                    "cinematic-visible"
-                );
-
-                if (entry.target === comparator) {
-
-                    startTimer = setTimeout(
-                        animateComparison,
-                        1300
-                    );
-
-                }
-
-                observer.unobserve(entry.target);
-
-            });
-
-        },
-
-        {
-            threshold: 0.20
-        }
-
-    );
-
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting)
+                return;
+            entry.target.classList.remove("cinematic-pending");
+            entry.target.classList.add("cinematic-visible");
+            if (entry.target === comparator) {
+                startTimer = setTimeout(animateComparison, 1300);
+            }
+            observer.unobserve(entry.target);
+        });
+    }, {
+        threshold: 0.20
+    });
     observer.observe(text);
-
     observer.observe(comparator);
-
 }
 
-/* INICIALIZAÇÃO */
-
-if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        initCinematicComparison,
-        { once: true }
-    );
-
-} else {
-
-    initCinematicComparison();
-
-}
-
-/* =========================================================
-   EXPLORADOR ESTRUTURAL — SCROLL REVEAL RESPONSIVO
-========================================================= */
 function initStructuralExplorerReveal() {
     const section = document.querySelector('#estrutura.estrutura');
-    if (!section || section.dataset.pieceRevealReady === 'true') return;
-    if (!('IntersectionObserver' in window)) return;
-
+    if (!section || section.dataset.pieceRevealReady === 'true')
+        return;
+    if (!('IntersectionObserver' in window))
+        return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches) return;
-
+    if (motion.matches)
+        return;
     const intro = section.querySelector('.estrutura__introducao');
     const diagram = section.querySelector('.estrutura__diagrama');
-    if (!intro || !diagram) return;
-
+    if (!intro || !diagram)
+        return;
     section.dataset.pieceRevealReady = 'true';
-
-    // Numeração idêntica para os botões laterais e os marcadores.
     const order = ['pilares', 'ligacoes', 'bases', 'principais', 'secundarias', 'deck'];
     diagram.querySelectorAll('.estrutura__item, .estrutura__hotspot').forEach(el => {
         const index = order.indexOf(el.dataset.parte);
-        if (index !== -1) el.style.setProperty('--piece-index', index);
+        if (index !== -1)
+            el.style.setProperty('--piece-index', index);
     });
-
-    let restoreText = () => {};
+    let restoreText = () => { };
     let cleanupTimer;
-
-    // Mede as linhas que o navegador realmente renderizou.
-    // Não fixa quebras de linha do desktop no celular.
     function prepareLines() {
         const originals = [];
         let index = 0;
         let lastLine = null;
-
         intro.querySelectorAll('[data-piece-lines]').forEach(element => {
-            if (element.children.length) return;
+            if (element.children.length)
+                return;
             const original = element.textContent;
             const text = original.replace(/\s+/g, ' ').trim();
-            if (!text) return;
+            if (!text)
+                return;
             element.textContent = text;
             const node = element.firstChild;
             const range = document.createRange();
             const lines = [];
             let previousTop = null;
-
             for (const match of text.matchAll(/\S+/g)) {
                 range.setStart(node, match.index);
                 range.setEnd(node, match.index + match[0].length);
@@ -1003,22 +561,23 @@ function initStructuralExplorerReveal() {
                 if (previousTop === null || Math.abs(rect.top - previousTop) > 2) {
                     lines.push(match[0]);
                     previousTop = rect.top;
-                } else {
+                }
+                else {
                     lines[lines.length - 1] += ' ' + match[0];
                 }
             }
-
-            if (!lines.length) { element.textContent = original; return; }
+            if (!lines.length) {
+                element.textContent = original;
+                return;
+            }
             originals.push({ element, original });
             const fragment = document.createDocumentFragment();
-
             lines.forEach((line, lineIndex) => {
                 const mask = document.createElement('span');
                 mask.className = 'piece-line';
                 const inner = document.createElement('span');
                 inner.className = 'piece-line-inner';
                 inner.style.setProperty('--piece-index', index++);
-                // Espaço entre linhas também preserva o texto lido ou copiado.
                 inner.textContent = line + (lineIndex < lines.length - 1 ? ' ' : '');
                 mask.append(inner);
                 fragment.append(mask);
@@ -1026,12 +585,10 @@ function initStructuralExplorerReveal() {
             });
             element.replaceChildren(fragment);
         });
-
-        // Depois da animação, devolve o texto original ao fluxo responsivo.
         restoreText = () => {
             clearTimeout(cleanupTimer);
             originals.forEach(({ element, original }) => { element.textContent = original; });
-            restoreText = () => {};
+            restoreText = () => { };
             window.removeEventListener('resize', onResize);
             document.fonts?.removeEventListener('loadingdone', onResize);
         };
@@ -1042,14 +599,17 @@ function initStructuralExplorerReveal() {
             document.fonts?.addEventListener('loadingdone', onResize, { once: true });
         }
     }
-
     function onResize() { restoreText(); }
-
     function reveal(target, instant = false) {
-        if (instant && target === diagram) target.classList.add('piece-instant');
-        if (!target.classList.contains('piece-pending')) return;
+        if (instant && target === diagram)
+            target.classList.add('piece-instant');
+        if (!target.classList.contains('piece-pending'))
+            return;
         if (target === intro && !instant && !motion.matches) {
-            try { prepareLines(); } catch (error) {
+            try {
+                prepareLines();
+            }
+            catch (error) {
                 restoreText();
                 console.warn('Revelação de linhas indisponível:', error);
             }
@@ -1058,26 +618,22 @@ function initStructuralExplorerReveal() {
         target.classList.add('piece-visible');
         observer.unobserve(target);
     }
-
-    // Observa o texto e o diagrama separadamente, também no layout mobile.
     const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) reveal(entry.target);
+            if (entry.isIntersecting)
+                reveal(entry.target);
         });
     }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
-
     [intro, diagram].forEach(target => {
         target.classList.add('piece-pending');
         observer.observe(target);
     });
-
-    // Não atrasa o acesso aos controles do explorador por mouse, toque ou teclado.
     const showDiagram = () => reveal(diagram, true);
     diagram.addEventListener('pointerdown', showDiagram, { capture: true, once: true });
     diagram.addEventListener('focusin', showDiagram, { once: true });
-
     function reduceMotion(event) {
-        if (!event.matches) return;
+        if (!event.matches)
+            return;
         restoreText();
         reveal(intro, true);
         reveal(diagram, true);
@@ -1086,9 +642,657 @@ function initStructuralExplorerReveal() {
     motion.addEventListener?.('change', reduceMotion);
 }
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initStructuralExplorerReveal, { once: true });
-} else {
-    initStructuralExplorerReveal();
+function initCompraReveal() {
+    const section = document.querySelector("#compra");
+    if (!section)
+        return;
+    if (section.dataset.compraReady === "true")
+        return;
+    if (!("IntersectionObserver" in window))
+        return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        return;
+    section.dataset.compraReady = "true";
+    const header = section.querySelector(".compra-txt");
+    const cards = [
+        ...section.querySelectorAll(".boxs-etapas")
+    ];
+    function splitLines(element, startIndex = 0) {
+        const original = element.innerHTML;
+        const text = element.textContent
+            .trim()
+            .replace(/\s+/g, " ");
+        if (!text)
+            return 0;
+        element.textContent = text;
+        const textNode = element.firstChild;
+        const range = document.createRange();
+        const words = [...text.matchAll(/\S+/g)];
+        const lines = [];
+        let currentLine = [];
+        let lastTop = null;
+        words.forEach(word => {
+            range.setStart(textNode, word.index);
+            range.setEnd(textNode, word.index + word[0].length);
+            const rect = range.getBoundingClientRect();
+            if (lastTop !== null &&
+                Math.abs(rect.top - lastTop) > 3) {
+                lines.push(currentLine.join(" "));
+                currentLine = [];
+            }
+            currentLine.push(word[0]);
+            lastTop = rect.top;
+        });
+        if (currentLine.length) {
+            lines.push(currentLine.join(" "));
+        }
+        element.replaceChildren();
+        let lastInner;
+        lines.forEach((line, index) => {
+            const mask = document.createElement("span");
+            mask.className = "compra-line-mask";
+            const inner = document.createElement("span");
+            inner.className = "compra-line-inner";
+            inner.textContent = line;
+            inner.style.setProperty("--line-index", startIndex + index);
+            mask.appendChild(inner);
+            element.appendChild(mask);
+            lastInner = inner;
+        });
+        function restoreText() {
+            element.innerHTML = original;
+        }
+        lastInner?.addEventListener("animationend", restoreText, { once: true });
+        setTimeout(() => {
+            if (element.contains(lastInner)) {
+                restoreText();
+            }
+        }, 3000 + (startIndex + lines.length) * 150);
+        return lines.length;
+    }
+    if (header) {
+        header.classList.add("compra-motion-pending");
+    }
+    cards.forEach((card, index) => {
+        card.style.setProperty("--card-index", index);
+        card.classList.add("compra-motion-pending");
+        const content = card.querySelectorAll(".compra-conteudo > *");
+        content.forEach((item, contentIndex) => {
+            item.style.setProperty("--content-index", contentIndex);
+        });
+    });
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting)
+                return;
+            const target = entry.target;
+            if (target === header) {
+                let lineIndex = 0;
+                const texts = header.querySelectorAll(":scope > span, :scope > h2");
+                texts.forEach(text => {
+                    lineIndex += splitLines(text, lineIndex);
+                });
+            }
+            target.classList.remove("compra-motion-pending");
+            target.classList.add("compra-motion-visible");
+            observer.unobserve(target);
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -4% 0px"
+    });
+    if (header) {
+        observer.observe(header);
+    }
+    cards.forEach(card => {
+        observer.observe(card);
+    });
 }
 
+function initProposalReveal() {
+    const section = document.querySelector("#proposta");
+    if (!section)
+        return;
+    if (section.dataset.proposalRevealReady === "true")
+        return;
+    if (!("IntersectionObserver" in window))
+        return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        return;
+    section.dataset.proposalRevealReady = "true";
+    const content = section.querySelector(".proposal-content");
+    const form = section.querySelector(".proposal-form-wrapper");
+    const benefits = section.querySelectorAll(".proposal-benefit");
+    benefits.forEach((benefit, index) => {
+        benefit.style.setProperty("--benefit-index", index);
+    });
+    let lineIndex = 0;
+    function splitLines(element, forceGreen = false) {
+        if (!element)
+            return;
+        const original = element.innerHTML;
+        const text = element.textContent
+            .trim()
+            .replace(/\s+/g, " ");
+        if (!text)
+            return;
+        element.textContent = text;
+        const node = element.firstChild;
+        const range = document.createRange();
+        const words = [...text.matchAll(/\S+/g)];
+        const lines = [];
+        let current = [];
+        let previousTop = null;
+        words.forEach(word => {
+            range.setStart(node, word.index);
+            range.setEnd(node, word.index + word[0].length);
+            const rect = range.getBoundingClientRect();
+            if (previousTop !== null &&
+                Math.abs(rect.top - previousTop) > 3) {
+                lines.push(current.join(" "));
+                current = [];
+            }
+            current.push(word[0]);
+            previousTop = rect.top;
+        });
+        if (current.length) {
+            lines.push(current.join(" "));
+        }
+        element.replaceChildren();
+        element.classList.add("proposal-lines-ready");
+        let lastInner;
+        lines.forEach((line, index) => {
+            const mask = document.createElement("span");
+            const inner = document.createElement("span");
+            mask.className = "proposal-line-mask";
+            inner.className = "proposal-line-inner";
+            inner.textContent =
+                line + (index < lines.length - 1 ? " " : "");
+            inner.style.setProperty("--line-index", lineIndex++);
+            if (forceGreen) {
+                inner.style.color =
+                    "var(--fb-color-green-light, #49bd69)";
+            }
+            mask.appendChild(inner);
+            element.appendChild(mask);
+            lastInner = inner;
+        });
+        let restored = false;
+        let timer;
+        function restore() {
+            if (restored)
+                return;
+            restored = true;
+            clearTimeout(timer);
+            element.innerHTML = original;
+            element.classList.remove("proposal-lines-ready");
+            window.removeEventListener("resize", restore);
+        }
+        lastInner?.addEventListener("animationend", restore, { once: true });
+        window.addEventListener("resize", restore, { once: true });
+        timer = setTimeout(restore, 4000);
+    }
+    function prepareTitle() {
+        const title = section.querySelector(".proposal-title");
+        if (!title)
+            return;
+        const original = title.innerHTML;
+        const greenText = title.querySelector("span");
+        if (!greenText) {
+            splitLines(title);
+            return;
+        }
+        const firstText = [...title.childNodes]
+            .filter(node => node.nodeType === Node.TEXT_NODE)
+            .map(node => node.textContent)
+            .join(" ")
+            .trim();
+        const secondText = greenText.textContent.trim();
+        const first = document.createElement("span");
+        const second = document.createElement("span");
+        first.style.display = "block";
+        first.style.color = "inherit";
+        second.style.display = "block";
+        first.textContent = firstText;
+        second.textContent = secondText;
+        title.replaceChildren(first, second);
+        splitLines(first);
+        splitLines(second, true);
+        setTimeout(() => {
+            title.innerHTML = original;
+        }, 4000);
+    }
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting)
+                return;
+            const target = entry.target;
+            if (target === content) {
+                lineIndex = 0;
+                splitLines(section.querySelector(".proposal-eyebrow"));
+                prepareTitle();
+                splitLines(section.querySelector(".proposal-description"));
+            }
+            target.classList.remove("proposal-motion-pending");
+            target.classList.add("proposal-motion-visible");
+            observer.unobserve(target);
+        });
+    }, {
+        threshold: 0.10,
+        rootMargin: "0px 0px -4% 0px"
+    });
+    [content, form].forEach(element => {
+        if (!element)
+            return;
+        element.classList.add("proposal-motion-pending");
+        observer.observe(element);
+        element.addEventListener("focusin", () => {
+            observer.unobserve(element);
+            element.classList.remove("proposal-motion-pending", "proposal-motion-visible");
+        }, { once: true });
+    });
+}
+
+function initMobileFloorTabs() {
+    const section = document.querySelector("#a-casa");
+    if (!section)
+        return;
+    const container = section.querySelector(".acasa__cards");
+    if (!container)
+        return;
+    if (container.dataset.floorTabsReady === "true")
+        return;
+    const cards = [
+        ...container.querySelectorAll(".acasa-card")
+    ];
+    if (cards.length !== 2)
+        return;
+    container.dataset.floorTabsReady = "true";
+    const mobile = window.matchMedia("(max-width: 650px)");
+    let activeIndex = 0;
+    const tabs = document.createElement("div");
+    tabs.className = "acasa-mobile-tabs";
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", "Selecionar pavimento");
+    const labels = ["Térreo", "Superior"];
+    const buttons = labels.map((label, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "acasa-mobile-tab";
+        button.textContent = label;
+        if (!cards[index].id) {
+            cards[index].id = `acasa-pavimento-${index}`;
+        }
+        button.setAttribute("aria-controls", cards[index].id);
+        button.addEventListener("click", () => {
+            activeIndex = index;
+            updateFloors();
+        });
+        tabs.appendChild(button);
+        return button;
+    });
+    container.prepend(tabs);
+    function updateFloors() {
+        const isMobile = mobile.matches;
+        cards.forEach((card, index) => {
+            card.hidden =
+                isMobile && index !== activeIndex;
+        });
+        buttons.forEach((button, index) => {
+            const active = index === activeIndex;
+            button.classList.toggle("is-active", active);
+            button.setAttribute("aria-pressed", String(active));
+        });
+    }
+    mobile.addEventListener("change", updateFloors);
+    updateFloors();
+}
+
+function initMobileStructureDetails() {
+    const section = document.querySelector("#estrutura");
+    if (!section)
+        return;
+    if (section.dataset.mobileDetailsReady === "true")
+        return;
+    const diagram = section.querySelector(".estrutura__diagrama");
+    if (!diagram)
+        return;
+    const items = [
+        ...diagram.querySelectorAll(".estrutura__item")
+    ];
+    if (!items.length)
+        return;
+    section.dataset.mobileDetailsReady = "true";
+    const panel = document.createElement("div");
+    panel.className = "estrutura__mobile-detail";
+    panel.setAttribute("aria-live", "polite");
+    panel.setAttribute("aria-atomic", "true");
+    panel.innerHTML = `
+        <span class="estrutura__mobile-label">
+            EXPLORE A ESTRUTURA
+        </span>
+
+        <h3>Conheça os componentes</h3>
+
+        <p>
+            Toque em um número ou componente
+            para visualizar sua função.
+        </p>
+    `;
+    diagram.appendChild(panel);
+    const label = panel.querySelector(".estrutura__mobile-label");
+    const title = panel.querySelector("h3");
+    const description = panel.querySelector("p");
+    function updateDetails() {
+        const active = items.find(item => item.classList.contains("is-active") ||
+            item.getAttribute("aria-pressed") === "true");
+        if (!active) {
+            label.textContent = "EXPLORE A ESTRUTURA";
+            title.textContent = "Conheça os componentes";
+            description.textContent =
+                "Toque em um número ou componente para visualizar sua função.";
+            return;
+        }
+        const number = active.querySelector(".estrutura__numero")?.textContent.trim();
+        label.textContent = `COMPONENTE ${number}`;
+        title.textContent =
+            active.querySelector("strong")?.textContent || "";
+        description.textContent =
+            active.querySelector("small")?.textContent || "";
+    }
+    const observer = new MutationObserver(updateDetails);
+    items.forEach(item => {
+        observer.observe(item, {
+            attributes: true,
+            attributeFilter: [
+                "class",
+                "aria-pressed"
+            ]
+        });
+    });
+    section.classList.add("estrutura-mobile-ready");
+    updateDetails();
+}
+
+function initFooterMobileLayout() {
+    const footer = document.querySelector("#fb-footer");
+    if (!footer)
+        return;
+    if (footer.dataset.mobileLayoutReady === "true")
+        return;
+    const main = footer.querySelector(".fb-footer__main");
+    const nav = footer.querySelector(".fb-footer__nav");
+    const contact = footer.querySelector(".fb-footer__contact");
+    if (!main || !nav || !contact)
+        return;
+    footer.dataset.mobileLayoutReady = "true";
+    const mobile = window.matchMedia("(max-width: 760px)");
+    function updateLayout() {
+        if (mobile.matches) {
+            main.insertBefore(contact, nav);
+        }
+        else {
+            main.insertBefore(nav, contact);
+        }
+    }
+    mobile.addEventListener("change", updateLayout);
+    updateLayout();
+}
+
+function initComparadorCasa() {
+    document.querySelectorAll(".comparador-casa").forEach((comparador) => {
+        const range = comparador.querySelector(".comparador-range");
+        if (!range)
+            return;
+        let pointerId = null;
+        let inicio = null;
+        let arrastando = false;
+        function renderizar(valor) {
+            const pos = Math.max(0, Math.min(100, Math.round(Number(valor))));
+            range.value = String(pos);
+            comparador.style.setProperty("--posicao", `${pos}%`);
+            range.setAttribute("aria-valuetext", `${pos}% estrutura metálica, ${100 - pos}% casa finalizada`);
+            comparador.toggleAttribute("data-sem-estrutura", pos < 18);
+            comparador.toggleAttribute("data-sem-final", pos > 82);
+        }
+        function atualizar(clientX) {
+            const rect = comparador.getBoundingClientRect();
+            if (rect.width)
+                renderizar((clientX - rect.left) / rect.width * 100);
+        }
+        range.addEventListener("input", () => renderizar(range.value));
+        comparador.addEventListener("pointerdown", (event) => {
+            if (!event.isPrimary || event.button !== 0 || pointerId !== null)
+                return;
+            pointerId = event.pointerId;
+            inicio = { x: event.clientX, y: event.clientY };
+            arrastando = event.pointerType === "mouse";
+            try { comparador.setPointerCapture(pointerId); } catch (_) { /* Captura indisponível. */ }
+            if (arrastando) {
+                atualizar(event.clientX);
+                range.focus({ preventScroll: true });
+            }
+        });
+        comparador.addEventListener("pointermove", (event) => {
+            if (event.pointerId !== pointerId || !inicio)
+                return;
+            if (!arrastando) {
+                const dx = Math.abs(event.clientX - inicio.x);
+                const dy = Math.abs(event.clientY - inicio.y);
+                if (dx < 8 || dx <= dy)
+                    return;
+                arrastando = true;
+            }
+            atualizar(event.clientX);
+        });
+        function finalizar(event) {
+            if (event.pointerId !== pointerId)
+                return;
+            if (event.type === "pointerup" && inicio) {
+                const distancia = Math.hypot(event.clientX - inicio.x, event.clientY - inicio.y);
+                if (arrastando || distancia < 8)
+                    atualizar(event.clientX);
+            }
+            pointerId = null;
+            inicio = null;
+            arrastando = false;
+        }
+        ["pointerup", "pointercancel", "lostpointercapture"].forEach(tipo => {
+            comparador.addEventListener(tipo, finalizar);
+        });
+        renderizar(range.value);
+    });
+}
+
+function initFooterYear() {
+    const year = document.getElementById("fb-footer-year");
+    if (year) year.textContent = new Date().getFullYear();
+}
+
+/* ===== Navegação mobile fullscreen ===== */
+function initFullscreenMobileMenu() {
+    const header = document.getElementById('header');
+    const panel = header?.querySelector('#navbarNav');
+    const toggle = header?.querySelector('.navbar-toggler');
+    if (!header || !panel || !toggle || header.dataset.fullscreenMenuReady) return;
+
+    const mobile = matchMedia('(max-width: 991.98px)');
+    const icon = toggle.querySelector('.fb-menu-icon');
+    const root = document.documentElement;
+    let opened = false;
+
+    // O módulo assume somente o toggle mobile, evitando duplicidade com Collapse.
+    const instance = window.bootstrap?.Collapse?.getInstance(panel);
+    instance?.dispose();
+    toggle.removeAttribute('data-bs-toggle');
+    header.dataset.fullscreenMenuReady = 'true';
+    header.classList.add('fb-menu-ready');
+
+    panel.querySelectorAll('.nav-link').forEach((link, index) => {
+        link.dataset.menuNumber = String(index + 1).padStart(2, '0');
+        link.closest('.nav-item')?.style.setProperty('--fb-menu-index', index);
+        if (!link.querySelector('.fb-menu-arrow')) {
+            const arrow = document.createElement('i');
+            arrow.className = 'bi bi-arrow-up-right fb-menu-arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            link.append(arrow);
+        }
+    });
+
+    function setOpen(value, restoreFocus = false) {
+        opened = Boolean(value && mobile.matches);
+        header.classList.toggle('fb-menu-open', opened);
+        root.classList.toggle('fb-menu-open', opened);
+        panel.classList.remove('collapsing');
+        panel.classList.add('collapse');
+        panel.classList.toggle('show', opened);
+        panel.style.removeProperty('height');
+        toggle.classList.toggle('collapsed', !opened);
+        toggle.setAttribute('aria-expanded', String(opened));
+        toggle.setAttribute('aria-label', opened ? 'Fechar menu' : 'Abrir menu');
+        if (icon) {
+            icon.classList.toggle('bi-list', !opened);
+            icon.classList.toggle('bi-x-lg', opened);
+        }
+        if (opened) panel.scrollTop = 0;
+        if (restoreFocus && mobile.matches) toggle.focus({ preventScroll: true });
+    }
+
+    toggle.addEventListener('click', () => {
+        if (mobile.matches) setOpen(!opened, opened);
+    });
+
+    // Fecha antes que o navegador execute a navegação da âncora ou link externo.
+    header.addEventListener('click', event => {
+        const link = event.target.closest('a[href]');
+        if (!opened || !link) return;
+        setOpen(false);
+        const href = link.getAttribute('href');
+        if (href?.startsWith('#') && href.length > 1) {
+            const target = document.getElementById(href.slice(1));
+            if (target) requestAnimationFrame(() => {
+                if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+                target.focus({ preventScroll: true });
+            });
+        }
+    });
+
+    // Escape e navegação por teclado dentro do painel aberto.
+    document.addEventListener('keydown', event => {
+        if (!opened) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            setOpen(false, true);
+        } else if (event.key === 'Tab') {
+            const focusable = [...header.querySelectorAll('a[href], button:not([disabled])')]
+                .filter(el => el.getClientRects().length > 0);
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            const outside = !header.contains(document.activeElement);
+            if (outside || (event.shiftKey && document.activeElement === first) ||
+                (!event.shiftKey && document.activeElement === last)) {
+                event.preventDefault();
+                (event.shiftKey ? last : first).focus();
+            }
+        }
+    });
+
+    mobile.addEventListener('change', () => setOpen(false));
+    window.addEventListener('pageshow', () => setOpen(false));
+    setOpen(false);
+}
+
+/* ===== Conversão mobile: destinos e proteção de áreas interativas ===== */
+function initMobileConversion() {
+    const form = document.getElementById('proposalForm');
+    const float = document.querySelector('.fb-whatsapp-float');
+    if (!form || !float || float.dataset.ready) return;
+    float.dataset.ready = 'true';
+    const mobile = matchMedia('(max-width: 767.98px)');
+    const existing = [...document.querySelectorAll('#btn-proposta, #btn-navbar, .fb-footer__cta-button')]
+        .map(link => ({ link, href: link.getAttribute('href') }));
+
+    function updateLinks() {
+        existing.forEach(({ link, href }) => {
+            if (mobile.matches) link.setAttribute('href', '#proposalForm');
+            else if (href !== null) link.setAttribute('href', href);
+        });
+    }
+    mobile.addEventListener('change', updateLinks);
+    updateLinks();
+
+    // Evita sobrepor controles e links de conversão quando próximos ao rodapé da tela.
+    const targets = [form, ...document.querySelectorAll('.fb-mobile-cta, #btn-proposta, .fb-footer__cta-button')];
+    let ticking = false;
+    function updateFloat() {
+        ticking = false;
+        if (!mobile.matches) { float.hidden = false; return; }
+        const height = window.innerHeight;
+        const formRect = form.getBoundingClientRect();
+        const formVisible = formRect.top < height && formRect.bottom > 0;
+        const nearBottom = targets.slice(1).some(target => {
+            const rect = target.getBoundingClientRect();
+            return rect.width > 0 && rect.height > 0 && rect.top < height && rect.bottom > height - 100;
+        });
+        float.hidden = formVisible || nearBottom;
+    }
+    function scheduleUpdate() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(updateFloat);
+    }
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    mobile.addEventListener('change', scheduleUpdate);
+    if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(scheduleUpdate);
+        observer.observe(document.body);
+    }
+    updateFloat();
+}
+
+// Inicialização única; uma falha não impede os demais módulos.
+function initFerrobran() {
+    const modules = [
+        initializeConstructionInteraction,
+        initProposalForm,
+        initSystemReveal,
+        initPlantasModal,
+        initAdaptiveNavbar,
+        initFullscreenMobileMenu,
+        initProcessReveal,
+        initComparadorCasa,
+        initCinematicComparison,
+        initStructuralExplorerReveal,
+        initCompraReveal,
+        initProposalReveal,
+        initMobileFloorTabs,
+        initMobileStructureDetails,
+        initFooterMobileLayout,
+        initFooterYear,
+        initMobileConversion
+    ];
+    const report = {};
+    for (const init of modules) {
+        try {
+            init();
+            report[init.name] = "executado";
+        } catch (error) {
+            report[init.name] = "erro: " + error.message;
+            console.error(`[Ferrobran] Falha em ${init.name}:`, error);
+        }
+    }
+    document.documentElement.dataset.ferrobranJs = "v4";
+    console.info("[Ferrobran] script.js v4 carregado", report);
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFerrobran, { once: true });
+} else {
+    initFerrobran();
+}
+
+})();
+    
