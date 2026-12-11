@@ -338,93 +338,119 @@ if (footerYear) {
         new Date().getFullYear();
 }
 
-/* ========================================
-   NAVBAR ADAPTATIVA
-======================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const header = document.querySelector("#header");
-    const hero = document.querySelector(".hero-banner");
-
-    if (!header || !hero) return;
-
-    function updateNavbar() {
-
-        const heroBottom = hero.getBoundingClientRect().bottom;
-        const headerBottom = header.getBoundingClientRect().bottom;
-
-        header.classList.toggle(
-            "is-scrolled",
-            heroBottom <= headerBottom
-        );
-
-    }
-
-    window.addEventListener("scroll", updateNavbar, {
-        passive: true
-    });
-
-    window.addEventListener("resize", updateNavbar);
-
-    updateNavbar();
-
-});
 
 /* ========================================
    SCROLL REVEAL — SISTEMA CONSTRUTIVO
 ======================================== */
 
+/* =========================================
+   SCROLL REVEAL — A CASA EM CAMADAS
+========================================= */
+
 function initSystemReveal() {
+    const section = document.querySelector('#sistema-construtivo.fbx-section');
+    if (!section || section.dataset.systemRevealReady === 'true') return;
+    if (!('IntersectionObserver' in window)) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) return;
+    section.dataset.systemRevealReady = 'true';
 
-    const section = document.querySelector(".system-section");
-    const content = document.querySelector(".system-copy");
+    const originals = [];
+    let index = 0;
+    let lastLine = null;
+    let timer;
 
-    if (!section || !content) return;
+    function restoreLines() {
+        clearTimeout(timer);
+        originals.splice(0).forEach(({ element, original }) => {
+            element.textContent = original;
+        });
+        window.removeEventListener('resize', restoreLines);
+        document.fonts?.removeEventListener('loadingdone', restoreLines);
+    }
 
-    if (!("IntersectionObserver" in window)) return;
+    function splitLines(element) {
+        if (element.children.length) return;
+        const original = element.textContent;
+        const text = original.replace(/\s+/g, ' ').trim();
+        if (!text) return;
+        const node = element.firstChild;
+        // O HTML original da seção contém apenas texto nesses elementos.
+        if (!node || node.nodeType !== Node.TEXT_NODE) return;
+        const range = document.createRange();
+        const lines = [];
+        let previousTop = null;
 
-    if (window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches) return;
-
-    section.classList.add("reveal-pending");
-
-    const observer = new IntersectionObserver(
-        ([entry]) => {
-
-            if (entry.isIntersecting) {
-
-                section.classList.remove("reveal-pending");
-                section.classList.add("is-visible");
-
-                observer.disconnect();
-
+        // Mede o texto original sem inserir quebras fixas.
+        for (const match of original.matchAll(/\S+/g)) {
+            range.setStart(node, match.index);
+            range.setEnd(node, match.index + match[0].length);
+            const rect = range.getBoundingClientRect();
+            if (previousTop === null || Math.abs(rect.top - previousTop) > 2) {
+                lines.push(match[0]);
+                previousTop = rect.top;
+            } else {
+                lines[lines.length - 1] += ' ' + match[0];
             }
-
-        },
-        {
-            threshold: 0.15,
-            rootMargin: "0px 0px -40px 0px"
         }
-    );
+        if (!lines.length) return;
 
-    observer.observe(content);
+        const fragment = document.createDocumentFragment();
+        lines.forEach((line, i) => {
+            const mask = document.createElement('span');
+            const inner = document.createElement('span');
+            mask.className = 'fbx-line';
+            inner.className = 'fbx-line-inner';
+            inner.style.setProperty('--fbx-line-index', index++);
+            inner.textContent = line + (i < lines.length - 1 ? ' ' : '');
+            mask.append(inner);
+            fragment.append(mask);
+            lastLine = inner;
+        });
+        originals.push({ element, original });
+        element.classList.add('fbx-lines-ready');
+        element.replaceChildren(fragment);
+    }
+
+    function reveal(instant = false) {
+        if (!section.classList.contains('reveal-pending')) return;
+        observer.disconnect();
+        if (!instant && !motion.matches) {
+            try {
+                section.querySelectorAll('.fbx-copy h2, .fbx-copy > p').forEach(splitLines);
+            } catch (error) {
+                restoreLines();
+                lastLine = null;
+                console.warn('Revelação de linhas indisponível:', error);
+            }
+        }
+        section.classList.remove('reveal-pending');
+        if (!instant && !motion.matches) section.classList.add('is-visible');
+        if (lastLine) {
+            lastLine.addEventListener('animationend', restoreLines, { once: true });
+            timer = setTimeout(restoreLines, 8000);
+            window.addEventListener('resize', restoreLines, { once: true });
+            document.fonts?.addEventListener('loadingdone', restoreLines, { once: true });
+        }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) reveal();
+    }, { threshold: 0.10, rootMargin: '0px 0px -5% 0px' });
+
+    section.classList.add('reveal-pending');
+    observer.observe(section);
+    section.addEventListener('focusin', () => reveal(true), { once: true });
+    motion.addEventListener?.('change', event => {
+        if (event.matches) { restoreLines(); reveal(true); }
+    });
 }
 
-if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        initSystemReveal
-    );
-
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSystemReveal, { once: true });
 } else {
-
     initSystemReveal();
-
 }
-
 /* ========================================
    AMPLIAÇÃO DAS PLANTAS — FERROBRAN
 ======================================== */
@@ -520,3 +546,549 @@ if (document.readyState === "loading") {
 } else {
     initPlantasModal();
 }
+
+/* ========================================
+   NAVBAR ADAPTATIVA — FERROBRAN
+======================================== */
+
+function initAdaptiveNavbar() {
+
+    const header = document.querySelector("#header");
+    const hero = document.querySelector(".hero-banner");
+
+    if (!header || !hero) return;
+
+    const navbar = header.querySelector(".navbar");
+
+    if (!navbar) return;
+
+    let ticking = false;
+
+    function updateNavbar() {
+
+        const heroBottom =
+            hero.getBoundingClientRect().bottom;
+
+        const navbarTop =
+            navbar.getBoundingClientRect().top;
+
+        const navbarHeight =
+            parseFloat(getComputedStyle(navbar).minHeight)
+            || 76;
+
+        const navbarBottom =
+            navbarTop + navbarHeight;
+
+        const isScrolled =
+            heroBottom <= navbarBottom;
+
+        header.classList.toggle(
+            "is-scrolled",
+            isScrolled
+        );
+
+        ticking = false;
+
+    }
+
+    function requestUpdate() {
+
+        if (ticking) return;
+
+        ticking = true;
+
+        requestAnimationFrame(updateNavbar);
+
+    }
+
+    window.addEventListener("scroll", requestUpdate, {
+        passive: true
+    });
+
+    window.addEventListener("resize", requestUpdate);
+
+    window.addEventListener("pageshow", requestUpdate);
+
+    if ("ResizeObserver" in window) {
+
+        const observer = new ResizeObserver(requestUpdate);
+
+        observer.observe(hero);
+
+    }
+
+    updateNavbar();
+
+}
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initAdaptiveNavbar,
+        { once: true }
+    );
+
+} else {
+
+    initAdaptiveNavbar();
+
+}
+
+/* =========================================
+   POR QUE CONSTRUIR COM AÇO?
+   SCROLL REVEAL + STAGGER
+========================================= */
+
+function initProcessReveal() {
+
+    const section = document.querySelector(".pqconstruir");
+
+    if (!section) return;
+
+    if (section.dataset.revealReady === "true") return;
+
+    if (!("IntersectionObserver" in window)) return;
+
+    if (
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) return;
+
+    section.dataset.revealReady = "true";
+
+    const steps = section.querySelectorAll(
+        ".boxs-construir"
+    );
+
+    /* DEFINE A ORDEM DAS ETAPAS */
+
+    steps.forEach((step, index) => {
+
+        step.style.setProperty(
+            "--step-index",
+            index
+        );
+
+    });
+
+    /* PREPARA A ANIMAÇÃO */
+
+    section.classList.add("process-pending");
+
+    function revealSection() {
+
+        section.classList.remove("process-pending");
+
+        section.classList.add("process-visible");
+
+        observer.disconnect();
+
+    }
+
+    /* DETECTA A CHEGADA NA SECTION */
+
+    const observer = new IntersectionObserver(
+
+        ([entry]) => {
+
+            if (entry.isIntersecting) {
+
+                revealSection();
+
+            }
+
+        },
+
+        {
+            threshold: 0.10,
+            rootMargin: "0px 0px -10% 0px"
+        }
+
+    );
+
+    observer.observe(section);
+
+    section.addEventListener(
+        "focusin",
+        revealSection,
+        { once: true }
+    );
+
+}
+
+/* INICIALIZAÇÃO */
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initProcessReveal,
+        { once: true }
+    );
+
+} else {
+
+    initProcessReveal();
+
+}
+
+/* =========================================
+   POR DENTRO DA CASA
+   CINEMATIC REVEAL + AUTO COMPARISON
+========================================= */
+
+function initCinematicComparison() {
+
+    const section = document.querySelector(
+        ".transformacao-casa"
+    );
+
+    if (!section) return;
+
+    if (section.dataset.cinematicReady === "true") return;
+
+    if (!("IntersectionObserver" in window)) return;
+
+    if (
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) return;
+
+    const text = section.querySelector(
+        ".transformacao-texto"
+    );
+
+    const comparator = section.querySelector(
+        ".comparador-casa"
+    );
+
+    const range = section.querySelector(
+        ".comparador-range"
+    );
+
+    if (!text || !comparator || !range) return;
+
+    section.dataset.cinematicReady = "true";
+
+    let cancelled = false;
+    let animationFrame;
+    let startTimer;
+
+    /* POSIÇÃO DO COMPARADOR */
+
+    function setPosition(value) {
+
+        range.value = Math.round(value);
+
+        range.dispatchEvent(
+            new Event("input", { bubbles: true })
+        );
+
+    }
+
+    /* INTERROMPE A DEMONSTRAÇÃO */
+
+    function cancelDemo() {
+
+        cancelled = true;
+
+        clearTimeout(startTimer);
+
+        cancelAnimationFrame(animationFrame);
+
+    }
+
+    comparator.addEventListener(
+        "pointerdown", cancelDemo
+    );
+
+    range.addEventListener(
+        "keydown", cancelDemo
+    );
+
+    range.addEventListener(
+        "focus", cancelDemo
+    );
+
+    /* SUAVIZAÇÃO DO MOVIMENTO */
+
+    function easeInOut(t) {
+
+        return -(Math.cos(Math.PI * t) - 1) / 2;
+
+    }
+
+    /* ANIMAÇÃO AUTOMÁTICA */
+
+    function animateComparison() {
+
+        if (cancelled) return;
+
+        const points = [
+            { time: 0,    value: Number(range.value) },
+            { time: 800,  value: 78 },
+            { time: 2000, value: 22 },
+            { time: 2800, value: 50 }
+        ];
+
+        const start = performance.now();
+
+        function frame(now) {
+
+            if (cancelled) return;
+
+            const elapsed = now - start;
+
+            if (elapsed >= 2800) {
+
+                setPosition(50);
+
+                return;
+
+            }
+
+            for (let i = 0; i < points.length - 1; i++) {
+
+                const a = points[i];
+                const b = points[i + 1];
+
+                if (elapsed <= b.time) {
+
+                    const progress =
+                        (elapsed - a.time) /
+                        (b.time - a.time);
+
+                    const value =
+                        a.value +
+                        (b.value - a.value) *
+                        easeInOut(progress);
+
+                    setPosition(value);
+
+                    break;
+
+                }
+
+            }
+
+            animationFrame =
+                requestAnimationFrame(frame);
+
+        }
+
+        animationFrame =
+            requestAnimationFrame(frame);
+
+    }
+
+    /* PREPARAÇÃO */
+
+    text.classList.add("cinematic-pending");
+
+    comparator.classList.add("cinematic-pending");
+
+    /* DETECTA A ENTRADA NA TELA */
+
+    const observer = new IntersectionObserver(
+
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if (!entry.isIntersecting) return;
+
+                entry.target.classList.remove(
+                    "cinematic-pending"
+                );
+
+                entry.target.classList.add(
+                    "cinematic-visible"
+                );
+
+                if (entry.target === comparator) {
+
+                    startTimer = setTimeout(
+                        animateComparison,
+                        1300
+                    );
+
+                }
+
+                observer.unobserve(entry.target);
+
+            });
+
+        },
+
+        {
+            threshold: 0.20
+        }
+
+    );
+
+    observer.observe(text);
+
+    observer.observe(comparator);
+
+}
+
+/* INICIALIZAÇÃO */
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initCinematicComparison,
+        { once: true }
+    );
+
+} else {
+
+    initCinematicComparison();
+
+}
+
+/* =========================================================
+   EXPLORADOR ESTRUTURAL — SCROLL REVEAL RESPONSIVO
+========================================================= */
+function initStructuralExplorerReveal() {
+    const section = document.querySelector('#estrutura.estrutura');
+    if (!section || section.dataset.pieceRevealReady === 'true') return;
+    if (!('IntersectionObserver' in window)) return;
+
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) return;
+
+    const intro = section.querySelector('.estrutura__introducao');
+    const diagram = section.querySelector('.estrutura__diagrama');
+    if (!intro || !diagram) return;
+
+    section.dataset.pieceRevealReady = 'true';
+
+    // Numeração idêntica para os botões laterais e os marcadores.
+    const order = ['pilares', 'ligacoes', 'bases', 'principais', 'secundarias', 'deck'];
+    diagram.querySelectorAll('.estrutura__item, .estrutura__hotspot').forEach(el => {
+        const index = order.indexOf(el.dataset.parte);
+        if (index !== -1) el.style.setProperty('--piece-index', index);
+    });
+
+    let restoreText = () => {};
+    let cleanupTimer;
+
+    // Mede as linhas que o navegador realmente renderizou.
+    // Não fixa quebras de linha do desktop no celular.
+    function prepareLines() {
+        const originals = [];
+        let index = 0;
+        let lastLine = null;
+
+        intro.querySelectorAll('[data-piece-lines]').forEach(element => {
+            if (element.children.length) return;
+            const original = element.textContent;
+            const text = original.replace(/\s+/g, ' ').trim();
+            if (!text) return;
+            element.textContent = text;
+            const node = element.firstChild;
+            const range = document.createRange();
+            const lines = [];
+            let previousTop = null;
+
+            for (const match of text.matchAll(/\S+/g)) {
+                range.setStart(node, match.index);
+                range.setEnd(node, match.index + match[0].length);
+                const rect = range.getBoundingClientRect();
+                if (previousTop === null || Math.abs(rect.top - previousTop) > 2) {
+                    lines.push(match[0]);
+                    previousTop = rect.top;
+                } else {
+                    lines[lines.length - 1] += ' ' + match[0];
+                }
+            }
+
+            if (!lines.length) { element.textContent = original; return; }
+            originals.push({ element, original });
+            const fragment = document.createDocumentFragment();
+
+            lines.forEach((line, lineIndex) => {
+                const mask = document.createElement('span');
+                mask.className = 'piece-line';
+                const inner = document.createElement('span');
+                inner.className = 'piece-line-inner';
+                inner.style.setProperty('--piece-index', index++);
+                // Espaço entre linhas também preserva o texto lido ou copiado.
+                inner.textContent = line + (lineIndex < lines.length - 1 ? ' ' : '');
+                mask.append(inner);
+                fragment.append(mask);
+                lastLine = inner;
+            });
+            element.replaceChildren(fragment);
+        });
+
+        // Depois da animação, devolve o texto original ao fluxo responsivo.
+        restoreText = () => {
+            clearTimeout(cleanupTimer);
+            originals.forEach(({ element, original }) => { element.textContent = original; });
+            restoreText = () => {};
+            window.removeEventListener('resize', onResize);
+            document.fonts?.removeEventListener('loadingdone', onResize);
+        };
+        if (lastLine) {
+            lastLine.addEventListener('animationend', () => restoreText(), { once: true });
+            cleanupTimer = setTimeout(() => restoreText(), 5000);
+            window.addEventListener('resize', onResize, { once: true });
+            document.fonts?.addEventListener('loadingdone', onResize, { once: true });
+        }
+    }
+
+    function onResize() { restoreText(); }
+
+    function reveal(target, instant = false) {
+        if (instant && target === diagram) target.classList.add('piece-instant');
+        if (!target.classList.contains('piece-pending')) return;
+        if (target === intro && !instant && !motion.matches) {
+            try { prepareLines(); } catch (error) {
+                restoreText();
+                console.warn('Revelação de linhas indisponível:', error);
+            }
+        }
+        target.classList.remove('piece-pending');
+        target.classList.add('piece-visible');
+        observer.unobserve(target);
+    }
+
+    // Observa o texto e o diagrama separadamente, também no layout mobile.
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) reveal(entry.target);
+        });
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+
+    [intro, diagram].forEach(target => {
+        target.classList.add('piece-pending');
+        observer.observe(target);
+    });
+
+    // Não atrasa o acesso aos controles do explorador por mouse, toque ou teclado.
+    const showDiagram = () => reveal(diagram, true);
+    diagram.addEventListener('pointerdown', showDiagram, { capture: true, once: true });
+    diagram.addEventListener('focusin', showDiagram, { once: true });
+
+    function reduceMotion(event) {
+        if (!event.matches) return;
+        restoreText();
+        reveal(intro, true);
+        reveal(diagram, true);
+        observer.disconnect();
+    }
+    motion.addEventListener?.('change', reduceMotion);
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initStructuralExplorerReveal, { once: true });
+} else {
+    initStructuralExplorerReveal();
+}
+

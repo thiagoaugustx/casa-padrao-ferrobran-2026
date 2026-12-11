@@ -25,8 +25,53 @@
 
 
   <script src="./explorador-estrutura.js" defer></script>
+
+
+  
 </head>
 <body>
+
+<!-- PRELOADER FERROBRAN -->
+<div id="ferrobran-loader" aria-hidden="true">
+    <div class="loader-content">
+
+        <img
+            src="img/logo_ferrobran_versao.png"
+            class="loader-logo"
+            alt="Ferrobran"
+            fetchpriority="high"
+        >
+
+        <i class="bi bi-gear-wide-connected loader-gear" aria-hidden="true"></i>
+
+    </div>
+</div>
+
+<script>
+(function () {
+    const loader = document.getElementById("ferrobran-loader");
+    if (!loader) return;
+
+    const root = document.documentElement;
+    root.classList.add("ferrobran-loading");
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+
+            setTimeout(() => {
+                loader.classList.add("loader-exit");
+            }, 1250);
+
+            setTimeout(() => {
+                loader.remove();
+                root.classList.remove("ferrobran-loading");
+            }, 1600);
+
+        });
+    });
+})();
+</script>
+
   <header id="header">
     <nav class="navbar navbar-expand-lg">
       <div class="container-fluid">
@@ -107,11 +152,27 @@
 
         <div class="txt-hero">
 
-            <h1>
-                Uma estrutura<br>
-                pré-fabricada em aço
-                <span>pode ser sua próxima casa.</span>
-            </h1>
+            <h1 class="hero-title">
+
+              <span class="hero-line">
+                  <span class="hero-line-text">
+                      Uma estrutura
+                  </span>
+              </span>
+
+              <span class="hero-line">
+                  <span class="hero-line-text">
+                      pré-fabricada em aço
+                  </span>
+              </span>
+
+              <span class="hero-line hero-line-green">
+                  <span class="hero-line-text">
+                      pode ser sua próxima casa.
+                  </span>
+              </span>
+
+          </h1>
 
       <p class="hero-description-desktop">
           A Ferrobran apresenta a estrutura metálica para uma
@@ -352,7 +413,7 @@
 
         <div class="compra-imagem">
           <img
-            src="img/projeto.png"
+            src="img/projeto-estrutural.png"
             alt="Projeto estrutural em aço"
             loading="lazy"
           >
@@ -377,7 +438,7 @@
 
         <div class="compra-imagem">
           <img
-            src="img/estrutura-metalica.png"
+            src="img/estrutura-metalica.jpg"
             alt="Estrutura metálica residencial"
             loading="lazy"
           >
@@ -402,7 +463,7 @@
 
         <div class="compra-imagem">
           <img
-            src="img/steeldeck.png"
+            src="img/steel-deck.png"
             alt="Telha-fôrma Steel Deck"
             loading="lazy"
           >
@@ -455,7 +516,7 @@
 
     <div class="const-txt-aco">
       <h5>POR QUE CONSTRUIR COM AÇO?  </h5>
-      <p>Menos improviso no canteiro.<br> Mais engenharia antes da obra.</p>
+      <p>Menos improviso no canteiro. <span> Mais engenharia antes da obra.</span></p>
     </div>
     
     <div class="boxs-pqconstruir">
@@ -495,14 +556,66 @@
 
 <section class="transformacao-casa" aria-labelledby="transformacao-titulo">
   <div class="transformacao-texto">
-    <span class="transformacao-eyebrow">Por dentro da casa</span>
-    <h2 id="transformacao-titulo">A força do aço.<br>A liberdade da <strong>arquitetura.</strong></h2>
-    <p class="transformacao-descricao">Conheça a estrutura metálica que sustenta a residência e descubra como ela se integra às possibilidades de acabamento.</p>
-    <p class="transformacao-instrucao" id="comparador-instrucao">
-      <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
-      Arraste para comparar as duas etapas.
+
+    <span class="transformacao-eyebrow cinematic-line">
+        <span class="cinematic-line-inner" style="--i: 0">
+            Por dentro da casa
+        </span>
+    </span>
+
+    <h2 id="transformacao-titulo">
+
+        <span class="cinematic-line">
+            <span class="cinematic-line-inner" style="--i: 1">
+                A força do aço.
+            </span>
+        </span>
+
+        <span class="cinematic-line">
+            <span class="cinematic-line-inner" style="--i: 2">
+                A liberdade da
+            </span>
+        </span>
+
+        <span class="cinematic-line">
+            <span class="cinematic-line-inner" style="--i: 3">
+                <strong>arquitetura.</strong>
+            </span>
+        </span>
+
+    </h2>
+
+    <p class="transformacao-descricao">
+
+        <span class="cinematic-line">
+            <span class="cinematic-line-inner" style="--i: 4">
+                Conheça a estrutura metálica que sustenta a
+            </span>
+        </span>
+
+        <span class="cinematic-line">
+            <span class="cinematic-line-inner" style="--i: 5">
+                residência e descubra como ela se integra às
+            </span>
+        </span>
+
+        <span class="cinematic-line">
+            <span class="cinematic-line-inner" style="--i: 6">
+                possibilidades de acabamento.
+            </span>
+        </span>
+
     </p>
-  </div>
+
+    <p class="transformacao-instrucao" id="comparador-instrucao">
+
+        <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+
+        Arraste para comparar as duas etapas.
+
+    </p>
+
+</div>
   <div class="comparador-casa" style="--posicao: 50%;">
     <img class="comparador-imagem imagem-final" src="img/casa-finalizada.jpg"
       alt="Casa finalizada" loading="lazy" decoding="async" draggable="false">
@@ -526,7 +639,16 @@
 
 <section class="estrutura" id="estrutura" aria-labelledby="estrutura-titulo">
   <div class="estrutura__container">
-    <div class="estrutura__introducao"><div><span>Projetada antes de ser fabricada</span><h2 id="estrutura-titulo">Cada peça precisa saber exatamente onde irá chegar.</h2></div><p>Explore os componentes da estrutura metálica e entenda a função de cada elemento. Selecione um número ou uma descrição.</p></div>
+
+    <div class="estrutura__introducao">
+      <div>
+        <span data-piece-lines>Projetada antes de ser fabricada</span>
+        <h2 id="estrutura-titulo" data-piece-lines>Cada peça precisa saber exatamente onde irá chegar.</h2>
+      </div>
+      <p data-piece-lines>Explore os componentes da estrutura metálica e entenda a função de cada elemento. Selecione um número ou uma descrição.</p>
+    </div>
+
+
     <div class="estrutura__diagrama">
 
       <div class="estrutura__lista estrutura__lista--esquerda"><button type="button" class="estrutura__item" data-parte="pilares" aria-pressed="false"><span class="estrutura__numero">01</span><span><strong>Pilares</strong><small>Recebem as cargas das vigas e as transmitem às fundações.</small></span></button>
@@ -1738,9 +1860,6 @@
 
 
 
-</body>
-</html>
-
 <script src="./script-construcao.js?v=2"></script>
-  </body>
+</body>
 </html>

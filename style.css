@@ -55,9 +55,46 @@
   --card: color-mix(in srgb, var(--fb-color-surface-light) 68%, transparent);
   --explode-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family: 'SEGOEUI';
   --cor-principal: var(--fb-color-bg-light);
   --cor-secundaria:var(--fb-color-green);
+}
+
+/* ========================================
+   TIPOGRAFIA LOCAL
+======================================== */
+
+@font-face {
+    font-family: 'FORCED SQUARE';
+    src: url('fonts/FORCED\ SQUARE.ttf') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SEGOEUI';
+    src: url('fonts/SEGOEUI.TTF') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+
+}
+
+@font-face {
+    font-family: 'SEGOEUIB';
+    src: url('fonts/SEGOEUIB.TTF') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MinhaFonte';
+    src: url('fonts/fonte-bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
 }
 
 /* =========================
@@ -465,7 +502,7 @@
 #hero-buttons .btn {
   width: auto;
   min-width: min(100%, 250px);
-  height: 60px;
+  height: 7vh;
   margin: 0;
   padding: 0 24px;
   display: flex;
@@ -478,8 +515,8 @@
 
   color: var(--fb-color-on-dark);
   background-color: var(--fb-color-green);
-  border: 2px solid var(--fb-color-green);
-  border-radius: 9px;
+  border: 1px solid var(--fb-color-green);
+  border-radius: 90px;
 
   text-decoration: none;
   text-transform: uppercase;
@@ -494,7 +531,7 @@
 }
 
 #hero-buttons #btn-projeto {
-  background-color: transparent;
+  background-color: #ffffff15;
   border-color: var(--fb-color-muted-dark);
 }
 
@@ -1623,21 +1660,15 @@ button {
 }
 
 .compra-txt span {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  margin-bottom: 16px;
-
+  display: block; 
+  margin-bottom:16px; 
+  color:var(--fbx-green); 
+  font-size: 16px;
+  text-transform: uppercase; 
+  letter-spacing: .08em; 
+  font-family: 'FORCED SQUARE', sans-serif;
+  font-weight: 500;
   color: var(--compra-verde);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-.compra-txt span::before {
 }
 
 .compra-txt h2 {
@@ -1934,7 +1965,7 @@ button {
   isolation: isolate;
 
   width: 100%;
-  min-height: auto;
+  min-height: 65vh !important;
   padding: clamp(64px, 6vw, 104px)
            clamp(20px, 4vw, 48px);
 
@@ -1959,7 +1990,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: clamp(32px, 4vw, 56px);
+  gap: clamp(36px, 4vw, 56px);
 }
 
 /* =============================================
@@ -1983,19 +2014,15 @@ button {
 /* Sobretítulo */
 
 .pqconstruir .const-txt-aco h5 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  margin: 0 0 20px;
-
-  color: var(--process-accent);
-
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  display:block; 
+  margin-bottom:16px; 
+  color:var(--fbx-green); 
+  font-size: 16px;
+  text-transform:uppercase; 
+  letter-spacing:.08em; 
+  font-family: 'FORCED SQUARE', sans-serif;
+  font-weight: 500;
+  color: var(--verde-escuro);
 }
 
 /* Traço de identidade visual */
@@ -2013,8 +2040,8 @@ button {
 
   color: var(--process-text);
 
-  font-size: clamp(32px, 3.4vw, 52px);
-  font-weight: 600;
+  font-size: clamp(48px, 5.4vw, 64px);
+  font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.045em;
 }
@@ -2024,6 +2051,8 @@ button {
 .pqconstruir .const-txt-aco p span,
 .pqconstruir .process-title span {
   color: var(--process-accent);
+  display:block;
+  font-style: italic;
 }
 
 /* =============================================
@@ -2624,15 +2653,15 @@ button {
   padding: 40px 36px 40px 0;
 }
 .transformacao-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 24px;
+    display:block; 
+  margin-bottom:16px; 
+  font-size: 16px;
+  text-transform:uppercase; 
+  letter-spacing:.08em; 
+  font-family: 'FORCED SQUARE', sans-serif;
+  font-weight: 500;
   color: var(--reveal-accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+
 }
 .transformacao-eyebrow::before {
 }
@@ -2735,8 +2764,31 @@ button {
 /* EXPLORADOR ESTRUTURAL — FERROBRAN */
 .estrutura { --explorer-green:var(--fb-color-green-dark); --explorer-line:var(--fb-color-line-light); width:100%; padding:64px var(--site-gutter,24px); background:var(--fb-color-bg-light); color:var(--fb-color-ink); scroll-margin-top:100px; }
 .estrutura__container {width:100%; max-width:var(--site-container,1280px); margin-inline:auto; min-width:0; display:grid; grid-template-columns:minmax(0,280px) minmax(0,1fr); grid-template-areas:"intro diagram" "intro detail"; column-gap:32px; row-gap:16px; align-items:center;}
-.estrutura__introducao {grid-area:intro; display:flex; flex-direction:column; gap:20px; align-items:flex-start; margin:0; min-width:0;}
-.estrutura__introducao span,.estrutura__detalhe-label {display:block; color:var(--explorer-green); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:12px;}
+
+.estrutura__introducao {
+
+  grid-area:intro; 
+  display:flex; 
+  flex-direction:column; 
+  gap:20px; 
+  align-items:flex-start;
+  margin:0; 
+  min-width:0;
+}
+
+.estrutura__introducao span,.estrutura__detalhe-label
+ {display:block; 
+  color:var(--explorer-green); 
+  font-size: 12px; 
+  font-weight: 400; 
+  letter-spacing:.12em; 
+  text-transform:uppercase;
+  margin-bottom:12px;
+  font-family: 'FORCED SQUARE', sans-serif !important;
+
+}
+
+
 .estrutura__introducao h2 {font-size:clamp(30px,2.7vw,40px); line-height:1.13; letter-spacing:-.035em; margin:0; max-width:760px;}
 .estrutura__introducao p,.estrutura__detalhe p {color:var(--fb-color-muted); font-size:15px; line-height:1.65; margin:0;}
 .estrutura__diagrama {grid-area:diagram; display:grid; grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(0,150px); gap:12px; align-items:center; padding:0;}
@@ -2848,9 +2900,9 @@ button {
     margin-bottom: 20px;
 
     color: var(--fb-accent);
-
+  font-family: 'FORCED SQUARE', sans-serif;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 400;
     line-height: 1.5;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -3406,11 +3458,13 @@ button {
 
     font-size: 11px;
 
-    font-weight: 700;
+    font-weight: 400;
 
     letter-spacing: 1.5px;
 
     text-transform: uppercase;
+
+    font-family: 'FORCED SQUARE', sans-serif;
 }
 
 
@@ -5753,56 +5807,155 @@ button {
    NAVBAR ADAPTATIVA — FERROBRAN
 ======================================== */
 
+/* ESTILO BASE DA NAVBAR */
+
 #header .navbar {
     min-height: 76px;
 
-    background: color-mix(in srgb, var(--fb-color-shadow) 35%, transparent);
-    border: 1px solid color-mix(in srgb, var(--fb-color-surface-light) 15%, transparent);
+    background: color-mix(
+        in srgb, var(--fb-color-shadow) 35%, transparent
+    );
+
+    border: 1px solid color-mix(
+        in srgb, var(--fb-color-surface-light) 15%, transparent
+    );
+
     border-radius: 12px;
 
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
 
-    box-shadow: 0 4px 20px color-mix(in srgb, var(--fb-color-shadow) 8%, transparent);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 
     transition:
-        background-color 0.35s ease,
-        border-color 0.35s ease,
-        box-shadow 0.35s ease;
+        background-color 0.45s ease,
+        border-color 0.45s ease,
+        box-shadow 0.45s ease,
+        backdrop-filter 0.45s ease,
+        -webkit-backdrop-filter 0.45s ease;
 }
+
+/* NAVBAR SOBRE O HERO BANNER */
+
+
+
+#header:not(.is-scrolled) .navbar {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* LOGOTIPO — TRANSIÇÃO ENTRE ESTADOS */
+
+#header .navbar-brand img {
+    transition:
+        filter 0.4s ease,
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+/* LOGO BRANCA SOBRE O HERO BANNER */
+
+#header:not(.is-scrolled) .navbar-brand img {
+    filter: brightness(0) invert(1);
+}
+
+/* LINKS DO MENU */
 
 #header .nav-link {
     color: var(--fb-color-on-dark) !important;
     transition: color 0.3s ease;
 }
 
+#header:not(.is-scrolled) .nav-link {
+    color: #ffffff !important;
+}
+
+/* HOVER DOS LINKS SOBRE O HERO */
+
+#header:not(.is-scrolled) .nav-link::after {
+    background-color: #ffffff;
+}
+
+#header:not(.is-scrolled) .nav-link:hover,
+#header:not(.is-scrolled) .nav-link:focus-visible {
+    color: #ffffff !important;
+}
+
+/* MENU MOBILE ABERTO SOBRE O HERO */
+
+@media (max-width: 991px) {
+
+    #header:not(.is-scrolled) .navbar:has(
+        .navbar-toggler[aria-expanded="true"],
+        .navbar-collapse.collapsing
+    ) {
+        background: rgba(15, 25, 17, 0.92);
+
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+
+        border-color: rgba(255, 255, 255, 0.12);
+    }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #header .navbar,
+    #header .navbar-brand img,
+    #header .nav-link {
+        transition: none;
+    }
+
+}
+
 /* ========================================
    NAVBAR APÓS A HERO BANNER
 ======================================== */
 
+/* VIDRO ESCURO TRANSLÚCIDO APÓS A ROLAGEM */
+
 #header.is-scrolled .navbar {
-    background: color-mix(in srgb, var(--fb-color-surface-light) 96%, transparent);
+    background: rgba(0, 0, 0, 0.325);
 
-    border-color: color-mix(in srgb, var(--fb-color-ink) 8%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
 
-    box-shadow: 0 4px 24px color-mix(in srgb, var(--fb-color-shadow) 6%, transparent);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
 }
 
-/* LINKS ESCUROS */
+@media (min-width: 992px) {
+    #header.is-scrolled .navbar {
+        border-radius: 14px;
+    }
+}
+
+/* LINKS BRANCOS */
 
 #header.is-scrolled .nav-link {
-    color: var(--fb-color-ink) !important;
+    color: #ffffff !important;
 }
 
 #header.is-scrolled .nav-link:hover,
 #header.is-scrolled .nav-link:focus {
-    color: var(--fb-color-green-dark) !important;
+    color: var(--fb-color-green-light) !important;
 }
 
-/* LOGOTIPO ESCURO */
+#header.is-scrolled .nav-link::after {
+    background-color: var(--fb-color-green-light);
+}
+
+/* LOGOTIPO ORIGINAL — SEM FILTRO */
 
 #header.is-scrolled .navbar-brand img {
-    filter: brightness(0) saturate(100%);
+    filter: none;
 }
 
 /* BOTÃO PRINCIPAL */
@@ -5821,10 +5974,10 @@ button {
     box-shadow: none;
 }
 
-/* MENU HAMBÚRGUER ESCURO */
+/* MENU HAMBÚRGUER BRANCO */
 
 #header.is-scrolled .navbar-toggler-icon {
-    filter: brightness(0);
+    filter: none;
 }
 
 /* ========================================
@@ -5851,7 +6004,7 @@ button {
     }
 
     #header.is-scrolled .navbar-collapse {
-        border-top-color: color-mix(in srgb, var(--fb-color-shadow) 8%, transparent);
+        border-top-color: rgba(255, 255, 255, 0.12);
     }
 
 }
@@ -6619,13 +6772,15 @@ button {
 }
 
 .acasa__eyebrow {
-  display: inline-block;
-  margin-bottom: 18px;
-  color: var(--acasa-green-dark);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  display:block; 
+  margin-bottom:16px; 
+  color:var(--fbx-green); 
+  font-size: 16px;
+  text-transform:uppercase; 
+  letter-spacing:.08em; 
+  font-family: 'FORCED SQUARE', sans-serif;
+  font-weight: 500;
+  color: var(--acasa-green);
 }
 
 .acasa__copy h2 {
@@ -6882,13 +7037,6 @@ button {
 .acasa__copy {
     max-width: 100%;
     padding: 0;
-}
-
-.acasa__eyebrow {
-    margin-bottom: 18px;
-
-    font-size: 12px;
-    letter-spacing: 2px;
 }
 
 .acasa__copy h2 {
@@ -7680,11 +7828,7 @@ body:has(#acasaModal[open]) {
 
     /* CABEÇALHO */
 
-    .compra-txt span {
-        font-size: 11px;
-        margin-bottom: 12px;
-        letter-spacing: 1.6px;
-    }
+
 
     .compra-txt h2 {
         max-width: 720px;
@@ -7761,13 +7905,6 @@ body:has(#acasaModal[open]) {
 
     .pqconstruir .const-txt-aco {
         padding-bottom: 24px;
-    }
-
-    .pqconstruir .const-txt-aco h5 {
-        margin-bottom: 14px;
-
-        font-size: 11px;
-        letter-spacing: 1.6px;
     }
 
     .pqconstruir .const-txt-aco p,
@@ -7973,7 +8110,7 @@ body:has(#acasaModal[open]) {
     font-size: 12px;
     letter-spacing: .14em;
 }
-.proposal-eyebrow::before { content: ""; width: 28px; height: 1px; flex-shrink: 0; background: currentColor; }
+.proposal-eyebrow::before { ; width: ; height: ; flex-shrink: 0; background: currentColor; }
 .proposal-title {
     color: var(--fb-color-on-dark);
     font-size: clamp(38px, 4vw, 58px);
@@ -8070,7 +8207,22 @@ body:has(#acasaModal[open]) {
 .fbx-section { --fbx-green:var(--fb-color-green); --fbx-ink:var(--fb-color-ink); --fbx-muted:var(--fb-color-muted); background:var(--fb-color-bg-light); padding:clamp(32px,5vw,70px) 24px; overflow:hidden; scroll-margin-top:100px; }
 .fbx-section * { box-sizing:border-box; }
 .fbx-layout { max-width:1280px; margin:auto; display:grid; grid-template-columns:minmax(245px,.85fr) minmax(0,2fr); gap:clamp(20px,3vw,48px); align-items:center; }
-.fbx-eyebrow { display:block; margin-bottom:16px; color:var(--fbx-green); font-size:12px; font-weight:750; text-transform:uppercase; letter-spacing:.08em; }
+
+
+.fbx-eyebrow { 
+  display:block; 
+  margin-bottom:16px; 
+  color:var(--fbx-green); 
+  font: size 16px;px; 
+  text-transform:uppercase; 
+  letter-spacing:.08em; 
+  font-family: 'FORCED SQUARE', sans-serif;
+  font-weight: 500;
+}
+
+
+
+
 .fbx-copy h2 { font-size:clamp(29px,3.2vw,45px); line-height:1.1; letter-spacing:-.035em; margin:0; font-weight:700; color:var(--fbx-ink); }
 .fbx-copy p { margin:24px 0; color:var(--fbx-muted); font-size:16px; line-height:1.65; }
 .fbx-hint { color:var(--fb-color-green-dark); font-size:13px; font-weight:650; }
@@ -8112,3 +8264,1049 @@ body:has(#acasaModal[open]) {
 @media(max-width:700px) { .fbx-section { padding:42px 20px; } .fbx-interactive { grid-template-columns:1fr; gap:20px; } .fbx-stage { height:clamp(440px,140vw,630px); } .fbx-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .fbx-card { padding:10px 6px; grid-template-columns:22px 1fr; gap:6px; } .fbx-card:nth-child(5),.fbx-note { grid-column:1/-1; } .fbx-card strong,.fbx-card small { font-size:12px; } }
 @media(hover:none) { .fbx-desktop { display:none; } .fbx-mobile { display:inline; } }
 @media(prefers-reduced-motion:reduce) { .fbx-layer { transition:none !important; } }
+
+/* ========================================
+   HERO — TEXT REVEAL ANIMATION
+======================================== */
+
+.hero-banner .txt-hero h1 .hero-line {
+    display: block;
+    overflow: hidden;
+    margin: 0;
+    color: inherit;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+}
+
+.hero-banner .txt-hero h1 .hero-line-text {
+    display: block;
+    margin: 0;
+    color: inherit;
+    animation: heroTextReveal
+        1.2s cubic-bezier(0.22, 1, 0.36, 1)
+        backwards;
+}
+
+/* Primeira linha */
+
+.hero-banner .hero-line:nth-child(1) .hero-line-text {
+    animation-delay: 0.15s;
+    font-weight: 600;
+   
+}
+
+/* Segunda linha */
+
+.hero-banner .hero-line:nth-child(2) .hero-line-text {
+    animation-delay: 0.30s;
+    font-style: italic !important;
+    font-weight: 600;
+}
+
+/* Terceira linha */
+
+.hero-banner .hero-line:nth-child(3) .hero-line-text {
+    animation-delay: 0.45s;
+    font-weight: 600;
+  }
+
+/* Texto verde */
+
+.hero-banner .txt-hero h1 .hero-line-green {
+    color: #2ad04b;
+}
+
+/* Movimento de baixo para cima */
+
+@keyframes heroTextReveal {
+
+    from {
+        transform: translateY(120%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================================
+   A CASA EM CAMADAS — SCROLL REVEAL
+========================================= */
+
+.fbx-section {
+    --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ESTADO ANTES DA ANIMAÇÃO */
+
+.fbx-section.reveal-pending .fbx-eyebrow,
+.fbx-section.reveal-pending .fbx-copy h2,
+.fbx-section.reveal-pending .fbx-copy p,
+.fbx-section.reveal-pending .fbx-hint,
+.fbx-section.reveal-pending .fbx-visual,
+.fbx-section.reveal-pending .fbx-card,
+.fbx-section.reveal-pending .fbx-toggle,
+.fbx-section.reveal-pending .fbx-note {
+    opacity: 0;
+}
+
+/* EYEBROW */
+
+.fbx-section.is-visible .fbx-eyebrow {
+    display: inline-block;
+    animation: fbxFadeUp 0.8s var(--reveal-ease)
+        backwards;
+}
+
+/* TÍTULO PRINCIPAL */
+
+.fbx-section.is-visible .fbx-copy h2 {
+    animation: fbxTextReveal 1.2s var(--reveal-ease)
+        0.12s backwards;
+}
+
+/* DESCRIÇÃO */
+
+.fbx-section.is-visible .fbx-copy p {
+    animation: fbxFadeUp 1s var(--reveal-ease)
+        0.32s backwards;
+}
+
+/* ESTRUTURA METÁLICA */
+
+.fbx-section.is-visible .fbx-visual {
+    animation: fbxStructureReveal 1.3s var(--reveal-ease)
+        0.20s backwards;
+}
+
+/* INSTRUÇÃO DE INTERAÇÃO */
+
+.fbx-section.is-visible .fbx-hint {
+    display: inline-block;
+    animation: fbxFadeUp 0.9s var(--reveal-ease)
+        0.75s backwards;
+}
+
+/* COMPONENTES — ENTRADA SEQUENCIAL */
+
+.fbx-section.is-visible .fbx-card {
+    animation: fbxFadeUp 0.85s var(--reveal-ease)
+        backwards;
+}
+
+.fbx-section.is-visible .fbx-card:nth-child(1) {
+    animation-delay: 0.40s;
+}
+
+.fbx-section.is-visible .fbx-card:nth-child(2) {
+    animation-delay: 0.50s;
+}
+
+.fbx-section.is-visible .fbx-card:nth-child(3) {
+    animation-delay: 0.60s;
+}
+
+.fbx-section.is-visible .fbx-card:nth-child(4) {
+    animation-delay: 0.70s;
+}
+
+.fbx-section.is-visible .fbx-card:nth-child(5) {
+    animation-delay: 0.80s;
+}
+
+/* BOTÃO EXPLORAR ESTRUTURA */
+
+.fbx-section.is-visible .fbx-toggle {
+    animation: fbxFadeUp 0.9s var(--reveal-ease)
+        0.85s backwards;
+}
+
+/* OBSERVAÇÃO TÉCNICA */
+
+.fbx-section.is-visible .fbx-note {
+    animation: fbxFadeUp 0.9s var(--reveal-ease)
+        0.95s backwards;
+}
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes fbxTextReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+        -webkit-clip-path: inset(100% 0 0 0);
+        clip-path: inset(100% 0 0 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        -webkit-clip-path: inset(0 0 0 0);
+        clip-path: inset(0 0 0 0);
+    }
+
+}
+
+@keyframes fbxFadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes fbxStructureReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fbx-section.is-visible .fbx-eyebrow,
+    .fbx-section.is-visible .fbx-copy h2,
+    .fbx-section.is-visible .fbx-copy p,
+    .fbx-section.is-visible .fbx-hint,
+    .fbx-section.is-visible .fbx-visual,
+    .fbx-section.is-visible .fbx-card,
+    .fbx-section.is-visible .fbx-toggle,
+    .fbx-section.is-visible .fbx-note {
+        animation: none !important;
+    }
+
+}
+
+/* CENTRALIZAÇÃO DOS TÍTULOS */
+
+.pqconstruir .const-txt-aco {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.pqconstruir .const-txt-aco h5,
+.pqconstruir .const-txt-aco p {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: center;
+}
+
+/* =========================================
+   POR QUE CONSTRUIR COM AÇO?
+   BLUR REVEAL + STAGGER ANIMATION
+========================================= */
+
+.pqconstruir {
+    --process-reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --process-reveal-blur: 10px;
+    --process-reveal-distance: 30px;
+    --process-reveal-stagger: 0.18s;
+}
+
+/* ESTADO INICIAL */
+
+.pqconstruir.process-pending .const-txt-aco,
+.pqconstruir.process-pending .boxs-construir {
+    opacity: 0;
+}
+
+/* SOBRETÍTULO */
+
+.pqconstruir.process-visible .const-txt-aco h5 {
+    animation: processBlurReveal
+        0.85s var(--process-reveal-ease)
+        backwards;
+}
+
+/* TÍTULO PRINCIPAL */
+
+.pqconstruir.process-visible .const-txt-aco p,
+.pqconstruir.process-visible .process-title {
+    animation: processTitleReveal
+        1.2s var(--process-reveal-ease)
+        0.12s backwards;
+}
+
+/* ETAPAS EM CASCATA */
+
+.pqconstruir.process-visible .boxs-construir {
+    animation: processBlurReveal
+        0.95s var(--process-reveal-ease)
+        backwards;
+
+    animation-delay: calc(
+        0.50s + var(--step-index, 0) *
+        var(--process-reveal-stagger)
+    );
+}
+
+/* ANIMAÇÃO DAS LINHAS CONECTORAS */
+
+@media (min-width: 992px) {
+
+    .pqconstruir.process-visible .boxs-construir::after {
+
+        transform-origin: left center;
+
+        animation: processLineReveal
+            0.65s var(--process-reveal-ease)
+            backwards;
+
+        animation-delay: calc(
+            0.65s + var(--step-index, 0) *
+            var(--process-reveal-stagger)
+        );
+    }
+
+}
+
+/* =========================================
+   KEYFRAMES — BLUR GAUSSIANO
+========================================= */
+
+@keyframes processBlurReveal {
+
+    from {
+        opacity: 0;
+
+        translate: 0 var(--process-reveal-distance);
+
+        filter: blur(var(--process-reveal-blur));
+    }
+
+    to {
+        opacity: 1;
+
+        translate: 0 0;
+
+        filter: blur(0);
+    }
+
+}
+
+/* REVELAÇÃO DO TÍTULO */
+
+@keyframes processTitleReveal {
+
+    from {
+        opacity: 0;
+
+        translate: 0 35px;
+
+        filter: blur(8px);
+
+        -webkit-clip-path: inset(100% -12px -12px -12px);
+        clip-path: inset(100% -12px -12px -12px);
+    }
+
+    to {
+        opacity: 1;
+
+        translate: 0 0;
+
+        filter: blur(0);
+
+        -webkit-clip-path: inset(-12px);
+        clip-path: inset(-12px);
+    }
+
+}
+
+/* CARREGAMENTO DAS LINHAS */
+
+@keyframes processLineReveal {
+
+    from {
+        scale: 0 1;
+    }
+
+    to {
+        scale: 1 1;
+    }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pqconstruir.process-pending .const-txt-aco,
+    .pqconstruir.process-pending .boxs-construir {
+        opacity: 1;
+    }
+
+    .pqconstruir.process-visible *,
+    .pqconstruir.process-visible *::before,
+    .pqconstruir.process-visible *::after {
+        animation: none !important;
+    }
+
+}
+
+/* =========================================
+   POR DENTRO DA CASA
+   CINEMATIC REVEAL
+========================================= */
+
+.transformacao-casa {
+    --cinematic-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ESTADO INICIAL */
+
+.transformacao-casa .cinematic-pending {
+    opacity: 0;
+}
+
+/* SOBRETÍTULO */
+
+.transformacao-texto.cinematic-visible
+.transformacao-eyebrow {
+    display: inline-block;
+
+    animation: cinematicFadeUp
+        0.85s var(--cinematic-ease)
+        backwards;
+}
+
+/* TÍTULO */
+
+.transformacao-texto.cinematic-visible h2 {
+    animation: cinematicTextReveal
+        1.2s var(--cinematic-ease)
+        0.15s backwards;
+}
+
+/* DESCRIÇÃO */
+
+.transformacao-texto.cinematic-visible
+.transformacao-descricao {
+    animation: cinematicFadeUp
+        1s var(--cinematic-ease)
+        0.40s backwards;
+}
+
+/* INSTRUÇÃO */
+
+.transformacao-texto.cinematic-visible
+.transformacao-instrucao {
+    animation: cinematicFadeUp
+        1s var(--cinematic-ease)
+        0.65s backwards;
+}
+
+/* COMPARADOR DE IMAGENS */
+
+.comparador-casa.cinematic-visible {
+    animation: cinematicImageReveal
+        1.5s var(--cinematic-ease)
+        0.25s backwards;
+}
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes cinematicFadeUp {
+
+    from {
+        opacity: 0;
+        translate: 0 30px;
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        filter: blur(0);
+    }
+
+}
+
+@keyframes cinematicTextReveal {
+
+    from {
+        opacity: 0;
+        translate: 0 35px;
+        filter: blur(6px);
+        -webkit-clip-path: inset(100% -12px -12px -12px);
+        clip-path: inset(100% -12px -12px -12px);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        filter: blur(0);
+        -webkit-clip-path: inset(-12px);
+        clip-path: inset(-12px);
+    }
+
+}
+
+@keyframes cinematicImageReveal {
+
+    from {
+        opacity: 0;
+        filter: blur(12px);
+        -webkit-clip-path: inset(3%);
+        clip-path: inset(3%);
+        scale: 0.98;
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        -webkit-clip-path: inset(0);
+        clip-path: inset(0);
+        scale: 1;
+    }
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .transformacao-casa .cinematic-pending {
+        opacity: 1;
+    }
+
+    .transformacao-casa .cinematic-visible,
+    .transformacao-casa .cinematic-visible * {
+        animation: none !important;
+    }
+
+}
+
+/* =========================================
+   CINEMATIC — LINE BY LINE REVEAL
+========================================= */
+
+.transformacao-casa {
+    --cinematic-line-duration: 1.05s;
+    --cinematic-line-stagger: 0.13s;
+    --cinematic-line-blur: 7px;
+}
+
+/* DESATIVA A ANIMAÇÃO EM BLOCO */
+
+.transformacao-texto.cinematic-visible
+.transformacao-eyebrow,
+
+.transformacao-texto.cinematic-visible h2,
+
+.transformacao-texto.cinematic-visible
+.transformacao-descricao {
+
+    animation: none;
+}
+
+/* MÁSCARA INDIVIDUAL DE CADA LINHA */
+
+.transformacao-texto .cinematic-line {
+
+    display: block;
+
+    overflow: hidden;
+
+    padding-bottom: 0.13em;
+    margin-bottom: -0.13em;
+
+}
+
+/* CONTEÚDO INTERNO DA MÁSCARA */
+
+.transformacao-texto .cinematic-line-inner {
+
+    display: block;
+
+}
+
+/* ANIMAÇÃO SEQUENCIAL */
+
+.transformacao-texto.cinematic-visible
+.cinematic-line-inner {
+
+    animation: cinematicLineRise
+        var(--cinematic-line-duration)
+        cubic-bezier(0.22, 1, 0.36, 1)
+        backwards;
+
+    animation-delay: calc(
+        var(--i, 0) * var(--cinematic-line-stagger)
+    );
+
+}
+
+/* MOVIMENTO DE BAIXO PARA CIMA + BLUR */
+
+@keyframes cinematicLineRise {
+
+    from {
+
+        transform: translateY(115%);
+
+        filter: blur(var(--cinematic-line-blur));
+
+        opacity: 0.15;
+
+    }
+
+    to {
+
+        transform: translateY(0);
+
+        filter: blur(0);
+
+        opacity: 1;
+
+    }
+
+}
+
+/* INSTRUÇÃO APÓS A REVELAÇÃO DOS TEXTOS */
+
+.transformacao-texto.cinematic-visible
+.transformacao-instrucao {
+
+    animation-delay: 1s;
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .transformacao-texto.cinematic-visible
+    .cinematic-line-inner {
+
+        animation: none !important;
+
+    }
+
+}
+
+/* =========================================================
+   EXPLORADOR ESTRUTURAL — REVELAÇÃO CINEMATOGRÁFICA
+========================================================= */
+#estrutura.estrutura {
+    --piece-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --piece-line-duration: 0.95s;
+    --piece-line-stagger: 0.11s;
+    --piece-stagger: 0.13s;
+    --piece-blur: 7px;
+}
+
+/* O conteúdo só fica oculto quando o JS ativa o observador. */
+#estrutura .piece-pending {
+    opacity: 0;
+}
+
+/* Máscaras de cada linha real; herdam a tipografia original. */
+#estrutura .estrutura__introducao [data-piece-lines] .piece-line,
+#estrutura .estrutura__introducao [data-piece-lines] .piece-line-inner {
+    display: block;
+    font: inherit !important;
+    color: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+#estrutura .estrutura__introducao [data-piece-lines] .piece-line {
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+}
+
+#estrutura .piece-visible .piece-line-inner {
+    animation: fbPieceLineRise var(--piece-line-duration)
+        var(--piece-ease) backwards;
+    animation-delay: calc(var(--piece-index, 0) * var(--piece-line-stagger));
+}
+
+/* A estrutura inteira entra junto com o SVG, preservando a geometria. */
+#estrutura .estrutura__diagrama.piece-visible .estrutura__modelo {
+    animation: fbPieceModelIn 1.15s var(--piece-ease) 0.18s backwards;
+}
+
+/* As descrições aparecem na ordem 01–06. */
+#estrutura .estrutura__diagrama.piece-visible .estrutura__item {
+    animation: fbPieceItemIn 0.85s var(--piece-ease) backwards;
+    animation-delay: calc(0.55s + var(--piece-index, 0) * var(--piece-stagger));
+}
+
+/* Anima somente o círculo interno: não altera o translate(-50%, -50%) do botão. */
+#estrutura .estrutura__diagrama.piece-visible .estrutura__hotspot > span {
+    animation: fbPiecePinIn 0.65s var(--piece-ease) backwards;
+    animation-delay: calc(0.75s + var(--piece-index, 0) * var(--piece-stagger));
+}
+
+#estrutura .estrutura__diagrama.piece-visible figcaption {
+    animation: fbPieceItemIn 0.8s var(--piece-ease) 1.1s backwards;
+}
+
+@keyframes fbPieceLineRise {
+    from { transform: translateY(115%); opacity: 0; filter: blur(var(--piece-blur)); }
+    to   { transform: translateY(0); opacity: 1; filter: blur(0); }
+}
+
+@keyframes fbPieceModelIn {
+    from { opacity: 0; translate: 0 28px; scale: 0.97; filter: blur(10px); }
+    to   { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+}
+
+@keyframes fbPieceItemIn {
+    from { opacity: 0; translate: 0 22px; filter: blur(6px); }
+    to   { opacity: 1; translate: 0 0; filter: blur(0); }
+}
+
+@keyframes fbPiecePinIn {
+    from { opacity: 0; scale: 0.72; filter: blur(4px); }
+    70%  { opacity: 1; scale: 1.08; filter: blur(0); }
+    to   { opacity: 1; scale: 1; filter: blur(0); }
+}
+
+/* Interação manual tem prioridade sobre a animação de entrada. */
+#estrutura .estrutura__diagrama.piece-instant,
+#estrutura .estrutura__diagrama.piece-instant * {
+    animation: none !important;
+}
+#estrutura .estrutura__diagrama.piece-instant { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    #estrutura .piece-pending { opacity: 1; }
+    #estrutura .piece-visible,
+    #estrutura .piece-visible * {
+        animation: none !important;
+    }
+}
+
+/* =========================================================
+   A CASA EM CAMADAS — REVELAÇÃO LINHA POR LINHA
+========================================================= */
+#sistema-construtivo.fbx-section {
+    --fbx-line-duration: 0.95s;
+    --fbx-line-stagger: 0.11s;
+    --fbx-line-blur: 7px;
+}
+
+/* Desativa a animação do bloco apenas quando as linhas foram preparadas. */
+#sistema-construtivo.is-visible .fbx-copy .fbx-lines-ready {
+    animation: none;
+}
+
+#sistema-construtivo .fbx-copy .fbx-line,
+#sistema-construtivo .fbx-copy .fbx-line-inner {
+    display: block;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+#sistema-construtivo .fbx-copy .fbx-line {
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+}
+
+#sistema-construtivo.is-visible .fbx-line-inner {
+    animation: fbxLineRise var(--fbx-line-duration)
+        var(--reveal-ease, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+    animation-delay: calc(0.12s + var(--fbx-line-index, 0) * var(--fbx-line-stagger));
+}
+
+@keyframes fbxLineRise {
+    from { transform: translateY(115%); opacity: 0; filter: blur(var(--fbx-line-blur)); }
+    to   { transform: translateY(0); opacity: 1; filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #sistema-construtivo.reveal-pending .fbx-copy *,
+    #sistema-construtivo.reveal-pending .fbx-visual,
+    #sistema-construtivo.reveal-pending .fbx-card,
+    #sistema-construtivo.reveal-pending .fbx-toggle,
+    #sistema-construtivo.reveal-pending .fbx-note { opacity: 1; }
+    #sistema-construtivo.is-visible .fbx-line-inner { animation: none !important; }
+}
+
+/* =========================================
+   PRELOADER — FERROBRAN
+========================================= */
+
+#fb-preloader {
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 99999;
+
+    width: 100%;
+    height: 100%;
+
+    display: none;
+    place-items: center;
+
+    background: var(--fb-color-bg-dark, #212121);
+
+    opacity: 1;
+
+}
+
+/* ATIVA A TELA DE CARREGAMENTO */
+
+html.fb-loading #fb-preloader {
+
+    display: grid;
+
+    animation: fbPreloaderExit 1s ease forwards;
+
+}
+
+/* CONTEÚDO CENTRAL */
+
+.fb-preloader-content {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 28px;
+
+}
+
+/* LOGOTIPO */
+
+.fb-preloader-logo {
+
+    display: block;
+
+    width: clamp(160px, 18vw, 240px);
+    height: auto;
+
+    object-fit: contain;
+
+}
+
+/* ENGRENAGEM */
+
+.fb-preloader-gear {
+
+    width: 28px;
+    height: 28px;
+
+    color: var(--fb-color-green-light, #49bd69);
+
+    animation: fbGearRotate 1s linear infinite;
+
+}
+
+/* ROTAÇÃO DA ENGRENAGEM */
+
+@keyframes fbGearRotate {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+/* SAÍDA DA TELA DE CARREGAMENTO */
+
+@keyframes fbPreloaderExit {
+
+    0%, 75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+}
+
+/* =========================================
+   SINCRONIZAÇÃO COM O HERO BANNER
+========================================= */
+
+html.fb-loading .hero-banner .hero-line-text,
+html.fb-loading .hero-banner .txt-hero > p,
+html.fb-loading .hero-banner #hero-buttons .btn {
+
+    animation-play-state: paused !important;
+
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fb-preloader-gear {
+        animation: none !important;
+    }
+
+    html.fb-loading #fb-preloader {
+        animation: none !important;
+    }
+
+}
+
+/* ========================================
+   PRELOADER FERROBRAN
+======================================== */
+
+#ferrobran-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: none;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+html.ferrobran-loading #ferrobran-loader {
+    display: grid;
+}
+
+/* CONTEÚDO CENTRAL */
+
+#ferrobran-loader .loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+/* LOGO */
+
+#ferrobran-loader .loader-logo {
+    display: block;
+    width: clamp(180px, 20vw, 260px);
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+    animation: ferrobranLogoEntry 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ENGRENAGEM REAL */
+
+#ferrobran-loader .loader-gear {
+    font-size: 30px;
+    line-height: 1;
+    color: #2f8f46;
+    opacity: 0;
+    transform: translateY(10px);
+    animation:
+        ferrobranGearAppear 0.45s ease 0.28s forwards,
+        ferrobranGearSpin 1s linear 0.35s infinite;
+}
+
+/* SAÍDA */
+
+#ferrobran-loader.loader-exit {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes ferrobranLogoEntry {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.96);
+        filter: blur(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes ferrobranGearAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ferrobranGearSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* PAUSA AS ANIMAÇÕES DO HERO */
+
+html.ferrobran-loading .hero-line-text,
+html.ferrobran-loading .hero-banner .txt-hero > p,
+html.ferrobran-loading .hero-banner #hero-buttons .btn {
+    animation-play-state: paused !important;
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    #ferrobran-loader .loader-logo,
+    #ferrobran-loader .loader-gear {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+
+    #ferrobran-loader {
+        transition: none;
+    }
+}
