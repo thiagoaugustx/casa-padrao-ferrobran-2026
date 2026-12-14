@@ -52,6 +52,13 @@
     <!-- EXPLORADOR ESTRUTURAL -->
     <script defer src="./explorador-estrutura.js"></script>
 
+
+    <!-- CLOUDFLARE TURNSTILE -->
+    <script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer>
+    </script>
 </head>
 <body>
 
@@ -1358,6 +1365,21 @@
                         </small>
 
                     </span>
+
+                    <!-- PROTEÇÃO CLOUDFLARE TURNSTILE -->
+                    <div class="proposal-security">
+
+                        <div
+                            id="proposalTurnstile"
+                            class="cf-turnstile"
+                            data-sitekey="0x4AAAAAAGvcvep6LmemszrN"
+                            data-theme="dark"
+                            data-size="flexible"
+                            data-action="proposta"
+                            data-language="pt-br">
+                        </div>
+
+                    </div>
 
                 </label>
 

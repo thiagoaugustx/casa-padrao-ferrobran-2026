@@ -4359,10 +4359,8 @@ body:has(#acasaModal[open]) {
 }
 
 .proposal-eyebrow::before {
-    width: ;
-    height: ;
     flex-shrink: 0;
-    background: currentColor;
+    background: currentColor;   
 }
 
 .proposal-title {
@@ -8217,7 +8215,6 @@ linear-gradient(90deg, rgba(186, 186, 186, 0.015) 1px, transparent 1px);
     body:has(#proposalForm :focus) .fb-whatsapp-float {
         display: none;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -8233,5 +8230,25 @@ linear-gradient(90deg, rgba(186, 186, 186, 0.015) 1px, transparent 1px);
 
     .fb-whatsapp-float:hover .fb-whatsapp-icon {
         transform: none;
+    }
+}
+
+/* ==========================================
+   CLOUDFLARE TURNSTILE
+========================================== */
+
+.proposal-security {
+    width: 100%;
+    min-width: 0;
+    margin: 16px 0;
+}
+
+.proposal-security .cf-turnstile {
+    width: 100%;
+}
+
+@media (max-width: 767.98px) {
+    .proposal-security {
+        margin: 12px 0;
     }
 }

@@ -96,80 +96,172 @@ function initProposalForm() {
     const proposalSubmit = document.getElementById("proposalSubmit");
     const proposalMessage = document.getElementById("proposalMessage");
     const whatsappInput = document.getElementById("whatsapp");
-    if (!proposalForm) {
-        console.error("ERRO: formulário #proposalForm não encontrado.");
+
+    if (!proposalForm || !proposalSubmit || !proposalMessage || !whatsappInput) {
+        console.error("[Ferrobran] Elementos do formulário não encontrados.");
         return;
     }
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwik2rsyHaJxP1eONXrDoVZ_VP7ktPUVRxvSc6aUdUrfjk8_iEGJjuiSt71s0bylXGx/exec";
-    if (whatsappInput) {
-        whatsappInput.addEventListener("input", function (event) {
-            let value = event.target.value
-                .replace(/\D/g, "")
-                .substring(0, 11);
-            if (value.length > 10) {
-                value = value.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
-            }
-            else if (value.length > 6) {
-                value = value.replace(/^(\d{2})(\d{4})(\d+)/, "($1) $2-$3");
-            }
-            else if (value.length > 2) {
-                value = value.replace(/^(\d{2})(\d+)/, "($1) $2");
-            }
-            else if (value.length > 0) {
-                value = value.replace(/^(\d*)/, "($1");
-            }
-            event.target.value = value;
-        });
+    if (proposalForm.dataset.integrationReady === "true") return;
+    proposalForm.dataset.integrationReady = "true";
+
+    const API_URL = "https://ferrobran-leads-api.thiagoacdesouza.workers.dev/api/proposta";
+    const CAMPOS = ["nome", "whatsapp", "email", "cidade", "metragem",
+        "tipoProjeto", "mensagem", "consentimento", "website"];
+    let enviando = false;
+    let requestId = null;
+    let ultimoConteudo = null;
+
+    function mostrarMensagem(tipo, titulo, descricao) {
+        proposalMessage.className = "proposal-message " + tipo;
+        const strong = document.createElement("strong");
+        strong.textContent = titulo;
+        proposalMessage.replaceChildren(
+            strong,
+            document.createElement("br"),
+            document.createTextNode(descricao)
+        );
     }
-    proposalForm.addEventListener("submit", async function (event) {
+
+    function normalizarTelefone(valor) {
+        let numero = String(valor).replace(/\D/g, "");
+        if ([12, 13].includes(numero.length) && numero.startsWith("55")) {
+            numero = numero.slice(2);
+        }
+        return numero;
+    }
+
+    // Máscara brasileira; preserva entradas longas para não aceitar um
+    // número incorreto por truncamento silencioso.
+    whatsappInput.addEventListener("input", (event) => {
+        whatsappInput.setCustomValidity("");
+        let value = normalizarTelefone(event.target.value);
+        if (value.length > 11) return;
+        if (value.length === 11) {
+            value = value.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
+        } else if (value.length > 6) {
+            value = value.replace(/^(\d{2})(\d{4})(\d+)$/, "($1) $2-$3");
+        } else if (value.length > 2) {
+            value = value.replace(/^(\d{2})(\d+)$/, "($1) $2");
+        } else if (value.length > 0) {
+            value = "(" + value;
+        }
+        event.target.value = value;
+    });
+
+    function resetarTurnstile() {
+        try {
+            if (window.turnstile && document.getElementById("proposalTurnstile")) {
+                window.turnstile.reset("#proposalTurnstile");
+            }
+        } catch (_) {
+            console.warn("[Ferrobran] Não foi possível renovar a verificação de segurança.");
+        }
+    }
+
+    proposalForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         event.stopPropagation();
-        if (proposalMessage) {
-            proposalMessage.className =
-                "proposal-message";
-            proposalMessage.textContent =
-                "";
+        if (enviando) return;
+
+        proposalMessage.className = "proposal-message";
+        proposalMessage.textContent = "";
+
+        const telefone = normalizarTelefone(whatsappInput.value);
+        whatsappInput.setCustomValidity("");
+        if (!/^[1-9]\d(?:[2-5]\d{7}|9\d{8})$/.test(telefone)) {
+            whatsappInput.setCustomValidity("Informe um telefone válido com DDD.");
+            whatsappInput.reportValidity();
+            return;
         }
-        if (proposalSubmit) {
-            proposalSubmit.classList.add("loading");
-            proposalSubmit.disabled =
-                true;
+        if (!proposalForm.reportValidity()) return;
+
+        const formData = new FormData(proposalForm);
+        const token = formData.get("cf-turnstile-response");
+        if (typeof token !== "string" || !token.trim()) {
+            mostrarMensagem("error", "Verificação de segurança pendente.",
+                "Aguarde a verificação do Cloudflare ou recarregue a página se ela não aparecer.");
+            return;
         }
+
+        // Envia somente os campos esperados pelo Worker, sem credenciais.
+        const payload = new URLSearchParams();
+        CAMPOS.forEach(campo => {
+            const valor = formData.get(campo);
+            payload.set(campo, typeof valor === "string" ? valor.trim() : "");
+        });
+        payload.set("whatsapp", telefone);
+
+        // Mantém o mesmo ID em reenvios dos mesmos dados nesta página.
+        const conteudoAtual = payload.toString();
+        if (!requestId || ultimoConteudo !== conteudoAtual) {
+            if (typeof window.crypto?.randomUUID !== "function") {
+                mostrarMensagem("error", "Não foi possível iniciar o envio.",
+                    "Abra a landing page pelo endereço HTTPS e tente novamente.");
+                return;
+            }
+            requestId = window.crypto.randomUUID();
+            ultimoConteudo = conteudoAtual;
+        }
+        const idEnviado = requestId;
+        payload.set("requestId", idEnviado);
+        payload.set("cf-turnstile-response", token.trim());
+
+        // Bloqueia cliques repetidos e alterações nos campos durante o envio.
+        const controles = [...proposalForm.querySelectorAll(
+            'input:not([type="hidden"]), select, textarea'
+        )].filter(el => !el.disabled && CAMPOS.includes(el.name));
+        enviando = true;
+        proposalSubmit.disabled = true;
+        proposalSubmit.classList.add("loading");
+        proposalForm.setAttribute("aria-busy", "true");
+        controles.forEach(el => { el.disabled = true; });
+
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 60000);
+        let confirmado = false;
         try {
-            const formData = new FormData(proposalForm);
-            await fetch(SCRIPT_URL, {
+            const response = await fetch(API_URL, {
                 method: "POST",
-                body: formData,
-                mode: "no-cors"
+                body: payload,
+                mode: "cors",
+                credentials: "omit",
+                signal: controller.signal
             });
-            if (proposalMessage) {
-                proposalMessage.className =
-                    "proposal-message success";
-                proposalMessage.innerHTML = `
-                        <strong>Solicitação enviada!</strong><br>
-                        Recebemos suas informações.
-                        Nossa equipe entrará em contato em breve.
-                    `;
+            const resultado = await response.json().catch(() => null);
+
+            // O Worker só retorna sucesso após a gravação no Google Sheets.
+            if (!response.ok || resultado?.ok !== true || resultado.id !== idEnviado) {
+                mostrarMensagem("error", "Não foi possível confirmar o envio.",
+                    (typeof resultado?.mensagem === "string"
+                        ? resultado.mensagem
+                        : "Tente novamente em alguns instantes.") + " Seus dados foram mantidos.");
+                return;
             }
-            proposalForm.reset();
-        }
-        catch (error) {
-            console.error("Erro ao enviar:", error);
-            if (proposalMessage) {
-                proposalMessage.className =
-                    "proposal-message error";
-                proposalMessage.innerHTML = `
-                        <strong>Não foi possível enviar.</strong><br>
-                        Tente novamente em alguns instantes.
-                    `;
+
+            confirmado = true;
+            mostrarMensagem("success", "Solicitação enviada!",
+                "Recebemos suas informações. Nossa equipe entrará em contato em breve.");
+        } catch (error) {
+            const detalhe = error.name === "AbortError"
+                ? "O servidor demorou para responder. Tente novamente."
+                : "Verifique sua conexão e tente novamente.";
+            mostrarMensagem("error", "Não foi possível confirmar o envio.",
+                detalhe + " Seus dados foram mantidos.");
+        } finally {
+            clearTimeout(timeout);
+            controles.forEach(el => { el.disabled = false; });
+            if (confirmado) {
+                proposalForm.reset();
+                whatsappInput.setCustomValidity("");
+                requestId = null;
+                ultimoConteudo = null;
             }
-        }
-        finally {
-            if (proposalSubmit) {
-                proposalSubmit.classList.remove("loading");
-                proposalSubmit.disabled =
-                    false;
-            }
+            // Tokens Turnstile são de uso único, inclusive em reenvios.
+            resetarTurnstile();
+            enviando = false;
+            proposalSubmit.disabled = false;
+            proposalSubmit.classList.remove("loading");
+            proposalForm.removeAttribute("aria-busy");
         }
     });
 }
@@ -1284,8 +1376,8 @@ function initFerrobran() {
             console.error(`[Ferrobran] Falha em ${init.name}:`, error);
         }
     }
-    document.documentElement.dataset.ferrobranJs = "v4";
-    console.info("[Ferrobran] script.js v4 carregado", report);
+    document.documentElement.dataset.ferrobranJs = "v5";
+    console.info("[Ferrobran] script.js v5 carregado", report);
 }
 
 if (document.readyState === "loading") {
