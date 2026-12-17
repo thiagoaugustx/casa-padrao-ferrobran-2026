@@ -1,0 +1,62 @@
+name: Validar escrita FTPS da Ferrobran
+'on':
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  validar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Criar, conferir e remover apenas o arquivo de teste
+        shell: bash
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import ftplib, io, os, secrets, ssl, sys
+
+          host = os.environ["FTP_SERVER"].strip()
+          user = os.environ["FTP_USERNAME"].strip()
+          password = os.environ["FTP_PASSWORD"]
+          if not all((host, user, password)):
+              sys.exit("Verifique os três secrets de FTPS.")
+
+          name = "cpf-check-" + secrets.token_hex(16) + ".txt"
+          data = b"Teste de escrita FTPS da Ferrobran"
+          step = "conectar e autenticar"
+          try:
+              with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=25) as ftp:
+                  ftp.connect(host, 21)
+                  ftp.auth()
+                  ftp.login(user, password)
+                  ftp.prot_p()
+                  ftp.set_pasv(True)
+                  step = "verificar o nome temporário"
+                  entries = []
+                  ftp.retrlines("LIST", entries.append)
+                  if any(name in line for line in entries):
+                      sys.exit("Nome já existente. Nada foi enviado.")
+                  step = "enviar o arquivo"
+                  print("Arquivo temporário:", name, flush=True)
+                  ftp.storbinary("STOR " + name, io.BytesIO(data))
+                  try:
+                      step = "ler o arquivo"
+                      buf = io.BytesIO()
+                      ftp.retrbinary("RETR " + name, buf.write)
+                      if buf.getvalue() != data:
+                          sys.exit("O conteúdo recebido difere do enviado.")
+                      print("Escrita e leitura verificadas.")
+                  finally:
+                      try:
+                          ftp.delete(name)
+                          print("Arquivo temporário removido.")
+                      except ftplib.all_errors:
+                          sys.exit("Confira no cPanel se é necessário remover apenas " + name)
+          except ftplib.all_errors as exc:
+              sys.exit(f"Falha ao {step} ({type(exc).__name__}). Confira se restou o arquivo {name}.")
+          PY
