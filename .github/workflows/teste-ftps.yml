@@ -1,0 +1,66 @@
+name: Testar FTPS da Ferrobran
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  testar-conexao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: Testar conexão segura com a HostGator
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+
+        run: |
+          python3 - <<'PY'
+          import os
+          import ssl
+          import ftplib
+          import sys
+
+          try:
+              print("Iniciando conexão FTPS...")
+
+              contexto = ssl.create_default_context()
+
+              with ftplib.FTP_TLS(context=contexto, timeout=30) as ftp:
+                  ftp.connect(os.environ["FTP_SERVER"], 21)
+                  print("Conexão estabelecida!")
+
+                  ftp.auth()
+                  print("Certificado TLS validado!")
+
+                  ftp.login(
+                      os.environ["FTP_USERNAME"],
+                      os.environ["FTP_PASSWORD"]
+                  )
+
+                  print("Autenticação realizada com sucesso!")
+
+                  ftp.prot_p()
+                  ftp.set_pasv(True)
+
+                  ftp.retrlines("LIST", lambda linha: None)
+
+                  print("Leitura do diretório autorizada!")
+
+              print("TESTE FTPS CONCLUÍDO COM SUCESSO!")
+
+          except ssl.SSLCertVerificationError:
+              print("Erro de validação do certificado FTPS.")
+              sys.exit(1)
+
+          except ftplib.error_perm:
+              print("Erro de autenticação ou permissão FTP.")
+              sys.exit(1)
+
+          except Exception as erro:
+              print("Falha na conexão:", type(erro).__name__)
+              sys.exit(1)
+          PY
