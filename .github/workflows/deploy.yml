@@ -1,0 +1,129 @@
+name: Publicar Ferrobran na HostGator
+'on':
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - casa-pre-fabricada.html
+      - style-cpf.css
+      - script-cpf.js
+      - explorador-estrutura.js
+      - 'img/**'
+      - 'fonts/**'
+permissions:
+  contents: read
+concurrency:
+  group: ferrobran-hostgator
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.CPF_AUTO_DEPLOY == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Publicar apenas a landing page por FTPS
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, re, ssl, io, ftplib, hashlib, json, secrets
+          from pathlib import Path
+          from urllib.parse import unquote
+          
+          page = 'casa-pre-fabricada.html'
+          domain = 'https://ferrobran.com.br'
+          prefix = '/cpf-deploy/'
+          files = {}
+          def read(name):
+              p = Path(name)
+              if (not p.is_file() or any(x.is_symlink() for x in (p, *p.parents))
+                      or not re.fullmatch(r'[\w .-]+(?:/[\w .-]+)*', name)
+                      or any(x.startswith('.') for x in name.split('/'))):
+                  raise SystemExit('Caminho inválido ou ausente: ' + name)
+              data = p.read_bytes()
+              if not data or data.startswith(b'version https://git-lfs'):
+                  raise SystemExit('Recurso vazio ou LFS pendente: ' + name)
+              return data
+          
+          html = read(page).decode('utf-8-sig')
+          if ('noindex' in html.lower() or 'script-construcao.js' in html
+              or domain + '/' + page not in html or '<base ' in html.lower()
+              or 'img/og-image.png' not in html or 'id="proposalForm"' not in html):
+              raise SystemExit('Confira a URL oficial, o formulário e os metadados do HTML de produção.')
+          
+          for key in ['script-cpf.js', 'explorador-estrutura.js', 'style-cpf.css']:
+              if key not in html:
+                  raise SystemExit('Referência ausente: ' + key)
+              files[key] = read(key)
+          css = files['style-cpf.css'].decode('utf-8-sig')
+          # No projeto original, MinhaFonte não é usada e o arquivo não existe.
+          if not Path('fonts/fonte-bold.woff2').exists() and css.count('MinhaFonte') == 1:
+              css = re.sub(r"@font-face\s*\{[^{}]*fonts/fonte-bold\.woff2[^{}]*\}", '', css)
+              files['style-cpf.css'] = css.encode()
+          refs = set(re.findall(r"""(?:["'])(?:https://ferrobran\.com\.br/|\./|/)?((?:img|fonts)/[^"'?#]+)""",html))
+          for val in re.findall(r"""url\(\s*["']?(?:\./)?((?:img|fonts)/[^"')?#]+)""",css):
+              refs.add(val.replace(r'\ ', ' '))
+          manifest = 'img/favicon-cpf/site.webmanifest'
+          for icon in json.loads(read(manifest))['icons']:
+              refs.add('img/favicon-cpf/' + icon['src'].removeprefix('./'))
+          for name in sorted(refs):
+              name = unquote(name)
+              if Path(name).suffix.lower() not in {'.png','.jpg','.jpeg','.webp','.svg','.avif','.ico','.webmanifest','.mp4','.webm','.ttf','.woff','.woff2','.otf'}:
+                  raise SystemExit('Revise o recurso: ' + name)
+              files[name] = read(name)
+          
+          digest = hashlib.sha256()
+          for key, data in sorted(files.items()):
+              digest.update(key.encode() + b'\0' + hashlib.sha256(data).digest())
+          folder = 'assets-' + digest.hexdigest()[:20]
+          base = prefix + folder + '/'
+          html = html.replace(domain + '/img/', domain + base + 'img/')
+          html = re.sub(r"""(["'])(?:\./|/)?(?=img/|fonts/|style-cpf\.css|script-cpf\.js|explorador-estrutura\.js)""",
+                        lambda m: m[1] + base, html)
+          html = html.replace('<head>', '<head>\n    <!-- Ferrobran ' + os.environ['GITHUB_SHA'] + ' -->',1)
+          payload = html.encode()
+          print('Recursos validados:',len(files),folder)
+          def upload(ftp, path, data):
+              ftp.storbinary('STOR ' + path, io.BytesIO(data), blocksize=65536)
+              if ftp.size(path) != len(data):
+                  raise RuntimeError('Transferência incompleta: ' + path)
+          
+          with ftplib.FTP_TLS(context=ssl.create_default_context(),timeout=60) as ftp:
+              ftp.connect(os.environ['FTP_SERVER'].strip(),21)
+              ftp.auth()
+              ftp.login(os.environ['FTP_USERNAME'].strip(),os.environ['FTP_PASSWORD'])
+              ftp.prot_p()
+              ftp.set_pasv(True)
+              nonce = secrets.token_hex(8)
+              entries = []
+              ftp.retrlines('LIST',entries.append)
+              if not any(line.endswith(' '+folder) for line in entries):
+                  temp = 'envio-' + nonce
+                  ftp.mkd(temp)
+                  dirs = {str(d) for k in files for d in Path(k).parents if str(d) != '.'}
+                  for d in sorted(dirs):
+                      ftp.mkd(temp + '/' + d)
+                  for key, data in files.items():
+                      upload(ftp,temp + '/' + key,data)
+                  ftp.rename(temp,folder)
+              else:
+                  ftp.voidcmd('TYPE I')
+                  for key, data in files.items():
+                      if ftp.size(folder + '/' + key) != len(data):
+                          raise RuntimeError('Revise a pasta de recursos existente: '+folder)
+              draft = 'pagina-' + nonce + '.tmp'
+              upload(ftp,draft,payload)
+              check = io.BytesIO()
+              ftp.retrbinary('RETR ' + draft,check.write)
+              if check.getvalue() != payload:
+                  raise RuntimeError('HTML divergente. Publicação interrompida.')
+              ftp.rename(draft,page)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+              print('[Conferir página enviada](' + domain + prefix + page + ')',file=out)
+              print('\nPasta atual: `' + folder + '`', file=out)
+          PY
